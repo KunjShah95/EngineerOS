@@ -438,3 +438,8 @@ EngineerOS also ships a public learning hub and an agent layer. All of it is gen
 - `/api/v1/*`: the same data as REST. Spec at `/openapi.json`. Plain text at `/llms.txt` and `/llms-full.txt`.
 
 The rate limiter is in memory per server instance. Put a shared store behind it before relying on it at scale.
+
+---
+Built by [Kunj Shah](https://kunjshah.in), AI engineer in Ahmedabad.
+[See the shipped-project portfolio and 138+ merged PRs (67 public)](https://kunjshah.in/proof-of-work).
+Available for [fixed-scope AI agent projects](https://kunjshah.in/hire-ai-agent-developer).
