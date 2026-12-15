@@ -1,36 +1,30 @@
 import { MarketingNav } from "@/components/marketing/marketing-nav";
+import { MarketingFooter } from "@/components/marketing/marketing-footer";
+import { Divider } from "@/components/marketing/primitives";
 import { LandingHero } from "@/components/marketing/landing-hero";
-import { LandingMetrics } from "@/components/marketing/landing-metrics";
-import { LandingTracks } from "@/components/marketing/landing-tracks";
-import { LandingMap } from "@/components/marketing/landing-map";
-import { LandingAgents } from "@/components/marketing/landing-agents";
-import { LandingCourse } from "@/components/marketing/landing-course";
-import { LandingOffer } from "@/components/marketing/landing-offer";
-import type { BootLine } from "@/components/marketing/landing-hero";
-import { ALL_TOPICS, SITE_URL, TRACKS } from "@/content/learn";
-import { buildGraph, pathTo, readyToLearn, totalMinutes } from "@/lib/learn/graph";
-import { listToolSummaries } from "@/lib/mcp/server";
-import { searchTopics } from "@/lib/learn/search";
+import { LandingHow } from "@/components/marketing/landing-how";
 import { LandingFeatures } from "@/components/marketing/landing-features";
-import { LandingProof } from "@/components/marketing/landing-proof";
-import { LandingComparison } from "@/components/marketing/landing-comparison";
+import { LandingTrust } from "@/components/marketing/landing-trust";
+import { LandingOpen } from "@/components/marketing/landing-open";
+import { LandingFounder } from "@/components/marketing/landing-founder";
+import { LandingOffer } from "@/components/marketing/landing-offer";
 import { LandingFaq } from "@/components/marketing/landing-faq";
 import { LandingCta } from "@/components/marketing/landing-cta";
-import { MarketingFooter } from "@/components/marketing/marketing-footer";
+import { FAQS } from "@/components/marketing/faq-data";
+
+const TITLE = "EngineerOS — remember why you built it that way";
+const DESCRIPTION =
+  "EngineerOS turns merged PRs, pasted chats and notes into decision records, and answers questions about your engineering work with citations. Notes, tasks and projects in one workspace. Free for one person.";
 
 export const metadata = {
-  title: {
-    absolute: "EngineerOS — learn system design & AI engineering",
-  },
-  description:
-    "Short lessons on system design and AI engineering, an interactive knowledge map, and an MCP server your Grok, Claude and Cursor agents can use. Plus an AI-native workspace for notes, tasks and projects.",
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
   alternates: {
     canonical: "https://engineeros-delta.vercel.app",
   },
   openGraph: {
-    title: "EngineerOS — learn system design & AI engineering",
-    description:
-      "Lessons on system design and AI engineering, a live knowledge map, and an MCP server for your agents.",
+    title: TITLE,
+    description: DESCRIPTION,
     type: "website",
     siteName: "EngineerOS",
     locale: "en_US",
@@ -40,59 +34,21 @@ export const metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "EngineerOS — learn system design and AI engineering",
+        alt: "EngineerOS — decision records and cited answers for engineering teams",
         type: "image/png",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "EngineerOS — learn system design & AI engineering",
-    description:
-      "Lessons on system design and AI engineering, a live knowledge map, and an MCP server for your agents.",
+    title: TITLE,
+    description: DESCRIPTION,
     images: ["/og-image.png"],
   },
 };
 
-function buildBootLines(): BootLine[] {
-  const target = "harness-engineering";
-  const path = pathTo(target);
-  const hits = searchTopics("prompt injection", { limit: 1 });
-  const ready = readyToLearn(["llm-fundamentals"]).map((t) => t.id);
-  return [
-    {
-      cmd: `connect ${SITE_URL.replace("https://", "")}/api/mcp`,
-      out: `${listToolSummaries().length} tools · read-only · no auth`,
-      tone: "ok",
-    },
-    {
-      cmd: `learning_path target=${target}`,
-      out: `${path.length} topics · ~${totalMinutes(path.map((t) => t.id))} min · starts at ${path[0]?.id}`,
-      tone: "signal",
-    },
-    {
-      cmd: `search_topics "prompt injection"`,
-      out: hits[0] ? `1. ${hits[0].id} · score ${hits[0].score}` : "no results",
-      tone: "ok",
-    },
-    {
-      cmd: "next_topics completed=[llm-fundamentals]",
-      out: `ready: ${ready.slice(0, 3).join(", ")}`,
-      tone: "signal",
-    },
-  ];
-}
-
 export default function LandingPage() {
   const BASE = "https://engineeros-delta.vercel.app";
-  const graph = buildGraph();
-  const hours = Math.round((ALL_TOPICS.reduce((s, t) => s + t.minutes, 0) / 60) * 10) / 10;
-  const stats = [
-    { value: String(ALL_TOPICS.length), label: `Lessons in ${TRACKS.length} tracks` },
-    { value: String(graph.edges.length), label: "Prerequisite links" },
-    { value: `~${hours} h`, label: "Of focused material" },
-    { value: String(listToolSummaries().length), label: "MCP tools for your bots" },
-  ];
   return (
     <>
       <script
@@ -103,12 +59,16 @@ export default function LandingPage() {
             "@type": "SoftwareApplication",
             name: "EngineerOS",
             description:
-              "An AI-native workspace for engineers, researchers, and builders. Combines notes, tasks, projects, and daily entries into one connected system with semantic search, a knowledge graph, and an AI assistant with citations.",
+              "Engineering memory: merged PRs, pasted chats and notes become decision records, and an AI assistant answers questions about your work with citations. Notes, tasks, projects and daily notes in one workspace.",
             url: BASE,
             applicationCategory: "ProductivityApplication",
             operatingSystem: "Web",
             dateModified: "2026-08-06",
             featureList: [
+              "Decision records captured from merged GitHub PRs",
+              "Related-decision hints while writing tasks",
+              "Stale-decision conflict alerts",
+              "Ask your notes as of a past date",
               "System design and AI engineering lessons",
               "Interactive prerequisite knowledge map",
               "Public read-only MCP server and REST API",
@@ -166,88 +126,11 @@ export default function LandingPage() {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "FAQPage",
-            mainEntity: [
-              {
-                "@type": "Question",
-                name: "What is EngineerOS?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "EngineerOS is an AI-native workspace that combines notes, tasks, projects, and daily entries into one connected system. It features semantic search, a knowledge graph, an AI assistant with citations, and automation rules — all running on your own Supabase data.",
-                },
-              },
-              {
-                "@type": "Question",
-                name: "What is an AI-native workspace?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "An AI-native workspace is a productivity tool built from the ground up with AI as a core feature — not bolted on as an add-on. In EngineerOS, every note, task, and daily entry is automatically indexed for semantic search, and the AI assistant can answer questions about your workspace with citations back to source notes.",
-                },
-              },
-              {
-                "@type": "Question",
-                name: "How does EngineerOS search work?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "EngineerOS uses semantic search powered by embeddings. Every note, task, and daily entry is automatically indexed, so you can ask questions in plain English and get grounded answers with citations back to the exact source notes.",
-                },
-              },
-              {
-                "@type": "Question",
-                name: "Is EngineerOS free?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "EngineerOS is free to start. Your data lives in your own Supabase project — no vendor lock-in, no credit card required.",
-                },
-              },
-              {
-                "@type": "Question",
-                name: "How does the knowledge graph work?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "EngineerOS automatically builds a knowledge graph from wikilinks in your notes and links between tasks and notes. You can visualize connections, filter by project, and discover hidden relationships across your workspace.",
-                },
-              },
-              {
-                "@type": "Question",
-                name: "Can I automate repetitive tasks?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "Yes. EngineerOS includes automation rules for recurring tasks, quick captures that auto-triage by keyword, and daily rollover of unfinished work — so your daily rhythm builds itself.",
-                },
-              },
-              {
-                "@type": "Question",
-                name: "Where does my data live?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "Your data lives in your own Supabase project. EngineerOS connects to it via the Supabase client — no data is stored on EngineerOS servers. You own your data and can export it at any time.",
-                },
-              },
-              {
-                "@type": "Question",
-                name: "What makes EngineerOS different from Notion or Obsidian?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "EngineerOS combines semantic search, AI-powered citations, and a visual knowledge graph in a single self-hosted workspace. Unlike Notion, your data is not locked in a proprietary cloud. Unlike Obsidian, it includes built-in AI search and automation without requiring plugins.",
-                },
-              },
-              {
-                "@type": "Question",
-                name: "Who is EngineerOS built for?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "EngineerOS is built for engineers, researchers, and builders who want a single connected system for their notes, tasks, and projects — without vendor lock-in or AI that's disconnected from their actual work.",
-                },
-              },
-              {
-                "@type": "Question",
-                name: "Does EngineerOS work as a second brain?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "Yes. EngineerOS is designed as a second brain for technical builders — a place where every note, task, and decision is captured, indexed, and connected. Semantic search lets you retrieve knowledge in plain English, and the knowledge graph shows how ideas link across projects.",
-                },
-              },
-            ],
+            mainEntity: FAQS.map((f) => ({
+              "@type": "Question",
+              name: f.q,
+              acceptedAnswer: { "@type": "Answer", text: f.a },
+            })),
           }),
         }}
       />
@@ -311,17 +194,22 @@ export default function LandingPage() {
       <div className="min-h-screen bg-base text-foreground">
         <MarketingNav />
         <main>
-          <LandingHero lines={buildBootLines()} />
-          <LandingMetrics stats={stats} />
-          <LandingTracks />
-          <LandingCourse />
-          <LandingMap />
-          <LandingAgents />
-          <LandingProof />
+          <LandingHero />
+          <Divider />
+          <LandingHow />
+          <Divider />
           <LandingFeatures />
+          <Divider />
+          <LandingTrust />
+          <Divider />
+          <LandingOpen />
+          <Divider />
+          <LandingFounder />
+          <Divider />
           <LandingOffer />
-          <LandingComparison />
+          <Divider />
           <LandingFaq />
+          <Divider />
           <LandingCta />
         </main>
         <MarketingFooter />

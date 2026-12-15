@@ -1,218 +1,118 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { BrandMark } from "@/components/brand/BrandMark";
-import { useReducedMotion } from "motion/react";
+import { motion, useMotionTemplate, useMotionValue } from "motion/react";
 
-const productLinks = [
-  { href: "/dashboard", label: "Dashboard" },
-  { href: "/projects", label: "Projects" },
-  { href: "/notes", label: "Notes" },
-  { href: "/tasks", label: "Tasks" },
-  { href: "/daily", label: "Daily" },
-  { href: "/settings", label: "Settings" },
+import { Logo } from "@/components/marketing/marketing-nav";
+
+const COLUMNS = [
+  {
+    title: "Product",
+    links: [
+      { href: "/#how", label: "How it works" },
+      { href: "/#workspace", label: "Workspace" },
+      { href: "/pricing", label: "Pricing" },
+      { href: "/register", label: "Start free" },
+      { href: "/login", label: "Log in" },
+    ],
+  },
+  {
+    title: "Learn",
+    links: [
+      { href: "/learn/system-design", label: "System design" },
+      { href: "/learn/ai-engineering", label: "AI engineering" },
+      { href: "/learn/rag-engineering", label: "RAG engineering" },
+      { href: "/map", label: "Knowledge map" },
+      { href: "/connect", label: "MCP for agents" },
+    ],
+  },
+  {
+    title: "Read",
+    links: [
+      { href: "/blog", label: "Blog" },
+      { href: "/guides/building-a-second-brain", label: "Second brain guide" },
+      { href: "/compare/notion-vs-engineeros", label: "vs Notion" },
+      { href: "/compare/obsidian-vs-engineeros", label: "vs Obsidian" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { href: "https://github.com/KunjShah95/EngineerOS", label: "GitHub" },
+      { href: "/privacy", label: "Privacy" },
+      { href: "/terms", label: "Terms" },
+    ],
+  },
 ];
-
-const learnLinks = [
-  { href: "/learn/system-design", label: "System Design" },
-  { href: "/learn/ai-engineering", label: "AI Engineering" },
-  { href: "/learn/rag-engineering", label: "RAG Engineering" },
-  { href: "/map", label: "Knowledge map" },
-  { href: "/connect", label: "Connect your bots" },
-  { href: "/guides/building-a-second-brain", label: "Second Brain Guide" },
-];
-
-const sections = [
-  { href: "/pricing", label: "Pricing" },
-  { href: "/terms", label: "Terms" },
-  { href: "/privacy", label: "Privacy" },
-  { href: "/blog", label: "Blog" },
-  { href: "/compare/notion-vs-engineeros", label: "Notion vs EngineerOS" },
-  { href: "/compare/obsidian-vs-engineeros", label: "Obsidian vs EngineerOS" },
-];
-
-/** Glyphs the scramble cycles through — box-drawing and shell punctuation. */
-const GLYPHS = "▚▞░▒▓/\\|<>_-=+*#";
 
 /**
- * Resolves text left-to-right, randomizing the unresolved tail.
- * Returns the visual string plus the trigger the link binds to.
+ * Footer. The wordmark is the one playful thing on the page: a warm light
+ * follows the cursor across the letters.
  */
-function useScramble(text: string) {
-  const prefersReducedMotion = useReducedMotion();
-  const [display, setDisplay] = useState(text);
-  const timer = useRef<number | null>(null);
-
-  const stop = () => {
-    if (timer.current !== null) {
-      window.clearInterval(timer.current);
-      timer.current = null;
-    }
-  };
-
-  // Clear any in-flight interval on unmount.
-  useEffect(() => stop, []);
-
-  const start = () => {
-    if (prefersReducedMotion) return;
-    stop();
-    let resolved = 0;
-
-    timer.current = window.setInterval(() => {
-      setDisplay(
-        text
-          .split("")
-          .map((ch, i) => {
-            if (ch === " ") return " ";
-            if (i < resolved) return ch;
-            return GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
-          })
-          .join("")
-      );
-
-      resolved += 0.5;
-      if (resolved >= text.length) {
-        stop();
-        setDisplay(text);
-      }
-    }, 28);
-  };
-
-  return { display, start };
-}
-
-function FooterLink({
-  href,
-  label,
-  external,
-}: {
-  href: string;
-  label: string;
-  external?: boolean;
-}) {
-  const { display, start } = useScramble(label);
-
-  const className =
-    "inline-block font-mono text-[13px] text-secondary transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40";
-
-  // Real label stays in the accessibility tree; only the visual layer scrambles.
-  const inner = (
-    <>
-      <span className="sr-only">{label}</span>
-      <span aria-hidden>{display}</span>
-    </>
-  );
-
-  return external ? (
-    <a href={href} className={className} onMouseEnter={start} onFocus={start}>
-      {inner}
-    </a>
-  ) : (
-    <Link href={href} className={className} onMouseEnter={start} onFocus={start}>
-      {inner}
-    </Link>
-  );
-}
-
 export function MarketingFooter() {
-  return (
-    <footer className="relative overflow-hidden border-t border-border-subtle bg-surface/40">
-      {/* Blueprint grid — same ground as the hero and the closing CTA */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_80%_90%_at_50%_0%,black,transparent)]"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, color-mix(in oklab, var(--border-subtle) 70%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in oklab, var(--border-subtle) 70%, transparent) 1px, transparent 1px)",
-          backgroundSize: "72px 72px",
-        }}
-      />
+  const x = useMotionValue(-1000);
+  const y = useMotionValue(-1000);
+  const light = useMotionTemplate`radial-gradient(18rem circle at ${x}px ${y}px, var(--brand), transparent 70%)`;
 
-      <div className="relative mx-auto w-full max-w-6xl px-4 pt-10 sm:px-6 md:pt-14">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+  return (
+    <footer className="overflow-hidden border-t border-border-subtle/70">
+      <div className="mx-auto w-full max-w-6xl border-x border-border-subtle/70 px-4 pt-16 sm:px-8">
+        <div className="grid gap-12 md:grid-cols-[1.3fr_repeat(4,1fr)]">
           <div>
-            <Link href="/" className="flex items-center gap-2.5" aria-label="EngineerOS home">
-              <BrandMark />
-              <span className="text-sm font-semibold tracking-tight text-foreground">
-                EngineerOS
-              </span>
+            <Link href="/" aria-label="EngineerOS home" className="inline-block rounded focus-visible:outline-2 focus-visible:outline-brand">
+              <Logo />
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-secondary">
-              Lessons, a knowledge map and an MCP server for engineers who build,
-              plus an AI-native workspace for notes, tasks and projects.
+              The memory layer for engineering work. Decisions, notes and tasks that remember why.
             </p>
           </div>
-
-          <div>
-            <p className="mb-3 font-mono text-[10px] tracking-[0.18em] text-faint uppercase">
-              Product
-            </p>
-            <ul className="space-y-2">
-              {productLinks.map((link) => (
-                <li key={link.href}>
-                  <FooterLink href={link.href} label={link.label} />
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <p className="mb-3 font-mono text-[10px] tracking-[0.18em] text-faint uppercase">
-              Learn
-            </p>
-            <ul className="space-y-2">
-              {learnLinks.map((link) => (
-                <li key={link.href}>
-                  <FooterLink href={link.href} label={link.label} />
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <p className="mb-3 font-mono text-[10px] tracking-[0.18em] text-faint uppercase">
-              Project
-            </p>
-            <ul className="space-y-2">
-              {sections.map((link) => (
-                <li key={link.href}>
-                  <FooterLink href={link.href} label={link.label} />
-                </li>
-              ))}
-              <li className="pt-1">
-                <span className="inline-flex items-center gap-2 font-mono text-[13px] text-secondary">
-                  <span className="relative flex size-1.5">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-60 motion-reduce:animate-none" />
-                    <span className="relative inline-flex size-1.5 rounded-full bg-success" />
-                  </span>
-                  All systems operational
-                </span>
-              </li>
-            </ul>
-          </div>
+          {COLUMNS.map((col) => (
+            <div key={col.title}>
+              <p className="font-mono text-[11px] tracking-wider text-faint uppercase">{col.title}</p>
+              <ul className="mt-4 space-y-2.5">
+                {col.links.map((l) => (
+                  <li key={l.href}>
+                    <Link
+                      href={l.href}
+                      className="text-sm text-secondary transition-colors duration-150 hover:text-foreground focus-visible:outline-2 focus-visible:outline-brand"
+                    >
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-border-subtle pt-6 sm:flex-row">
-          <p className="flex items-center gap-1.5 font-mono text-[11px] text-faint">
-            © 2026 EngineerOS
-            <span
-              aria-hidden
-              className="inline-block h-3 w-[6px] bg-[color:var(--hero-mint)] motion-safe:animate-pulse"
-            />
-          </p>
-          <p className="font-mono text-[10px] tracking-[0.14em] text-faint uppercase">
-            Built with Next.js · Supabase · Tailwind
-          </p>
+        <div className="mt-16 flex flex-col justify-between gap-2 border-t border-border-subtle pt-6 font-mono text-[11px] text-faint sm:flex-row">
+          <p>© 2026 EngineerOS</p>
+          <p>Built by Kunj Shah, in the browser.</p>
         </div>
 
-        {/* Wordmark anchoring the page, clipped by the bottom edge */}
-        <p
+        <div
           aria-hidden
-          className="pointer-events-none mt-8 translate-y-[22%] select-none text-center font-serif-display text-[clamp(3.5rem,17vw,13rem)] leading-none tracking-[-0.045em] text-[color:color-mix(in_oklab,var(--text-primary)_7%,transparent)]"
+          className="relative mt-6 select-none"
+          onPointerMove={(e) => {
+            const r = e.currentTarget.getBoundingClientRect();
+            x.set(e.clientX - r.left);
+            y.set(e.clientY - r.top);
+          }}
+          onPointerLeave={() => {
+            x.set(-1000);
+            y.set(-1000);
+          }}
         >
-          EngineerOS
-        </p>
+          <p className="translate-y-[18%] text-center font-serif-display text-[clamp(4rem,17vw,13.5rem)] leading-none tracking-[-0.05em] text-[color:color-mix(in_oklab,var(--text-primary)_6%,transparent)]">
+            EngineerOS
+          </p>
+          <motion.p
+            style={{ backgroundImage: light }}
+            className="pointer-events-none absolute inset-0 translate-y-[18%] bg-clip-text text-center font-serif-display text-[clamp(4rem,17vw,13.5rem)] leading-none tracking-[-0.05em] text-transparent"
+          >
+            EngineerOS
+          </motion.p>
+        </div>
       </div>
     </footer>
   );
