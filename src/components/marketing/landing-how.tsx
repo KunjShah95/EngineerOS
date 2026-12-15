@@ -132,7 +132,7 @@ function Panel({ children, className }: { children: React.ReactNode; className?:
   );
 }
 
-function CaptureVisual() {
+export function CaptureVisual() {
   return (
     <Panel>
       <div className="flex h-full flex-col justify-between gap-6">
@@ -192,7 +192,7 @@ const RECORD = [
   ["Revisit", "If auth p95 exceeds 40 ms"],
 ];
 
-function DistilVisual() {
+export function DistilVisual() {
   return (
     <Panel>
       <div className="flex items-center gap-2">
@@ -218,7 +218,7 @@ function DistilVisual() {
   );
 }
 
-function RecallVisual() {
+export function RecallVisual() {
   return (
     <Panel>
       <p className="font-mono text-[11px] text-faint">New task</p>

@@ -42,9 +42,9 @@ export function BillingSection() {
 
   if (isLoading || !data) {
     return (
-      <section className="rounded-lg border border-default bg-surface p-5">
+      <section className="rounded-lg bg-elevated shadow-card p-5">
         <h2 className="mb-4 flex items-center gap-2 text-sm font-semibold">
-          <CreditCard className="size-4 text-accent" strokeWidth={1.75} />
+          <CreditCard className="size-4 text-accent" strokeWidth={1.5} />
           Plan &amp; usage
         </h2>
         <p className="text-xs text-faint">Loading…</p>
@@ -54,9 +54,9 @@ export function BillingSection() {
 
   if (!data.billingEnforced) {
     return (
-      <section className="rounded-lg border border-default bg-surface p-5">
+      <section className="rounded-lg bg-elevated shadow-card p-5">
         <h2 className="mb-2 flex items-center gap-2 text-sm font-semibold">
-          <CreditCard className="size-4 text-accent" strokeWidth={1.75} />
+          <CreditCard className="size-4 text-accent" strokeWidth={1.5} />
           Plan &amp; usage
         </h2>
         <p className="text-xs text-secondary">
@@ -71,10 +71,10 @@ export function BillingSection() {
   const current = isPlanId(data.plan) ? planDefinition(data.plan) : null;
 
   return (
-    <section className="rounded-lg border border-default bg-surface p-5">
+    <section className="rounded-lg bg-elevated shadow-card p-5">
       <div className="mb-4 flex items-center justify-between gap-3">
         <h2 className="flex items-center gap-2 text-sm font-semibold">
-          <CreditCard className="size-4 text-accent" strokeWidth={1.75} />
+          <CreditCard className="size-4 text-accent" strokeWidth={1.5} />
           Plan &amp; usage
         </h2>
         <span className="rounded-full bg-accent-muted px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-accent">
@@ -151,7 +151,7 @@ export function BillingSection() {
         </div>
         <Button asChild variant="secondary" size="sm" className="mt-3 w-full">
           <Link href="/pricing">
-            <Sparkles className="size-3.5" strokeWidth={1.75} />
+            <Sparkles className="size-3.5" strokeWidth={1.5} />
             See full pricing
           </Link>
         </Button>

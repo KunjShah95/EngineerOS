@@ -51,7 +51,7 @@ export function ContactsPage() {
         <div className="flex items-center justify-between border-b border-border-subtle px-4 py-3">
           <span className="text-sm font-semibold">Contacts</span>
           <Button size="icon" variant="ghost" aria-label="Add contact" onClick={() => void handleNew()} disabled={createContact.isPending}>
-            <Plus className="size-4" strokeWidth={1.75} />
+            <Plus className="size-4" strokeWidth={1.5} />
           </Button>
         </div>
         <div className="flex-1 overflow-y-auto p-2">
@@ -161,7 +161,7 @@ function ContactDetail({
           className="shrink-0 text-danger hover:bg-danger/10 hover:text-danger"
           onClick={() => void handleDelete()}
         >
-          <Trash2 className="size-4" strokeWidth={1.75} />
+          <Trash2 className="size-4" strokeWidth={1.5} />
           Delete
         </Button>
       </div>
@@ -179,7 +179,7 @@ function ContactDetail({
       <div className="grid grid-cols-2 gap-4">
         <div className="space-y-1.5">
           <Label htmlFor="contact-email">
-            <Mail className="inline size-3.5 mr-1" strokeWidth={1.75} />
+            <Mail className="inline size-3.5 mr-1" strokeWidth={1.5} />
             Email
           </Label>
           <Input
@@ -203,7 +203,7 @@ function ContactDetail({
 
       <div className="space-y-1.5">
         <Label htmlFor="contact-company">
-          <Building2 className="inline size-3.5 mr-1" strokeWidth={1.75} />
+          <Building2 className="inline size-3.5 mr-1" strokeWidth={1.5} />
           Company
         </Label>
         <Input

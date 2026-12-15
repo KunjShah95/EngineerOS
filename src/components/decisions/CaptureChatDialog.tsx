@@ -61,7 +61,7 @@ export function CaptureChatDialog({ workspaceId }: { workspaceId: string | null 
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button size="sm">
-          <ClipboardPaste className="size-4" strokeWidth={1.75} />
+          <ClipboardPaste className="size-4" strokeWidth={1.5} />
           Paste a chat
         </Button>
       </DialogTrigger>
@@ -108,7 +108,7 @@ export function CaptureChatDialog({ workspaceId }: { workspaceId: string | null 
             Cancel
           </Button>
           <Button onClick={submit} disabled={!valid || capture.isPending}>
-            {capture.isPending && <Loader2 className="size-4 animate-spin" strokeWidth={1.75} />}
+            {capture.isPending && <Loader2 className="size-4 animate-spin" strokeWidth={1.5} />}
             {capture.isPending ? "Extracting…" : "Save & extract"}
           </Button>
         </DialogFooter>

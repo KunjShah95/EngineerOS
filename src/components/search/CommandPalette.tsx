@@ -220,11 +220,11 @@ export function CommandPalette({ workspaceId }: { workspaceId: string }) {
             semantic ? "text-accent" : "text-faint hover:text-secondary"
           )}
         >
-          <Sparkles className="size-3.5" strokeWidth={1.75} />
+          <Sparkles className="size-3.5" strokeWidth={1.5} />
           Semantic
         </button>
         {semantic && semanticSearch.isPending && debouncedQuery.trim() !== "" && (
-          <Loader2 className="size-3 animate-spin text-faint" strokeWidth={1.75} />
+          <Loader2 className="size-3 animate-spin text-faint" strokeWidth={1.5} />
         )}
         {semantic && !semanticSearch.isPending && semanticSearch.chunks.length > 0 && (
           <span className="text-[10px] text-faint">
@@ -252,7 +252,7 @@ export function CommandPalette({ workspaceId }: { workspaceId: string }) {
                   value={`cmd:${cmd.label}`}
                   onSelect={cmd.run}
                 >
-                  <Icon className="size-4 text-accent" strokeWidth={1.75} />
+                  <Icon className="size-4 text-accent" strokeWidth={1.5} />
                   <span className="line-clamp-1">{cmd.label}</span>
                 </CommandItem>
               );
@@ -270,7 +270,7 @@ export function CommandPalette({ workspaceId }: { workspaceId: string }) {
                   value={`nav:${cmd.label}`}
                   onSelect={cmd.run}
                 >
-                  <Icon className="size-4 text-secondary" strokeWidth={1.75} />
+                  <Icon className="size-4 text-secondary" strokeWidth={1.5} />
                   <span className="line-clamp-1">{cmd.label}</span>
                 </CommandItem>
               );
@@ -284,7 +284,7 @@ export function CommandPalette({ workspaceId }: { workspaceId: string }) {
           ) : null
         ) : isFetching && !hasAnyResults ? (
           <div className="flex items-center justify-center gap-2 py-6 text-sm text-secondary">
-            <Loader2 className="size-4 animate-spin" strokeWidth={1.75} />
+            <Loader2 className="size-4 animate-spin" strokeWidth={1.5} />
             Searching…
           </div>
         ) : !hasAnyResults ? (
@@ -303,7 +303,7 @@ export function CommandPalette({ workspaceId }: { workspaceId: string }) {
               <CommandGroup heading="Notes">
                 {data.notes.map((note) => (
                   <CommandItem key={note.id} value={`note:${note.title}`} onSelect={() => goto(`/notes/${note.id}`)}>
-                    <FileText className="size-4 text-secondary" strokeWidth={1.75} />
+                    <FileText className="size-4 text-secondary" strokeWidth={1.5} />
                     <span className="line-clamp-1">{note.title}</span>
                   </CommandItem>
                 ))}
@@ -314,7 +314,7 @@ export function CommandPalette({ workspaceId }: { workspaceId: string }) {
               <CommandGroup heading="Tasks">
                 {data.tasks.map((task) => (
                   <CommandItem key={task.id} value={`task:${task.title}`} onSelect={() => goto(`/tasks?task=${task.id}`)}>
-                    <CheckSquare className="size-4 text-secondary" strokeWidth={1.75} />
+                    <CheckSquare className="size-4 text-secondary" strokeWidth={1.5} />
                     <span className="line-clamp-1">{task.title}</span>
                   </CommandItem>
                 ))}
@@ -325,7 +325,7 @@ export function CommandPalette({ workspaceId }: { workspaceId: string }) {
               <CommandGroup heading="Projects">
                 {data.projects.map((project) => (
                   <CommandItem key={project.id} value={`project:${project.name}`} onSelect={() => goto(`/projects/${project.id}`)}>
-                    <FolderKanban className="size-4 text-secondary" strokeWidth={1.75} />
+                    <FolderKanban className="size-4 text-secondary" strokeWidth={1.5} />
                     <span className="line-clamp-1">{project.name}</span>
                   </CommandItem>
                 ))}
@@ -336,7 +336,7 @@ export function CommandPalette({ workspaceId }: { workspaceId: string }) {
               <CommandGroup heading="Tags">
                 {data.tags.map((tag) => (
                   <CommandItem key={tag.id} value={`tag:${tag.name}`} onSelect={() => goto(`/notes?tag=${tag.name}`)}>
-                    <Hash className="size-4 text-secondary" strokeWidth={1.75} />
+                    <Hash className="size-4 text-secondary" strokeWidth={1.5} />
                     <span className="line-clamp-1">#{tag.name}</span>
                   </CommandItem>
                 ))}

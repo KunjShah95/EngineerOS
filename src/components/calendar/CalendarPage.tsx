@@ -257,7 +257,7 @@ export function CalendarPage() {
             onClick={newEvent}
             className="border-default bg-surface hover:bg-surface-hover"
           >
-            <Plus className="size-4" strokeWidth={1.75} />
+            <Plus className="size-4" strokeWidth={1.5} />
             Event
           </Button>
 
@@ -269,19 +269,19 @@ export function CalendarPage() {
             onClick={() => { window.location.href = "/api/calendar/export"; }}
             className="text-secondary hover:text-foreground"
           >
-            <Download className="size-4" strokeWidth={1.75} />
+            <Download className="size-4" strokeWidth={1.5} />
             <span className="hidden sm:inline">iCal</span>
           </Button>
 
           {/* Prev / Today / Next — one grouped control, Google-style. */}
-          <div className="ml-1 flex items-center rounded-md border border-default bg-surface p-0.5">
+          <div className="ml-1 flex items-center rounded-md bg-elevated shadow-card p-0.5">
             <button
               type="button"
               onClick={goBack}
               aria-label={`Previous ${view === "month" ? "month" : view === "day" ? "day" : "week"}`}
               className="rounded p-1 text-secondary transition-colors hover:bg-surface-hover hover:text-foreground"
             >
-              <ChevronLeft className="size-4" strokeWidth={1.75} />
+              <ChevronLeft className="size-4" strokeWidth={1.5} />
             </button>
             <button
               type="button"
@@ -297,7 +297,7 @@ export function CalendarPage() {
               aria-label={`Next ${view === "month" ? "month" : view === "day" ? "day" : "week"}`}
               className="rounded p-1 text-secondary transition-colors hover:bg-surface-hover hover:text-foreground"
             >
-              <ChevronRight className="size-4" strokeWidth={1.75} />
+              <ChevronRight className="size-4" strokeWidth={1.5} />
             </button>
           </div>
 
@@ -305,7 +305,7 @@ export function CalendarPage() {
           <div
             role="tablist"
             aria-label="Calendar view"
-            className="flex items-center rounded-md border border-default bg-surface p-0.5"
+            className="flex items-center rounded-md bg-elevated shadow-card p-0.5"
           >
             {(
               [
@@ -328,7 +328,7 @@ export function CalendarPage() {
                     : "text-secondary hover:text-foreground"
                 )}
               >
-                <Icon className="size-3.5" strokeWidth={1.75} />
+                <Icon className="size-3.5" strokeWidth={1.5} />
                 <span className="hidden md:inline">{label}</span>
               </button>
             ))}

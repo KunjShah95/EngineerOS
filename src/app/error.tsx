@@ -22,7 +22,7 @@ export default function ErrorBoundary({
     <main className="flex min-h-[60vh] flex-col items-center justify-center bg-base px-6 py-16 text-foreground">
       <div className="w-full max-w-sm text-center">
         <div className="mx-auto mb-4 inline-flex rounded-md border border-danger/30 bg-danger/10 p-3">
-          <TriangleAlert className="size-6 text-danger" strokeWidth={1.75} />
+          <TriangleAlert className="size-6 text-danger" strokeWidth={1.5} />
         </div>
         <p className="label-mono">Unexpected error</p>
         <h1 className="mt-3 font-serif-display text-3xl font-normal tracking-[-0.015em]">Something went wrong</h1>
@@ -36,7 +36,7 @@ export default function ErrorBoundary({
 
         <div className="mt-6 flex items-center justify-center gap-3">
           <Button variant="outline" size="sm" onClick={reset}>
-            <RotateCcw className="size-4" strokeWidth={1.75} />
+            <RotateCcw className="size-4" strokeWidth={1.5} />
             Try again
           </Button>
           <Link

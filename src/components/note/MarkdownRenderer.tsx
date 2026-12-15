@@ -126,7 +126,7 @@ const components: Parameters<typeof ReactMarkdown>[0]["components"] = {
     return (
       <div className={cn("my-4 rounded-lg border px-4 py-3", meta.box)}>
         <p className={cn("mb-1.5 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide", meta.title)}>
-          <Icon className="size-3.5" strokeWidth={1.75} />
+          <Icon className="size-3.5" strokeWidth={1.5} />
           {meta.label}
         </p>
         {body ? (

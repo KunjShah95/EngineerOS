@@ -134,10 +134,10 @@ export function MemoryPanel({
 
   return (
     <section aria-label="Memory">
-      <div className={cn("rounded-lg border border-border-subtle bg-surface", compact ? "p-4" : "p-5")}>
+      <div className={cn("rounded-xl bg-elevated shadow-card", compact ? "p-4" : "p-5")}>
         <div className={cn("flex items-center justify-between gap-3", compact ? "mb-3" : "mb-4")}>
-          <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-secondary">
-            <Brain className="size-3.5 text-accent" strokeWidth={1.75} />
+          <p className="label-mono flex items-center gap-2 text-secondary">
+            <Brain className="size-3.5 text-accent" strokeWidth={1.5} />
             Memory
           </p>
           <span className="text-[11px] text-faint">What I know about your work</span>
@@ -173,8 +173,8 @@ function MemoryBlock({
 }: MemoryColumn) {
   return (
     <div className="min-w-0">
-      <p className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-faint">
-        <Icon className="size-3.5" strokeWidth={1.75} />
+      <p className="mb-2 flex items-center gap-1.5 font-mono text-[10px] tracking-wider text-faint uppercase">
+        <Icon className="size-3.5" strokeWidth={1.5} />
         {title}
         {foot ? <span className="normal-case">· {foot}</span> : null}
       </p>
@@ -194,7 +194,7 @@ function MemoryBlock({
               <span
                 className={cn(
                   "size-1.5 shrink-0 translate-y-[-2px] rounded-full",
-                  item.tone === "warning" ? "bg-warning" : "bg-accent"
+                  item.tone === "warning" ? "bg-warning" : "bg-border-default"
                 )}
                 aria-hidden
               />

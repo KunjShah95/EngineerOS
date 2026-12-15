@@ -49,7 +49,7 @@ export default function ProjectsPage() {
                 workspaceId={workspace.id}
                 trigger={
                   <Button size="sm">
-                    <Plus className="size-4" strokeWidth={1.75} />
+                    <Plus className="size-4" strokeWidth={1.5} />
                     New Project
                   </Button>
                 }
@@ -80,7 +80,7 @@ export default function ProjectsPage() {
             workspaceId={workspace.id}
             trigger={
               <Button size="sm">
-                <Plus className="size-4" strokeWidth={1.75} />
+                <Plus className="size-4" strokeWidth={1.5} />
                 New Project
               </Button>
             }

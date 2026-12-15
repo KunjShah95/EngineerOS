@@ -78,7 +78,7 @@ export function QuickCaptureModal({ workspaceId }: { workspaceId: string }) {
       <DialogContent className="max-w-md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <Zap className="size-4 text-accent" strokeWidth={1.75} />
+            <Zap className="size-4 text-accent" strokeWidth={1.5} />
             Quick Capture
           </DialogTitle>
           <DialogDescription>
@@ -88,7 +88,7 @@ export function QuickCaptureModal({ workspaceId }: { workspaceId: string }) {
 
         <div className="space-y-4">
           <div className="flex items-center gap-2 rounded-lg border border-border-subtle bg-base px-3 py-2">
-            <Mic className="size-4 shrink-0 text-accent" strokeWidth={1.75} />
+            <Mic className="size-4 shrink-0 text-accent" strokeWidth={1.5} />
             <div className="flex-1">
               <VoiceRecorder
                 workspaceId={workspaceId}
@@ -152,7 +152,7 @@ export function QuickCaptureModal({ workspaceId }: { workspaceId: string }) {
                       active && "border-accent/60 bg-accent-muted text-foreground"
                     )}
                   >
-                    <Icon className="size-4" strokeWidth={1.75} />
+                    <Icon className="size-4" strokeWidth={1.5} />
                     {d.label}
                   </motion.button>
                 );
@@ -186,7 +186,7 @@ export function QuickCaptureModal({ workspaceId }: { workspaceId: string }) {
               className="w-full"
             >
               {createCapture.isPending ? "Saving…" : "Capture"}
-              {!createCapture.isPending && <Zap className="size-4 ml-2" strokeWidth={1.75} />}
+              {!createCapture.isPending && <Zap className="size-4 ml-2" strokeWidth={1.5} />}
             </Button>
           </motion.div>
         </DialogFooter>

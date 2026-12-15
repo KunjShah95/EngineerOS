@@ -18,7 +18,7 @@ export function VoiceNotesList({ workspaceId, noteId }: { workspaceId: string; n
   if (isLoading) {
     return (
       <p className="flex items-center gap-2 text-sm text-faint">
-        <Loader2 className="size-3.5 animate-spin" strokeWidth={1.75} />
+        <Loader2 className="size-3.5 animate-spin" strokeWidth={1.5} />
         Loading voice notes…
       </p>
     );
@@ -29,9 +29,9 @@ export function VoiceNotesList({ workspaceId, noteId }: { workspaceId: string; n
   return (
     <div className="space-y-2">
       {voiceNotes.map((vn) => (
-        <div key={vn.id} className="rounded-lg border border-border-subtle bg-surface p-3">
+        <div key={vn.id} className="rounded-lg bg-elevated shadow-card p-3">
           <div className="flex items-center gap-3">
-            <FileAudio className="size-4 shrink-0 text-accent" strokeWidth={1.75} />
+            <FileAudio className="size-4 shrink-0 text-accent" strokeWidth={1.5} />
             <audio
               controls
               preload="metadata"
@@ -64,7 +64,7 @@ export function VoiceNotesList({ workspaceId, noteId }: { workspaceId: string; n
               className="shrink-0 rounded p-1 text-faint transition-colors hover:text-danger"
               aria-label="Delete voice note"
             >
-              <Trash2 className="size-3.5" strokeWidth={1.75} />
+              <Trash2 className="size-3.5" strokeWidth={1.5} />
             </button>
           </div>
           {vn.transcript ? (

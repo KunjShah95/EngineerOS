@@ -84,10 +84,8 @@ export function VoiceAgent() {
           if (status === "idle") toggle();
         }}
         className={cn(
-          "fixed bottom-6 right-6 z-50 flex size-14 items-center justify-center rounded-full shadow-2xl transition-colors",
-          isActive
-            ? "bg-gradient-to-br from-violet-500 to-indigo-600"
-            : "bg-gradient-to-br from-indigo-500 to-violet-600 hover:from-indigo-400 hover:to-violet-500"
+          "fixed bottom-6 right-6 z-50 flex size-12 items-center justify-center rounded-full text-accent-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.35),0_8px_24px_-8px_color-mix(in_srgb,var(--accent)_60%,transparent)] transition-colors",
+          isActive ? "bg-accent-hover" : "bg-accent hover:bg-accent-hover"
         )}
         animate={{ scale: orbScale }}
         transition={{ type: "spring", stiffness: 300, damping: 20 }}
@@ -96,12 +94,12 @@ export function VoiceAgent() {
         {status === "listening" && (
           <>
             <motion.span
-              className="absolute inset-0 rounded-full bg-violet-400/40"
+              className="absolute inset-0 rounded-full bg-accent/40"
               animate={{ scale: [1, 1.6, 1], opacity: [0.5, 0, 0.5] }}
               transition={{ duration: 1.4, repeat: Infinity, ease: "easeOut" }}
             />
             <motion.span
-              className="absolute inset-0 rounded-full bg-indigo-400/25"
+              className="absolute inset-0 rounded-full bg-accent/25"
               animate={{ scale: [1, 2, 1], opacity: [0.3, 0, 0.3] }}
               transition={{ duration: 1.4, repeat: Infinity, ease: "easeOut", delay: 0.3 }}
             />
@@ -109,13 +107,13 @@ export function VoiceAgent() {
         )}
 
         {status === "processing" ? (
-          <Loader2 className="size-6 animate-spin text-white" strokeWidth={2} />
+          <Loader2 className="size-5 animate-spin" strokeWidth={2} />
         ) : status === "speaking" ? (
-          <Volume2 className="size-6 text-white" strokeWidth={2} />
+          <Volume2 className="size-5" strokeWidth={2} />
         ) : status === "listening" ? (
-          <Mic className="size-6 text-white" strokeWidth={2} />
+          <Mic className="size-5" strokeWidth={2} />
         ) : (
-          <Mic className="size-6 text-white" strokeWidth={1.75} />
+          <Mic className="size-5" strokeWidth={1.5} />
         )}
       </motion.button>
 
@@ -155,7 +153,7 @@ export function VoiceAgent() {
                 }}
                 className="rounded-md p-1 text-faint hover:bg-surface-hover hover:text-foreground"
               >
-                <X className="size-4" strokeWidth={1.75} />
+                <X className="size-4" strokeWidth={1.5} />
               </button>
             </div>
 
@@ -228,9 +226,9 @@ export function VoiceAgent() {
                   )}
                 >
                   {status === "listening" ? (
-                    <><MicOff className="size-4" strokeWidth={1.75} />Stop</>
+                    <><MicOff className="size-4" strokeWidth={1.5} />Stop</>
                   ) : (
-                    <><Mic className="size-4" strokeWidth={1.75} />{status === "idle" ? "Speak" : "Again"}</>
+                    <><Mic className="size-4" strokeWidth={1.5} />{status === "idle" ? "Speak" : "Again"}</>
                   )}
                 </button>
               </div>
@@ -243,7 +241,7 @@ export function VoiceAgent() {
                   className="flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-[11px] text-faint hover:bg-surface-hover"
                 >
                   <span>Voice: <span className="text-secondary">{VOICE_OPTIONS.find((v) => v.value === voice)?.label}</span></span>
-                  <ChevronDown className={cn("size-3.5 transition-transform", showVoicePicker && "rotate-180")} strokeWidth={1.75} />
+                  <ChevronDown className={cn("size-3.5 transition-transform", showVoicePicker && "rotate-180")} strokeWidth={1.5} />
                 </button>
                 <AnimatePresence>
                   {showVoicePicker && (
@@ -252,7 +250,7 @@ export function VoiceAgent() {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -4 }}
                       transition={{ duration: 0.12 }}
-                      className="absolute bottom-full left-0 right-0 mb-1 overflow-hidden rounded-xl border border-border-subtle bg-surface shadow-xl"
+                      className="absolute bottom-full left-0 right-0 mb-1 overflow-hidden rounded-xl bg-elevated shadow-card shadow-xl"
                     >
                       {VOICE_OPTIONS.map((v) => (
                         <li key={v.value}>

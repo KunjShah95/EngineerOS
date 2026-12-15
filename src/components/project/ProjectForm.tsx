@@ -69,7 +69,7 @@ export function ProjectForm({ workspaceId, project, trigger, onCreated }: Projec
       <DialogContent className="max-w-md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <FolderKanban className="size-4 text-accent" strokeWidth={1.75} />
+            <FolderKanban className="size-4 text-accent" strokeWidth={1.5} />
             {project ? "Edit project" : "New project"}
           </DialogTitle>
           <DialogDescription>

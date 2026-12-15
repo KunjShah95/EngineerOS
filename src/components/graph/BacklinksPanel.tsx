@@ -105,17 +105,17 @@ export function BacklinksPanel({ noteId }: { noteId: string }) {
           onClick={() => void unlink(entry.node.id)}
           className="hidden shrink-0 rounded p-1 text-faint transition-colors hover:bg-surface-hover hover:text-danger group-hover:block"
         >
-          <Link2Off className="size-3" strokeWidth={1.75} />
+          <Link2Off className="size-3" strokeWidth={1.5} />
         </button>
       )}
     </div>
   );
 
   return (
-    <div className="rounded-lg border border-border-subtle bg-surface p-4">
+    <div className="rounded-lg bg-elevated shadow-card p-4">
       <div className="mb-3 flex items-center justify-between gap-2">
         <p className="flex items-center gap-1.5 text-xs font-semibold text-faint uppercase">
-          <GitFork className="size-3.5" strokeWidth={1.75} />
+          <GitFork className="size-3.5" strokeWidth={1.5} />
           Backlinks · {incoming.length + outgoing.length}
         </p>
       </div>
@@ -141,7 +141,7 @@ export function BacklinksPanel({ noteId }: { noteId: string }) {
               onClick={() => void linkNote(n.id)}
               className="flex w-full items-center gap-2 rounded px-2 py-1 text-left text-sm text-secondary transition-colors hover:bg-surface-hover hover:text-foreground"
             >
-              <Plus className="size-3 shrink-0 text-faint" strokeWidth={1.75} />
+              <Plus className="size-3 shrink-0 text-faint" strokeWidth={1.5} />
               <span className="min-w-0 flex-1 truncate">{n.label}</span>
             </button>
           ))}

@@ -27,7 +27,7 @@ export function ProjectCard({ project }: { project: ProjectWithCounts }) {
       <Link
         href={`/projects/${project.id}`}
         className={cn(
-          "group flex h-full flex-col gap-3 rounded-xl border border-default bg-surface p-4 shadow-card transition-all duration-150",
+          "group flex h-full flex-col gap-3 rounded-xl bg-elevated shadow-card p-4 shadow-card transition-all duration-150",
           "hover:-translate-y-0.5 hover:border-accent/25 hover:shadow-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
         )}
       >
@@ -46,7 +46,7 @@ export function ProjectCard({ project }: { project: ProjectWithCounts }) {
             <Badge variant="outline" className={cn("border-transparent", statusStyles[project.status])}>
               {project.status}
             </Badge>
-            <MoreHorizontal className="size-4 text-faint opacity-0 transition-opacity duration-150 group-hover:opacity-100" strokeWidth={1.75} />
+            <MoreHorizontal className="size-4 text-faint opacity-0 transition-opacity duration-150 group-hover:opacity-100" strokeWidth={1.5} />
           </div>
         </div>
 
@@ -56,11 +56,11 @@ export function ProjectCard({ project }: { project: ProjectWithCounts }) {
 
         <div className="mt-auto flex items-center gap-4 text-xs text-faint">
           <span className="inline-flex items-center gap-1">
-            <CheckSquare className="size-3.5" strokeWidth={1.75} />
+            <CheckSquare className="size-3.5" strokeWidth={1.5} />
             {taskCount} {taskCount === 1 ? "task" : "tasks"}
           </span>
           <span className="inline-flex items-center gap-1">
-            <FileText className="size-3.5" strokeWidth={1.75} />
+            <FileText className="size-3.5" strokeWidth={1.5} />
             {noteCount} {noteCount === 1 ? "note" : "notes"}
           </span>
           <span className="ml-auto">

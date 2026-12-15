@@ -24,8 +24,8 @@ export function EmptyState({ icon: Icon, title, description, actionLabel, onActi
         aria-hidden
         className="bg-blueprint pointer-events-none absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_70%_70%_at_50%_50%,black,transparent)]"
       />
-      <div className="flex size-11 items-center justify-center rounded-md border border-border-subtle bg-surface">
-        <Icon className="size-5 text-accent" strokeWidth={1.75} />
+      <div className="flex size-11 items-center justify-center rounded-md bg-elevated shadow-card">
+        <Icon className="size-5 text-accent" strokeWidth={1.5} />
       </div>
 
       <motion.div

@@ -46,7 +46,7 @@ export function MermaidBlock({ code }: { code: string }) {
     return (
       <div className="my-4 overflow-x-auto rounded-lg border border-danger/30 bg-danger/5 p-4">
         <p className="mb-2 flex items-center gap-1.5 text-xs font-medium text-danger">
-          <AlertTriangle className="size-3.5" strokeWidth={1.75} />
+          <AlertTriangle className="size-3.5" strokeWidth={1.5} />
           Couldn&apos;t render diagram
         </p>
         <pre className="overflow-x-auto font-mono text-[13px] leading-5 text-secondary">{code}</pre>
@@ -56,8 +56,8 @@ export function MermaidBlock({ code }: { code: string }) {
 
   if (!svg) {
     return (
-      <div className="my-4 flex h-24 items-center justify-center gap-2 rounded-lg border border-border-subtle bg-surface text-xs text-faint">
-        <Loader2 className="size-3.5 animate-spin" strokeWidth={1.75} />
+      <div className="my-4 flex h-24 items-center justify-center gap-2 rounded-lg bg-elevated shadow-card text-xs text-faint">
+        <Loader2 className="size-3.5 animate-spin" strokeWidth={1.5} />
         Rendering diagram…
       </div>
     );
@@ -65,7 +65,7 @@ export function MermaidBlock({ code }: { code: string }) {
 
   return (
     <div
-      className="my-4 flex justify-center overflow-x-auto rounded-lg border border-border-subtle bg-surface px-4 py-3 [&_svg]:max-w-none"
+      className="my-4 flex justify-center overflow-x-auto rounded-lg bg-elevated shadow-card px-4 py-3 [&_svg]:max-w-none"
       dangerouslySetInnerHTML={{ __html: svg }}
     />
   );

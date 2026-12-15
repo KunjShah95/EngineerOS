@@ -13,7 +13,7 @@ export function UnscheduledStrip({
 
   const MAX = 12;
   return (
-    <div className="mt-3 shrink-0 rounded-lg border border-default bg-surface px-3 py-2">
+    <div className="mt-3 shrink-0 rounded-lg bg-elevated shadow-card px-3 py-2">
       <div className="flex items-center gap-3">
         <p className="label-mono shrink-0">Unscheduled · {tasks.length}</p>
         <div className="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto">
@@ -23,7 +23,7 @@ export function UnscheduledStrip({
               type="button"
               onClick={() => onOpenTask(task.id)}
               title={task.title}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded border border-border-subtle bg-elevated px-2 py-1 text-xs text-secondary transition-colors hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded bg-elevated shadow-card px-2 py-1 text-xs text-secondary transition-colors hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
             >
               <span
                 className="size-1.5 shrink-0 rounded-full"

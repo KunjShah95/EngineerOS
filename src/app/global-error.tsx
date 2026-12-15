@@ -20,7 +20,7 @@ export default function GlobalError({
         <main className="flex min-h-screen flex-col items-center justify-center bg-base px-6 py-16 text-foreground">
           <div className="w-full max-w-sm text-center">
             <div className="mx-auto mb-4 inline-flex rounded-md bg-danger/10 p-3">
-              <TriangleAlert className="size-6 text-danger" strokeWidth={1.75} />
+              <TriangleAlert className="size-6 text-danger" strokeWidth={1.5} />
             </div>
             <h1 className="text-lg font-semibold">Critical error</h1>
             <p className="mt-1.5 text-sm text-secondary">
@@ -29,9 +29,9 @@ export default function GlobalError({
             </p>
             <button
               onClick={reset}
-              className="mt-6 inline-flex h-9 items-center justify-center gap-2 rounded-md border border-default bg-surface px-3.5 text-sm font-medium text-foreground transition-colors hover:bg-surface-hover"
+              className="mt-6 inline-flex h-9 items-center justify-center gap-2 rounded-md bg-elevated shadow-card px-3.5 text-sm font-medium text-foreground transition-colors hover:bg-surface-hover"
             >
-              <RotateCcw className="size-4" strokeWidth={1.75} />
+              <RotateCcw className="size-4" strokeWidth={1.5} />
               Reload
             </button>
           </div>

@@ -77,7 +77,7 @@ function Kbd({ children }: { children: string }) {
   // Mono + tabular so the shortcut column reads as a spec sheet, not as
   // buttons. Hairline border, no shadow — shadows mean "floats".
   return (
-    <kbd className="figure-mono inline-flex min-w-[1.5rem] items-center justify-center rounded border border-border-subtle bg-surface px-1.5 py-0.5 text-[11px] text-secondary">
+    <kbd className="figure-mono inline-flex min-w-[1.5rem] items-center justify-center rounded bg-elevated shadow-card px-1.5 py-0.5 text-[11px] text-secondary">
       {children}
     </kbd>
   );

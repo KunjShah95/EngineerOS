@@ -38,20 +38,20 @@ export function PageHeader({
              panel, and it doesn't add a second color field to every page. */
           <span
             className={cn(
-              "mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-md border border-border-subtle bg-surface",
+              "mt-1 flex size-8 shrink-0 items-center justify-center rounded-lg bg-surface shadow-card",
               iconClassName
             )}
           >
-            <Icon className="size-4 text-accent" strokeWidth={1.75} />
+            <Icon className="size-4 text-secondary" strokeWidth={1.5} />
           </span>
         ) : null}
         <div className="min-w-0">
           {eyebrow ? <p className="label-mono mb-1">{eyebrow}</p> : null}
-          <h1 className="font-serif-display text-[1.65rem] leading-tight font-normal tracking-[-0.015em] text-foreground">
+          <h1 className="font-serif-display text-3xl leading-tight font-normal tracking-[-0.025em] text-foreground">
             {title}
           </h1>
           {description ? (
-            <p className="mt-1 text-sm text-secondary">{description}</p>
+            <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-secondary">{description}</p>
           ) : null}
         </div>
       </div>

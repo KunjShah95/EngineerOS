@@ -126,7 +126,7 @@ export default function BlogIndex() {
                     Read
                     <ArrowRight
                       className="size-3 transition-transform group-hover:translate-x-0.5"
-                      strokeWidth={1.75}
+                      strokeWidth={1.5}
                     />
                   </span>
                 </Link>

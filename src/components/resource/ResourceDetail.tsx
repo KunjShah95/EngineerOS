@@ -133,7 +133,7 @@ export function ResourceDetail({
           href={`/${meta.path}`}
           className="inline-flex items-center gap-1.5 text-sm text-secondary transition-colors hover:text-foreground"
         >
-          <ArrowLeft className="size-4" strokeWidth={1.75} />
+          <ArrowLeft className="size-4" strokeWidth={1.5} />
           {meta.plural}
         </Link>
 
@@ -142,9 +142,9 @@ export function ResourceDetail({
             {isSaving || justSaved ? (
               <>
                 {isSaving ? (
-                  <Loader2 className="size-3 animate-spin" strokeWidth={1.75} />
+                  <Loader2 className="size-3 animate-spin" strokeWidth={1.5} />
                 ) : (
-                  <Check className="size-3 text-success" strokeWidth={1.75} />
+                  <Check className="size-3 text-success" strokeWidth={1.5} />
                 )}
                 {isSaving ? "Saving…" : "Saved"}
               </>
@@ -158,9 +158,9 @@ export function ResourceDetail({
             aria-label={mode === "edit" ? "Preview rendered markdown" : "Edit markdown"}
           >
             {mode === "edit" ? (
-              <Eye className="size-4" strokeWidth={1.75} />
+              <Eye className="size-4" strokeWidth={1.5} />
             ) : (
-              <Pencil className="size-4" strokeWidth={1.75} />
+              <Pencil className="size-4" strokeWidth={1.5} />
             )}
             {mode === "edit" ? "Preview" : "Edit"}
           </Button>
@@ -176,9 +176,9 @@ export function ResourceDetail({
             className={cn(resource.pinned && "text-accent")}
           >
             {resource.pinned ? (
-              <Pin className="size-4" strokeWidth={1.75} />
+              <Pin className="size-4" strokeWidth={1.5} />
             ) : (
-              <PinOff className="size-4" strokeWidth={1.75} />
+              <PinOff className="size-4" strokeWidth={1.5} />
             )}
           </Button>
 
@@ -189,7 +189,7 @@ export function ResourceDetail({
             aria-label="Delete"
             className="text-danger hover:bg-danger/10 hover:text-danger"
           >
-            <Trash2 className="size-4" strokeWidth={1.75} />
+            <Trash2 className="size-4" strokeWidth={1.5} />
           </Button>
         </div>
       </div>
@@ -208,9 +208,9 @@ export function ResourceDetail({
         className="mb-4 h-auto border-none bg-transparent px-0 text-2xl font-semibold shadow-none focus-visible:ring-0 focus-visible:border-transparent placeholder:text-faint"
       />
 
-      <div className="mb-4 rounded-lg border border-border-subtle bg-surface p-4">
+      <div className="mb-4 rounded-lg bg-elevated shadow-card p-4">
         <div className="mb-3 flex items-center gap-2 text-xs font-semibold text-faint uppercase tracking-wide">
-          <meta.icon className="size-4" strokeWidth={1.75} />
+          <meta.icon className="size-4" strokeWidth={1.5} />
           {meta.label} fields
         </div>
         <KindFields
@@ -274,7 +274,7 @@ export function ResourceDetail({
           className="field-sizing-content min-h-[50vh] w-full resize-y rounded-lg border border-border-subtle bg-transparent px-4 py-3 text-sm leading-relaxed text-foreground outline-none transition-colors duration-150 placeholder:text-faint focus:border-default focus:ring-2 focus:ring-ring/30"
         />
       ) : body.trim() ? (
-        <div className="rounded-lg border border-border-subtle bg-surface px-6 py-4">
+        <div className="rounded-lg bg-elevated shadow-card px-6 py-4">
           <MarkdownRenderer content={body} />
         </div>
       ) : (

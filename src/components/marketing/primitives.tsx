@@ -89,7 +89,7 @@ export function PrimaryLink({
     >
       {children}
       {arrow ? (
-        <ArrowRight className="size-4 transition-transform duration-200 ease-out group-hover/btn:translate-x-0.5" strokeWidth={1.75} />
+        <ArrowRight className="size-4 transition-transform duration-200 ease-out group-hover/btn:translate-x-0.5" strokeWidth={1.5} />
       ) : null}
     </Link>
   );
@@ -123,7 +123,7 @@ export function TextLink({ href, children }: { href: string; children: React.Rea
       <span className="underline decoration-border-default underline-offset-4 transition-colors group-hover/tl:decoration-brand">
         {children}
       </span>
-      <ArrowRight className="size-3.5 transition-transform duration-200 group-hover/tl:translate-x-0.5" strokeWidth={1.75} />
+      <ArrowRight className="size-3.5 transition-transform duration-200 group-hover/tl:translate-x-0.5" strokeWidth={1.5} />
     </Link>
   );
 }

@@ -62,7 +62,7 @@ export function ShortcutsDialog({
       <DialogContent className="max-w-md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <Command className="size-4 text-accent" strokeWidth={1.75} />
+            <Command className="size-4 text-accent" strokeWidth={1.5} />
             Keyboard shortcuts
           </DialogTitle>
           <DialogDescription>
@@ -98,7 +98,7 @@ export function ShortcutsDialog({
                         {parts.filter(Boolean).map((part, i) => (
                           <kbd
                             key={i}
-                            className="rounded border border-border-subtle bg-elevated px-1.5 py-0.5 font-mono text-[11px] font-medium text-foreground"
+                            className="rounded bg-elevated shadow-card px-1.5 py-0.5 font-mono text-[11px] font-medium text-foreground"
                           >
                             {part}
                           </kbd>

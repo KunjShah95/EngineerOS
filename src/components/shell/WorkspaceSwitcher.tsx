@@ -108,12 +108,12 @@ export function WorkspaceSwitcher({ collapsed = false }: { collapsed?: boolean }
               type="button"
               aria-label={`Workspace: ${activeWorkspace?.name ?? "none"}. Switch workspace`}
               className={cn(
-                "flex w-full items-center gap-2 rounded-lg border border-border-subtle bg-surface px-2.5 py-2 text-left transition-colors duration-150 hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
+                "flex w-full items-center gap-2 rounded-lg bg-elevated shadow-card px-2.5 py-2 text-left transition-colors duration-150 hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
                 collapsed && "justify-center px-0"
               )}
             >
               <span className="flex size-6 shrink-0 items-center justify-center rounded-md bg-accent-muted text-accent">
-                <Building2 className="size-3.5" strokeWidth={1.75} />
+                <Building2 className="size-3.5" strokeWidth={1.5} />
               </span>
               {!collapsed && (
                 <>
@@ -127,7 +127,7 @@ export function WorkspaceSwitcher({ collapsed = false }: { collapsed?: boolean }
                       </span>
                     )}
                   </span>
-                  <ChevronsUpDown className="size-3.5 shrink-0 text-faint" strokeWidth={1.75} />
+                  <ChevronsUpDown className="size-3.5 shrink-0 text-faint" strokeWidth={1.5} />
                 </>
               )}
             </button>
@@ -150,12 +150,12 @@ export function WorkspaceSwitcher({ collapsed = false }: { collapsed?: boolean }
                       "size-3.5 shrink-0 text-accent",
                       workspace.id === activeWorkspace?.id ? "opacity-100" : "opacity-0"
                     )}
-                    strokeWidth={2}
+                    strokeWidth={1.75}
                   />
                   <span className="min-w-0 flex-1 truncate">{workspace.name}</span>
                   {role && (
                     <span className="flex shrink-0 items-center gap-1 text-[10px] text-faint">
-                      {role === "Owner" ? null : <Users className="size-2.5" strokeWidth={2} />}
+                      {role === "Owner" ? null : <Users className="size-2.5" strokeWidth={1.75} />}
                       {role}
                     </span>
                   )}
@@ -173,7 +173,7 @@ export function WorkspaceSwitcher({ collapsed = false }: { collapsed?: boolean }
               }}
               className="gap-2"
             >
-              <Plus className="size-3.5 shrink-0" strokeWidth={1.75} />
+              <Plus className="size-3.5 shrink-0" strokeWidth={1.5} />
               New workspace
               {atWorkspaceLimit && (
                 <span className="ml-auto text-[10px] font-semibold uppercase tracking-wide text-accent">

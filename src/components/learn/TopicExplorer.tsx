@@ -62,13 +62,13 @@ export function TopicExplorer({ initialTrack }: { initialTrack?: TrackId }) {
       <div className="flex flex-col gap-4">
         <label className="relative block">
           <span className="sr-only">Search topics</span>
-          <Search aria-hidden className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-faint" strokeWidth={1.75} />
+          <Search aria-hidden className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-faint" strokeWidth={1.5} />
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search: rate limiting, RAG, idempotency, agents..."
-            className="h-11 w-full rounded-lg border border-border-subtle bg-surface pr-3 pl-10 text-sm text-foreground placeholder:text-faint focus-visible:border-default focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+            className="h-11 w-full rounded-lg bg-elevated shadow-card pr-3 pl-10 text-sm text-foreground placeholder:text-faint focus-visible:border-default focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
           />
         </label>
 
@@ -106,7 +106,7 @@ export function TopicExplorer({ initialTrack }: { initialTrack?: TrackId }) {
               <li key={t.id}>
                 <Link
                   href={`/learn/${t.track}/${t.id}`}
-                  className="group flex h-full flex-col rounded-lg border border-border-subtle bg-surface p-5 transition-colors hover:border-default hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+                  className="group flex h-full flex-col rounded-lg bg-elevated shadow-card p-5 transition-colors hover:border-default hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                 >
                   <div className="flex items-center justify-between gap-3">
                     <TrackTag track={t.track} label={TRACK_LABEL[t.track]} />

@@ -84,7 +84,7 @@ export default async function TopicPage({ params }: { params: Params }) {
         </header>
 
         {prerequisites.length > 0 ? (
-          <aside className="mt-8 rounded-lg border border-border-subtle bg-surface p-4 text-sm">
+          <aside className="mt-8 rounded-lg bg-elevated shadow-card p-4 text-sm">
             <p className="label-mono">Read first</p>
             <ul className="mt-2 flex flex-wrap gap-2">
               {prerequisites.map((p) => (

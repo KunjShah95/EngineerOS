@@ -343,7 +343,7 @@ export function SettingsPage() {
                       "size-4 shrink-0 transition-colors duration-150",
                       active ? "text-accent" : "text-secondary"
                     )}
-                    strokeWidth={1.75}
+                    strokeWidth={1.5}
                   />
                   {section.label}
                 </button>
@@ -356,7 +356,7 @@ export function SettingsPage() {
         <div className="min-w-0 flex-1">
           {/* Profile */}
           {activeSection === "profile" && (
-            <section className="rounded-lg border border-default bg-surface p-5">
+            <section className="rounded-lg bg-elevated shadow-card p-5">
               <h2 className="mb-4 text-sm font-semibold">Profile</h2>
 
               <div className="mb-5 flex items-center gap-4">
@@ -376,7 +376,7 @@ export function SettingsPage() {
                     htmlFor="avatar-upload"
                     className="inline-flex cursor-pointer items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-hover"
                   >
-                    <Upload className="size-4" strokeWidth={1.75} />
+                    <Upload className="size-4" strokeWidth={1.5} />
                     {uploading ? "Uploading…" : "Upload avatar"}
                   </Label>
                   <input
@@ -419,7 +419,7 @@ export function SettingsPage() {
 
           {/* Workspace */}
           {activeSection === "workspace" && (
-            <section className="rounded-lg border border-default bg-surface p-5">
+            <section className="rounded-lg bg-elevated shadow-card p-5">
               <h2 className="mb-4 text-sm font-semibold">Workspace</h2>
               <div className="space-y-1.5">
                 <Label htmlFor="workspace-name">Workspace name</Label>
@@ -460,9 +460,9 @@ export function SettingsPage() {
 
           {/* Notifications */}
           {activeSection === "notifications" && (
-            <section className="rounded-lg border border-default bg-surface p-5">
+            <section className="rounded-lg bg-elevated shadow-card p-5">
               <h2 className="mb-4 flex items-center gap-2 text-sm font-semibold">
-                <Bell className="size-4 text-accent" strokeWidth={1.75} />
+                <Bell className="size-4 text-accent" strokeWidth={1.5} />
                 Notifications
               </h2>
               <div className="space-y-1.5">
@@ -483,7 +483,7 @@ export function SettingsPage() {
                   </Button>
                 </div>
                 <p className="flex items-center gap-1.5 text-xs text-faint">
-                  <Mail className="size-3" strokeWidth={1.75} />
+                  <Mail className="size-3" strokeWidth={1.5} />
                   Task reminders from recurring rules are mirrored here when set.
                 </p>
               </div>
@@ -504,9 +504,9 @@ export function SettingsPage() {
 
           {/* AI Provider */}
           {activeSection === "ai" && (
-            <section className="rounded-lg border border-default bg-surface p-5">
+            <section className="rounded-lg bg-elevated shadow-card p-5">
               <h2 className="mb-4 flex items-center gap-2 text-sm font-semibold">
-                <Brain className="size-4 text-accent" strokeWidth={1.75} />
+                <Brain className="size-4 text-accent" strokeWidth={1.5} />
                 AI Provider
               </h2>
               <div className="space-y-3">
@@ -583,9 +583,9 @@ export function SettingsPage() {
 
           {/* Voice Agent */}
           {activeSection === "voice" && (
-            <section className="rounded-lg border border-default bg-surface p-5 space-y-5">
+            <section className="rounded-lg bg-elevated shadow-card p-5 space-y-5">
               <h2 className="flex items-center gap-2 text-sm font-semibold">
-                <Mic className="size-4 text-accent" strokeWidth={1.75} />
+                <Mic className="size-4 text-accent" strokeWidth={1.5} />
                 Voice Agent — BYOK TTS
               </h2>
               <p className="text-xs text-faint">Configure one or more voice providers. Switch between them live from the floating mic button. Keys stored securely per workspace.</p>
@@ -601,7 +601,7 @@ export function SettingsPage() {
               {voiceRows.length > 0 && (
                 <div className="space-y-2">
                   {voiceRows.map((row) => (
-                    <div key={row.provider} className="flex items-center justify-between rounded-lg border border-border-subtle bg-elevated px-4 py-3">
+                    <div key={row.provider} className="flex items-center justify-between rounded-lg bg-elevated shadow-card px-4 py-3">
                       <div>
                         <p className="text-sm font-medium text-foreground capitalize">{row.provider} {row.isDefault && <span className="ml-1 rounded-full bg-accent/15 px-2 py-0.5 text-[10px] text-accent">default</span>}</p>
                         <p className="text-xs text-faint">Speaker: {row.speaker} · {row.languageCode}</p>
@@ -692,7 +692,7 @@ export function SettingsPage() {
 
           {/* Integrations */}
           {activeSection === "integrations" && (
-            <section className="rounded-lg border border-default bg-surface p-5">
+            <section className="rounded-lg bg-elevated shadow-card p-5">
               <h2 className="mb-4 text-sm font-semibold">Integrations</h2>
               <GitHubSection workspaceId={workspace.id} />
             </section>
@@ -700,7 +700,7 @@ export function SettingsPage() {
 
           {/* Appearance */}
           {activeSection === "appearance" && (
-            <section className="rounded-lg border border-default bg-surface p-5">
+            <section className="rounded-lg bg-elevated shadow-card p-5">
               <h2 className="mb-4 text-sm font-semibold">Appearance</h2>
               <div className="flex items-center justify-between">
                 <div>
@@ -715,12 +715,12 @@ export function SettingsPage() {
                 >
                   {theme === "dark" ? (
                     <>
-                      <Moon className="size-4" strokeWidth={1.75} />
+                      <Moon className="size-4" strokeWidth={1.5} />
                       Dark
                     </>
                   ) : (
                     <>
-                      <Sun className="size-4" strokeWidth={1.75} />
+                      <Sun className="size-4" strokeWidth={1.5} />
                       Light
                     </>
                   )}
@@ -731,7 +731,7 @@ export function SettingsPage() {
 
           {/* Data */}
           {activeSection === "data" && (
-            <section className="rounded-lg border border-default bg-surface p-5 space-y-6">
+            <section className="rounded-lg bg-elevated shadow-card p-5 space-y-6">
               <h2 className="text-sm font-semibold">Data</h2>
 
               <div className="space-y-3">
@@ -757,7 +757,7 @@ export function SettingsPage() {
                       toast.success(`Exported ${data.length} notes`);
                     }}
                   >
-                    <Download className="size-4" strokeWidth={1.75} />
+                    <Download className="size-4" strokeWidth={1.5} />
                     Export notes (.md)
                   </Button>
                   <Button
@@ -784,7 +784,7 @@ export function SettingsPage() {
                       toast.success(`Exported ${data.length} tasks`);
                     }}
                   >
-                    <Download className="size-4" strokeWidth={1.75} />
+                    <Download className="size-4" strokeWidth={1.5} />
                     Export tasks (.csv)
                   </Button>
                 </div>
@@ -866,11 +866,11 @@ export function SettingsPage() {
 
           {/* Account */}
           {activeSection === "account" && (
-            <section className="rounded-lg border border-default bg-surface p-5">
+            <section className="rounded-lg bg-elevated shadow-card p-5">
               <h2 className="mb-4 text-sm font-semibold">Account</h2>
               <div className="space-y-3">
                 <Button variant="outline" className="w-full" onClick={() => void logout()}>
-                  <LogOut className="size-4" strokeWidth={1.75} />
+                  <LogOut className="size-4" strokeWidth={1.5} />
                   Log out
                 </Button>
 
@@ -880,7 +880,7 @@ export function SettingsPage() {
                       variant="ghost"
                       className="w-full text-danger hover:bg-danger/10 hover:text-danger"
                     >
-                      <ShieldAlert className="size-4" strokeWidth={1.75} />
+                      <ShieldAlert className="size-4" strokeWidth={1.5} />
                       Delete account
                     </Button>
                   </DialogTrigger>
