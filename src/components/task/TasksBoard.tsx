@@ -126,7 +126,7 @@ export function TasksBoard() {
               </Select>
 
               {/* View toggle */}
-              <div className="flex items-center rounded-lg border border-default bg-surface p-0.5">
+              <div className="flex items-center rounded-lg bg-elevated shadow-card p-0.5">
                 <button
                   type="button"
                   onClick={() => setViewMode("kanban")}
@@ -138,7 +138,7 @@ export function TasksBoard() {
                       : "text-secondary hover:text-foreground"
                   )}
                 >
-                  <Kanban className="size-3.5" strokeWidth={1.75} />
+                  <Kanban className="size-3.5" strokeWidth={1.5} />
                 </button>
                 <button
                   type="button"
@@ -151,12 +151,12 @@ export function TasksBoard() {
                       : "text-secondary hover:text-foreground"
                   )}
                 >
-                  <List className="size-3.5" strokeWidth={1.75} />
+                  <List className="size-3.5" strokeWidth={1.5} />
                 </button>
               </div>
 
               <Button size="sm" onClick={() => setAddStatus("todo")}>
-                <Plus className="size-4" strokeWidth={1.75} />
+                <Plus className="size-4" strokeWidth={1.5} />
                 New Task
               </Button>
             </div>

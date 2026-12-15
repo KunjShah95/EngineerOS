@@ -72,14 +72,14 @@ export function VoiceInboxPage() {
         }
         actions={
           <Button variant="secondary" size="sm" onClick={() => setRecordOpen((v) => !v)}>
-            <Mic className="size-4" strokeWidth={1.75} />
+            <Mic className="size-4" strokeWidth={1.5} />
             {recordOpen ? "Hide recorder" : "Record"}
           </Button>
         }
       />
 
       {recordOpen && (
-        <div className="mb-5 rounded-lg border border-border-subtle bg-surface p-4">
+        <div className="mb-5 rounded-lg bg-elevated shadow-card p-4">
           <p className="mb-3 text-xs font-medium text-secondary">
             Record a standalone voice note — it lands in the inbox, ready to file.
           </p>
@@ -109,7 +109,7 @@ export function VoiceInboxPage() {
 
       {notesLoading ? (
         <p className="flex items-center gap-2 text-sm text-faint">
-          <Loader2 className="size-3.5 animate-spin" strokeWidth={1.75} />
+          <Loader2 className="size-3.5 animate-spin" strokeWidth={1.5} />
           Loading recordings…
         </p>
       ) : filtered.length === 0 ? (
@@ -129,10 +129,10 @@ export function VoiceInboxPage() {
       ) : (
         <ul className="space-y-2">
           {filtered.map((vn) => (
-            <li key={vn.id} className="rounded-lg border border-border-subtle bg-surface p-4">
+            <li key={vn.id} className="rounded-lg bg-elevated shadow-card p-4">
               <div className="flex items-center gap-3">
                 <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-accent-muted text-accent">
-                  <FileAudio className="size-4" strokeWidth={1.75} />
+                  <FileAudio className="size-4" strokeWidth={1.5} />
                 </span>
                 <audio
                   controls
@@ -157,7 +157,7 @@ export function VoiceInboxPage() {
                   className="shrink-0 rounded p-1.5 text-faint transition-colors hover:text-danger"
                   aria-label="Delete voice note"
                 >
-                  <Trash2 className="size-4" strokeWidth={1.75} />
+                  <Trash2 className="size-4" strokeWidth={1.5} />
                 </button>
               </div>
 
@@ -180,7 +180,7 @@ export function VoiceInboxPage() {
                     href={`/notes/${vn.note.id}`}
                     className="inline-flex items-center gap-1 text-accent transition-colors hover:text-accent-hover"
                   >
-                    <FileText className="size-3" strokeWidth={1.75} />
+                    <FileText className="size-3" strokeWidth={1.5} />
                     {vn.note.title}
                   </Link>
                 ) : (
@@ -198,7 +198,7 @@ export function VoiceInboxPage() {
                     disabled={convertToNote.isPending}
                     className="inline-flex items-center gap-1 text-accent transition-colors hover:text-accent-hover disabled:opacity-50"
                   >
-                    <FileText className="size-3" strokeWidth={1.75} />
+                    <FileText className="size-3" strokeWidth={1.5} />
                     Turn into note
                   </button>
                 )}

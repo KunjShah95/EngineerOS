@@ -81,9 +81,9 @@ export function AutomationPage() {
         actions={
           <Button onClick={() => void runNow()} disabled={drain.isPending}>
             {drain.isPending ? (
-              <RefreshCw className="size-3.5 animate-spin" strokeWidth={1.75} />
+              <RefreshCw className="size-3.5 animate-spin" strokeWidth={1.5} />
             ) : (
-              <Play className="size-3.5" strokeWidth={1.75} />
+              <Play className="size-3.5" strokeWidth={1.5} />
             )}
             Run now
           </Button>
@@ -178,9 +178,9 @@ function RecurringSection({
   };
 
   return (
-    <section className="rounded-lg border border-default bg-surface p-5">
+    <section className="rounded-lg bg-elevated shadow-card p-5">
       <div className="mb-4 flex items-center gap-2">
-        <CalendarClock className="size-4 text-accent" strokeWidth={1.75} />
+        <CalendarClock className="size-4 text-accent" strokeWidth={1.5} />
         <h2 className="text-sm font-semibold">Recurring tasks</h2>
         <span className="text-xs text-faint">auto-created when due</span>
       </div>
@@ -214,7 +214,7 @@ function RecurringSection({
                   onClick={() => onDelete(rule.id)}
                   className="shrink-0 rounded p-1.5 text-faint transition-colors hover:bg-surface-hover hover:text-danger"
                 >
-                  <Trash2 className="size-3.5" strokeWidth={1.75} />
+                  <Trash2 className="size-3.5" strokeWidth={1.5} />
                 </button>
               </li>
             );
@@ -318,7 +318,7 @@ function RecurringSection({
         </div>
         <div className="flex items-end sm:col-span-2 lg:col-span-1">
           <Button onClick={() => void submit()} className="w-full">
-            <Plus className="size-3.5" strokeWidth={1.75} />
+            <Plus className="size-3.5" strokeWidth={1.5} />
             Add rule
           </Button>
         </div>
@@ -384,9 +384,9 @@ function TriageSection({
   };
 
   return (
-    <section className="rounded-lg border border-default bg-surface p-5">
+    <section className="rounded-lg bg-elevated shadow-card p-5">
       <div className="mb-4 flex items-center gap-2">
-        <Inbox className="size-4 text-accent" strokeWidth={1.75} />
+        <Inbox className="size-4 text-accent" strokeWidth={1.5} />
         <h2 className="text-sm font-semibold">Quick-capture auto-triage</h2>
         <span className="text-xs text-faint">keyword → note or task</span>
         {rule && (
@@ -419,7 +419,7 @@ function TriageSection({
                 onClick={() => removeAt(i)}
                 className="ml-auto shrink-0 rounded p-1.5 text-faint transition-colors hover:bg-surface-hover hover:text-danger"
               >
-                <Trash2 className="size-3.5" strokeWidth={1.75} />
+                <Trash2 className="size-3.5" strokeWidth={1.5} />
               </button>
             </li>
           ))}
@@ -466,7 +466,7 @@ function TriageSection({
         </div>
         <div className="flex items-end">
           <Button onClick={() => void addRule()} className="w-full" variant="outline">
-            <Plus className="size-3.5" strokeWidth={1.75} />
+            <Plus className="size-3.5" strokeWidth={1.5} />
             Add keyword
           </Button>
         </div>
@@ -504,9 +504,9 @@ function RolloverSection({
   };
 
   return (
-    <section className="rounded-lg border border-default bg-surface p-5">
+    <section className="rounded-lg bg-elevated shadow-card p-5">
       <div className="mb-3 flex items-center gap-2">
-        <Sun className="size-4 text-accent" strokeWidth={1.75} />
+        <Sun className="size-4 text-accent" strokeWidth={1.5} />
         <h2 className="text-sm font-semibold">Daily rollover + reminders</h2>
         {rule && (
           <Switch
@@ -525,7 +525,7 @@ function RolloverSection({
       {rule ? (
         <div className="mt-3 flex items-center gap-3 text-xs text-faint">
           <span className="inline-flex items-center gap-1">
-            <CheckCircle2 className="size-3" strokeWidth={1.75} />
+            <CheckCircle2 className="size-3" strokeWidth={1.5} />
             {rule.last_run_at ? `Last rollover ${new Date(rule.last_run_at).toLocaleString()}` : "Not run yet"}
           </span>
           <button
@@ -533,13 +533,13 @@ function RolloverSection({
             onClick={remove}
             className="ml-auto inline-flex items-center gap-1 text-danger transition-colors hover:opacity-80"
           >
-            <Trash2 className="size-3" strokeWidth={1.75} />
+            <Trash2 className="size-3" strokeWidth={1.5} />
             Disable
           </button>
         </div>
       ) : (
         <Button variant="outline" size="sm" className="mt-3" onClick={() => void create()}>
-          <Plus className="size-3.5" strokeWidth={1.75} />
+          <Plus className="size-3.5" strokeWidth={1.5} />
           Enable daily rollover
         </Button>
       )}

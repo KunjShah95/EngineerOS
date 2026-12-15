@@ -150,9 +150,9 @@ export function NotesList() {
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button size="sm" variant="outline">
-                    <Layout className="size-4" strokeWidth={1.75} />
+                    <Layout className="size-4" strokeWidth={1.5} />
                     From template
-                    <ChevronDown className="size-3.5" strokeWidth={1.75} />
+                    <ChevronDown className="size-3.5" strokeWidth={1.5} />
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
@@ -168,7 +168,7 @@ export function NotesList() {
               </DropdownMenu>
             )}
             <Button size="sm" onClick={() => void newNote()} disabled={createNote.isPending}>
-              <Plus className="size-4" strokeWidth={1.75} />
+              <Plus className="size-4" strokeWidth={1.5} />
               New Note
             </Button>
           </div>
@@ -204,7 +204,7 @@ export function NotesList() {
       {tagFilter !== "all" ? (
         <div className="mt-4 flex items-center gap-2 text-sm">
           <Badge variant="outline" className="gap-1 border-transparent bg-accent-muted text-accent">
-            <Hash className="size-3" strokeWidth={1.75} />
+            <Hash className="size-3" strokeWidth={1.5} />
             {tagFilter}
           </Badge>
           <button
@@ -232,14 +232,14 @@ function NoteRow({ note }: { note: NoteWithRelations }) {
       <Link
         href={`/notes/${note.id}`}
         className={cn(
-          "group flex items-start justify-between gap-4 rounded-lg border border-default bg-surface p-4 transition-colors duration-150",
+          "group flex items-start justify-between gap-4 rounded-lg bg-elevated shadow-card p-4 transition-colors duration-150",
           "hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
         )}
       >
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
             {note.pinned ? (
-              <Pin className="size-3.5 shrink-0 text-accent" strokeWidth={1.75} />
+              <Pin className="size-3.5 shrink-0 text-accent" strokeWidth={1.5} />
             ) : null}
             <h3 className="truncate text-sm font-medium text-foreground">{note.title}</h3>
           </div>

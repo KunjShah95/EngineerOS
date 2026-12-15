@@ -16,7 +16,7 @@ export function ThemeToggle() {
       aria-label={isLight ? "Switch to dark mode" : "Switch to light mode"}
       onClick={() => setTheme(isLight ? "dark" : "light")}
     >
-      {isLight ? <Moon className="size-4" strokeWidth={1.75} /> : <Sun className="size-4" strokeWidth={1.75} />}
+      {isLight ? <Moon className="size-4" strokeWidth={1.5} /> : <Sun className="size-4" strokeWidth={1.5} />}
     </Button>
   );
 }

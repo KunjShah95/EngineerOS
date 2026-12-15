@@ -98,7 +98,7 @@ export default function ObsidianVsEngineerOS() {
             href="/"
             className="inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.08em] text-faint uppercase transition-colors hover:text-foreground"
           >
-            <ArrowLeft className="size-3" strokeWidth={1.75} />
+            <ArrowLeft className="size-3" strokeWidth={1.5} />
             Home
           </Link>
 
@@ -118,7 +118,7 @@ export default function ObsidianVsEngineerOS() {
           </header>
 
           {/* Quick answer */}
-          <div className="mt-10 rounded-lg border border-border-subtle bg-surface p-6">
+          <div className="mt-10 rounded-lg bg-elevated shadow-card p-6">
             <p className="font-mono text-[10px] tracking-[0.18em] text-faint uppercase">
               In short
             </p>
@@ -226,7 +226,7 @@ export default function ObsidianVsEngineerOS() {
           </section>
 
           {/* Verdict */}
-          <section className="mt-16 rounded-xl border border-border-subtle bg-surface p-8">
+          <section className="mt-16 rounded-xl bg-elevated shadow-card p-8">
             <h2 className="font-serif-display text-2xl leading-snug tracking-[-0.015em] text-foreground">
               Bottom line
             </h2>
@@ -241,7 +241,7 @@ export default function ObsidianVsEngineerOS() {
               <Link href="/register">
                 <Button size="lg">
                   Try EngineerOS free
-                  <ArrowRight className="size-4" strokeWidth={1.75} />
+                  <ArrowRight className="size-4" strokeWidth={1.5} />
                 </Button>
               </Link>
               <Link href="/blog/self-hosted-second-brain-supabase-pgvector">
@@ -280,7 +280,7 @@ export default function ObsidianVsEngineerOS() {
                   a: "Some users keep Obsidian for local editing and use EngineerOS for AI-powered search and retrieval. You can export from Obsidian and import into EngineerOS, though you'll need to keep them in sync manually.",
                 },
               ].map((item, i) => (
-                <details key={i} className="group rounded-lg border border-border-subtle bg-surface p-5">
+                <details key={i} className="group rounded-lg bg-elevated shadow-card p-5">
                   <summary className="cursor-pointer font-serif-display text-[15px] font-medium leading-snug text-foreground transition-colors group-hover:text-[color:var(--hero-mint)]">
                     {item.q}
                   </summary>

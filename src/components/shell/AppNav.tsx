@@ -111,53 +111,46 @@ const ADVANCED: NavItem[] = [
 
 const ACCOUNT: NavItem[] = [{ href: "/settings", label: "Settings", icon: Settings }];
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { staggerChildren: 0.04 } },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, x: -8 },
-  visible: { opacity: 1, x: 0, transition: { duration: 0.18 } },
-};
-
+/**
+ * The active item is marked by one pill that slides between links (shared
+ * layoutId), so moving around the app reads as one continuous surface. No
+ * entrance animation: this list is used dozens of times a day.
+ */
 function NavLink({ item, collapsed }: { item: NavItem; collapsed: boolean }) {
   const pathname = usePathname();
   const Icon = item.icon;
   const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
   return (
-    <motion.div variants={itemVariants}>
-      <Link
-        href={item.href}
-        title={collapsed ? item.label : undefined}
-        aria-label={collapsed ? item.label : undefined}
-        aria-current={active ? "page" : undefined}
-        className={cn(
-          "group relative flex items-center py-2 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
-          collapsed ? "justify-center rounded-md px-0" : "gap-2.5 rounded-md px-3",
-          active
-            ? "bg-accent-muted/60 text-foreground"
-            : "text-secondary hover:bg-surface-hover hover:text-foreground"
-        )}
-      >
-        {/* Active indicator rail */}
-        <span
+    <Link
+      href={item.href}
+      title={collapsed ? item.label : undefined}
+      aria-label={collapsed ? item.label : undefined}
+      aria-current={active ? "page" : undefined}
+      className={cn(
+        "group relative flex h-8 items-center text-[13px] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
+        collapsed ? "justify-center rounded-lg px-0" : "gap-2.5 rounded-lg px-2.5",
+        active ? "text-foreground" : "text-secondary hover:bg-surface-hover/70 hover:text-foreground"
+      )}
+    >
+      {active ? (
+        <motion.span
+          layoutId="app-nav-active"
           aria-hidden
-          className={cn(
-            "absolute left-0 top-1/2 h-4 w-0.5 -translate-y-1/2 rounded-full bg-accent transition-all duration-200",
-            active ? "opacity-100" : "opacity-0 group-hover:opacity-40"
-          )}
-        />
-        <Icon
-          className={cn(
-            "size-4 shrink-0 transition-colors duration-150",
-            active ? "text-accent" : "text-secondary group-hover:text-foreground"
-          )}
-          strokeWidth={1.75}
-        />
-        {!collapsed && item.label}
-      </Link>
-    </motion.div>
+          transition={{ type: "spring", stiffness: 500, damping: 40 }}
+          className="absolute inset-0 rounded-lg bg-surface-hover shadow-card"
+        >
+          <span className="absolute top-1/2 left-0 h-3.5 w-[3px] -translate-y-1/2 rounded-r-full bg-accent" />
+        </motion.span>
+      ) : null}
+      <Icon
+        className={cn(
+          "relative size-4 shrink-0 transition-colors duration-150",
+          active ? "text-accent" : "text-faint group-hover:text-foreground"
+        )}
+        strokeWidth={1.5}
+      />
+      {!collapsed && <span className="relative truncate">{item.label}</span>}
+    </Link>
   );
 }
 
@@ -174,7 +167,7 @@ function NavGroup({
     <div className="flex flex-col gap-1">
       {label && !collapsed && (
         /* Mono micro-label, not uppercase Inter — group headers are metadata. */
-        <span className="label-mono px-3">{label}</span>
+        <span className="label-mono px-2.5 text-[10px]">{label}</span>
       )}
       <div className="flex flex-col gap-0.5">
         {items.map((item) => (
@@ -196,12 +189,7 @@ export function AppNav({ collapsed = false }: { collapsed?: boolean }) {
       <WorkspaceSwitcher collapsed={collapsed} />
 
       <div className="flex-1 overflow-y-auto p-3">
-        <motion.div
-          className="flex flex-col gap-6"
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-        >
+        <div className="flex flex-col gap-5">
           <NavGroup items={ESSENTIALS} collapsed={collapsed} />
           <NavGroup label="Library" items={LIBRARY} collapsed={collapsed} />
           <NavGroup label="Learn" items={LEARN} collapsed={collapsed} />
@@ -217,13 +205,13 @@ export function AppNav({ collapsed = false }: { collapsed?: boolean }) {
             title={collapsed ? (advancedToolsOpen ? "Fewer tools" : "Show all tools") : undefined}
             className={cn(
               "flex items-center rounded-lg py-1.5 text-xs font-medium text-faint transition-colors duration-150 hover:bg-surface-hover hover:text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
-              collapsed ? "justify-center px-0" : "gap-2 px-3"
+              collapsed ? "justify-center px-0" : "gap-2 px-2.5"
             )}
           >
             {advancedToolsOpen ? (
-              <SlidersHorizontal className="size-3.5 shrink-0" strokeWidth={1.75} />
+              <SlidersHorizontal className="size-3.5 shrink-0" strokeWidth={1.5} />
             ) : (
-              <Wrench className="size-3.5 shrink-0" strokeWidth={1.75} />
+              <Wrench className="size-3.5 shrink-0" strokeWidth={1.5} />
             )}
             {!collapsed && (
               <>
@@ -235,42 +223,39 @@ export function AppNav({ collapsed = false }: { collapsed?: boolean }) {
                     "size-3 shrink-0 transition-transform duration-150",
                     advancedToolsOpen && "rotate-90"
                   )}
-                  strokeWidth={2}
+                  strokeWidth={1.75}
                 />
               </>
             )}
           </button>
 
           <NavGroup items={ACCOUNT} collapsed={collapsed} />
-        </motion.div>
+        </div>
       </div>
 
       <div className="shrink-0 border-t border-border-subtle p-3">
-        <motion.button
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4 }}
+        <button
           type="button"
           onClick={() => setCommandPaletteOpen(true)}
           aria-label={`Search (${searchShortcut})`}
           title={collapsed ? `Search (${searchShortcut})` : undefined}
           className={cn(
-            "flex w-full items-center border border-border-subtle bg-base/50 text-sm font-medium text-secondary transition-all duration-150 hover:border-accent/30 hover:bg-base hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
-            collapsed ? "justify-center gap-0 rounded-md px-0 py-2" : "gap-2.5 rounded-md px-3 py-2"
+            "flex w-full items-center bg-base/50 text-[13px] font-medium text-secondary shadow-card transition-colors duration-150 hover:bg-base hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
+            collapsed ? "justify-center gap-0 rounded-lg px-0 py-2" : "gap-2.5 rounded-lg px-2.5 py-2"
           )}
         >
-          <Search className="size-4 shrink-0" strokeWidth={1.75} />
+          <Search className="size-4 shrink-0" strokeWidth={1.5} />
           {!collapsed && (
             <>
               Search
               {/* Keycaps are mono and tabular so the column of them in the
                   shortcuts page and this one read the same. */}
-              <kbd className="figure-mono ml-auto rounded border border-border-subtle bg-elevated px-1.5 py-0.5 text-[10px] text-faint">
+              <kbd className="figure-mono ml-auto rounded bg-elevated shadow-card px-1.5 py-0.5 text-[10px] text-faint">
                 {searchShortcut}
               </kbd>
             </>
           )}
-        </motion.button>
+        </button>
       </div>
     </nav>
   );

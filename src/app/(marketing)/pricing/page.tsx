@@ -1,9 +1,8 @@
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 
 import { MarketingNav } from "@/components/marketing/marketing-nav";
 import { MarketingFooter } from "@/components/marketing/marketing-footer";
-import { PricingSection } from "@/components/marketing/pricing-section";
+import { PlanGrid } from "@/components/marketing/plan-grid";
+import { Divider, Eyebrow, Frame, PrimaryLink } from "@/components/marketing/primitives";
 import { PLANS, PLAN_ORDER } from "@/lib/saas/plans";
 import { appOrigin } from "@/lib/app-url";
 
@@ -50,68 +49,58 @@ export default function PricingPage() {
           }),
         }}
       />
+      <div className="min-h-screen bg-base text-foreground">
       <MarketingNav />
-      <main className="relative mx-auto w-full max-w-6xl px-4 pb-24 pt-28 sm:px-6">
-        <header className="mx-auto max-w-2xl text-center">
-          <p className="label-mono">Pricing</p>
-          <h1 className="mt-5 font-serif-display text-[clamp(2.4rem,5.5vw,3.8rem)] font-normal leading-[1.02] tracking-[-0.02em] text-foreground">
-            Your notes are free.{" "}
-            <em className="font-light italic text-[color:var(--signal)]">Always.</em>
-          </h1>
-          <p className="mt-4 text-base leading-relaxed text-secondary">
-            Every plan includes unlimited notes, tasks, projects, daily entries,
-            semantic search and the knowledge graph. Plans buy collaboration,
-            separate contexts and AI volume — never your own data back.
-          </p>
-        </header>
-
-        <div className="mt-14">
-          <PricingSection />
-        </div>
-
-        {/* The BYOK waiver is the most surprising and most likeable rule here, so
-            it gets its own paragraph instead of hiding in a limits table. */}
-        <section className="mx-auto mt-16 max-w-2xl rounded-lg border border-border-subtle bg-surface p-6">
-          <h2 className="font-serif-display text-xl font-normal tracking-[-0.01em] text-foreground">
-            One AI key, no assistant limit
+      <main>
+        <Frame className="px-4 pt-36 pb-16 sm:px-8 md:pt-44">
+          <header className="max-w-3xl">
+            <Eyebrow>Pricing</Eyebrow>
+            <h1 className="mt-6 font-serif-display text-5xl leading-[1.02] font-normal tracking-[-0.035em] text-foreground md:text-7xl">
+              Your notes are free. <em className="font-light text-brand-text italic">Always.</em>
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-secondary">
+              Every plan includes unlimited notes, tasks, projects, daily notes, semantic search and the knowledge
+              graph. Plans buy collaboration, separate contexts and AI volume, never your own data back.
+            </p>
+          </header>
+          <div className="mt-16">
+            <PlanGrid />
+          </div>
+        </Frame>
+        <Divider />
+        <Frame className="grid gap-px bg-border-subtle md:grid-cols-2">
+          <section className="bg-base px-4 py-14 sm:px-8">
+            <p className="font-mono text-[11px] tracking-wider text-brand-text uppercase">Your key</p>
+            <h2 className="mt-4 text-xl font-medium text-foreground">One AI key, no assistant limit</h2>
+            <p className="mt-3 text-sm leading-relaxed text-secondary">
+              Every AI feature (assistant, semantic search, PDF chat, voice transcription) works with your own provider
+              key. Save one in Settings and assistant usage stops counting against any plan, because it is billed to
+              your provider account, not to us. You are never charged twice for the same tokens. Without a key, the
+              assistant falls back to local keyword retrieval and extractive answers.
+            </p>
+          </section>
+          <section className="bg-base px-4 py-14 sm:px-8">
+            <p className="font-mono text-[11px] tracking-wider text-brand-text uppercase">Your database</p>
+            <h2 className="mt-4 text-xl font-medium text-foreground">Self-hosting</h2>
+            <p className="mt-3 text-sm leading-relaxed text-secondary">
+              EngineerOS runs against your own Supabase project. Deploy it, keep your data on your own account, and
+              there is nothing to pay us. Plans apply to hosted workspaces once billing is configured; an instance
+              that hasn&apos;t enabled it enforces no limits.
+            </p>
+          </section>
+        </Frame>
+        <Divider />
+        <Frame className="px-4 py-24 text-center sm:px-8">
+          <h2 className="font-serif-display text-4xl tracking-[-0.03em] text-foreground md:text-5xl">
+            Start with one repo.
           </h2>
-          <p className="mt-2 text-sm leading-relaxed text-secondary">
-            Every AI feature — assistant, semantic search, PDF chat, voice
-            transcription — works without an account on our side. Save your own
-            provider key in Settings and your assistant usage stops counting
-            against any plan, because that usage is billed to your provider
-            account, not to us. You are never charged twice for the same tokens.
-          </p>
-          <p className="mt-3 text-sm leading-relaxed text-secondary">
-            Without a key, the assistant falls back to local keyword retrieval and
-            extractive answers. The app is fully usable on the free plan with no
-            AI configured at all.
-          </p>
-        </section>
-
-        <section className="mx-auto mt-10 max-w-2xl rounded-lg border border-border-subtle bg-surface p-6">
-          <h2 className="font-serif-display text-xl font-normal tracking-[-0.01em] text-foreground">
-            Self-hosting
-          </h2>
-          <p className="mt-2 text-sm leading-relaxed text-secondary">
-            EngineerOS runs against your own Supabase project. Deploy it, keep your
-            data on your own account, and there is nothing to pay us. Plans apply
-            to hosted workspaces once billing is configured; an instance that
-            hasn&apos;t enabled it enforces no limits.
-          </p>
-        </section>
-
-        <div className="mt-14 text-center">
-          <Link
-            href="/register"
-            className="inline-flex h-10 items-center gap-2 rounded-md bg-accent px-6 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
-          >
-            Create your workspace
-            <ArrowRight className="size-4" strokeWidth={1.75} />
-          </Link>
-        </div>
+          <div className="mt-8 flex justify-center">
+            <PrimaryLink href="/register">Create your workspace</PrimaryLink>
+          </div>
+        </Frame>
       </main>
       <MarketingFooter />
+      </div>
     </>
   );
 }

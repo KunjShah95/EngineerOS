@@ -39,7 +39,7 @@ export default function LearnPage() {
               <Link
                 key={t.id}
                 href={`/learn/${t.id}`}
-                className="group rounded-lg border border-border-subtle bg-surface p-6 transition-colors hover:border-default hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+                className="group rounded-lg bg-elevated shadow-card p-6 transition-colors hover:border-default hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
               >
                 <p className={cn("font-mono text-[10px] tracking-[0.16em] uppercase", TRACK_STYLE[t.id].text)}>
                   {t.topics.length} topics · ~{Math.round(minutes / 6) / 10} h
@@ -51,7 +51,7 @@ export default function LearnPage() {
                 <p className="mt-3 text-sm leading-relaxed text-secondary">{t.description}</p>
                 <span className="mt-5 inline-flex items-center gap-1.5 text-sm text-foreground">
                   Open track
-                  <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" strokeWidth={1.75} />
+                  <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" strokeWidth={1.5} />
                 </span>
               </Link>
             );

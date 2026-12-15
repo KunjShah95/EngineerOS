@@ -342,7 +342,7 @@ export function EventEditorModal({
         <DialogFooter className="flex items-center justify-between sm:justify-between">
           {isEdit ? (
             <Button variant="ghost" size="sm" onClick={remove} aria-label="Delete event">
-              <Trash2 className="size-4" strokeWidth={1.75} />
+              <Trash2 className="size-4" strokeWidth={1.5} />
               Delete
             </Button>
           ) : <span />}

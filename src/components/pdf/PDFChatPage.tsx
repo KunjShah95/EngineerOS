@@ -169,7 +169,7 @@ export function PDFChatPage() {
 
           {docsLoading ? (
             <p className="flex items-center gap-2 text-sm text-faint">
-              <Loader2 className="size-3.5 animate-spin" strokeWidth={1.75} />
+              <Loader2 className="size-3.5 animate-spin" strokeWidth={1.5} />
               Loading documents…
             </p>
           ) : (
@@ -184,7 +184,7 @@ export function PDFChatPage() {
                       activeId === doc.id && "bg-accent-muted/50"
                     )}
                   >
-                    <FileText className="size-4 shrink-0 text-accent" strokeWidth={1.75} />
+                    <FileText className="size-4 shrink-0 text-accent" strokeWidth={1.5} />
                     <span className="min-w-0 flex-1 truncate text-sm text-foreground">{doc.title}</span>
                     <span className="shrink-0 font-mono text-[10px] text-faint">
                       {Math.round(doc.char_count / 1000)}k
@@ -200,7 +200,7 @@ export function PDFChatPage() {
         </div>
 
         {/* Chat panel */}
-        <div className="flex min-h-[480px] flex-col rounded-lg border border-default bg-surface">
+        <div className="flex min-h-[480px] flex-col rounded-lg bg-elevated shadow-card">
           {!activeDoc ? (
             <div className="flex flex-1 items-center justify-center p-8">
               <EmptyState
@@ -213,7 +213,7 @@ export function PDFChatPage() {
             <>
               <div className="flex items-center justify-between gap-2 border-b border-border-subtle px-4 py-3">
                 <p className="flex min-w-0 items-center gap-2 text-sm font-medium text-foreground">
-                  <FileText className="size-4 shrink-0 text-accent" strokeWidth={1.75} />
+                  <FileText className="size-4 shrink-0 text-accent" strokeWidth={1.5} />
                   <span className="truncate">{activeDoc.title}</span>
                 </p>
                 <Button
@@ -229,7 +229,7 @@ export function PDFChatPage() {
                     setMessages([]);
                   }}
                 >
-                  <Trash2 className="size-4 text-danger" strokeWidth={1.75} />
+                  <Trash2 className="size-4 text-danger" strokeWidth={1.5} />
                 </Button>
               </div>
 
@@ -251,7 +251,7 @@ export function PDFChatPage() {
                   >
                     {m.role === "assistant" && (
                       <p className="mb-1 flex items-center gap-1.5 text-[10px] font-semibold text-faint uppercase">
-                        <Bot className="size-3" strokeWidth={1.75} />
+                        <Bot className="size-3" strokeWidth={1.5} />
                         EngineerOS{m.local ? " · local mode" : ""}
                       </p>
                     )}
@@ -260,7 +260,7 @@ export function PDFChatPage() {
                 ))}
                 {chat.isPending && (
                   <div className="mr-auto flex items-center gap-2 rounded-lg border border-border-subtle bg-base px-4 py-2.5 text-sm text-faint">
-                    <Loader2 className="size-3.5 animate-spin" strokeWidth={1.75} />
+                    <Loader2 className="size-3.5 animate-spin" strokeWidth={1.5} />
                     Reading the document…
                   </div>
                 )}
@@ -277,7 +277,7 @@ export function PDFChatPage() {
                   className="min-w-0 flex-1 rounded-md border border-border-default bg-base px-3 py-2 text-sm text-foreground outline-none transition-colors placeholder:text-faint focus:border-accent/60 focus:ring-2 focus:ring-ring/30"
                 />
                 <Button size="icon" onClick={() => void send()} disabled={!question.trim() || chat.isPending} aria-label="Send">
-                  <Send className="size-4" strokeWidth={1.75} />
+                  <Send className="size-4" strokeWidth={1.5} />
                 </Button>
               </div>
             </>

@@ -15,7 +15,7 @@ export function CompleteButton({ id }: { id: string }) {
       onClick={() => toggle(id)}
       aria-pressed={done}
     >
-      <Check className="size-4" strokeWidth={1.75} />
+      <Check className="size-4" strokeWidth={1.5} />
       {done ? "Completed" : "Mark as done"}
     </Button>
   );

@@ -3,177 +3,173 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 
-import { BrandMark } from "@/components/brand/BrandMark";
-import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/shell/ThemeToggle";
+import { ease } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
-/**
- * Four destinations, in the order a visitor decides: what you teach, how it
- * connects, what it costs, and how to use it from an agent. Everything else
- * (blog, comparisons, legal) lives in the footer.
- */
 const links = [
+  { href: "/#how", label: "How it works" },
   { href: "/learn", label: "Learn" },
-  { href: "/map", label: "Map" },
-  { href: "/pricing", label: "Pricing" },
   { href: "/connect", label: "For agents" },
+  { href: "/pricing", label: "Pricing" },
 ];
 
 function isActive(pathname: string, href: string) {
+  if (href.startsWith("/#")) return false;
   return pathname === href || pathname.startsWith(href + "/");
 }
 
+/** The prompt mark: the product is a thing you type into. */
+export function Logo() {
+  return (
+    <span className="flex items-center gap-2">
+      <span
+        aria-hidden
+        className="flex size-6 items-center justify-center rounded-md bg-brand font-mono text-[11px] leading-none font-semibold text-brand-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.35)]"
+      >
+        &gt;_
+      </span>
+      <span className="text-sm font-semibold tracking-tight text-foreground">EngineerOS</span>
+    </span>
+  );
+}
+
+/**
+ * Floating nav. It tightens into a pill once you scroll, so it takes less of
+ * the page while you read and is still one move away.
+ */
 export function MarketingNav() {
-  const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
-  // The menu is open only for the route it was opened on, so navigating closes it.
+  const [scrolled, setScrolled] = useState(false);
   const [openAt, setOpenAt] = useState<string | null>(null);
-  const mobileOpen = openAt === pathname;
-  const setMobileOpen = (next: boolean | ((v: boolean) => boolean)) => {
-    const value = typeof next === "function" ? next(mobileOpen) : next;
-    setOpenAt(value ? pathname : null);
-  };
+  const open = openAt === pathname;
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Lock body scroll when mobile menu is open
   useEffect(() => {
-    document.body.style.overflow = mobileOpen ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
-  }, [mobileOpen]);
-
-  const closeMobile = () => setMobileOpen(false);
-
-  useEffect(() => {
-    if (!mobileOpen) return;
+    document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpenAt(null);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [mobileOpen]);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
 
   return (
     <>
-      <header
-        className={cn(
-          "fixed inset-x-0 top-0 z-50 transition-all duration-200",
-          scrolled
-            ? "border-b border-border-subtle bg-base/80 backdrop-blur-md"
-            : "border-b border-transparent bg-transparent"
-        )}
-      >
-        <div className="mx-auto flex h-16 w-full max-w-6xl items-center px-4 sm:px-6">
+      <header className="fixed inset-x-0 top-3 z-50 px-3">
+        <motion.div
+          initial={false}
+          animate={{ maxWidth: scrolled ? 760 : 1152 }}
+          transition={{ type: "spring", stiffness: 260, damping: 34 }}
+          className={cn(
+            "mx-auto flex h-14 items-center gap-2 rounded-xl px-3 transition-[background-color,box-shadow] duration-300",
+            scrolled || open ? "bg-elevated/80 shadow-lift backdrop-blur-xl" : "bg-transparent"
+          )}
+        >
           <Link
             href="/"
-            className="flex items-center gap-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
             aria-label="EngineerOS home"
+            className="rounded-md px-1 py-1 focus-visible:outline-2 focus-visible:outline-brand"
           >
-            {/* A prompt, not a logo blob. The product is a tool you type into,
-                so the mark is the one glyph that says so — and it costs nothing
-                where a gradient chip with a glow would. */}
-            <BrandMark />
-            <span className="text-sm font-semibold tracking-tight text-foreground">
-              EngineerOS
-            </span>
+            <Logo />
           </Link>
 
-          <nav className="ml-10 hidden flex-1 items-center gap-1 md:flex" aria-label="Sections">
-            {links.map((link) => {
-              const active = isActive(pathname, link.href);
+          <nav aria-label="Main" className="mx-auto hidden items-center md:flex">
+            {links.map((l) => {
+              const active = isActive(pathname, l.href);
               return (
                 <Link
-                  key={link.href}
-                  href={link.href}
+                  key={l.href}
+                  href={l.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "relative rounded-md px-3 py-2 text-sm transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
+                    "rounded-md px-3 py-1.5 text-sm transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-brand",
                     active ? "text-foreground" : "text-secondary hover:text-foreground"
                   )}
                 >
-                  {link.label}
-                  {active ? (
-                    <span aria-hidden className="absolute inset-x-3 -bottom-px h-px bg-[color:var(--accent)]" />
-                  ) : null}
+                  {l.label}
                 </Link>
               );
             })}
           </nav>
 
-          <div className="ml-auto flex items-center gap-1.5">
+          <div className="ml-auto flex items-center gap-1 md:ml-0">
             <ThemeToggle />
-            <Link href="/login" className="hidden sm:block">
-              <Button variant="ghost" size="sm">
-                Log in
-              </Button>
-            </Link>
-            <Link href="/register" className="hidden md:block">
-              <Button size="sm">
-                Start free
-                <ArrowRight className="size-4" strokeWidth={1.75} />
-              </Button>
-            </Link>
-            {/* Mobile hamburger */}
-            <button
-              className="flex size-9 items-center justify-center rounded-md text-secondary transition-colors hover:bg-surface-hover hover:text-foreground md:hidden"
-              aria-label={mobileOpen ? "Close menu" : "Open menu"}
-              onClick={() => setMobileOpen((v) => !v)}
+            <Link
+              href="/login"
+              className="hidden rounded-md px-3 py-1.5 text-sm text-secondary transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-brand sm:block"
             >
-              {mobileOpen ? <X className="size-5" strokeWidth={1.75} /> : <Menu className="size-5" strokeWidth={1.75} />}
+              Log in
+            </Link>
+            <Link
+              href="/register"
+              className="hidden h-9 items-center rounded-lg bg-brand px-3.5 text-sm font-medium text-brand-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.35)] transition-[background-color,transform] duration-150 hover:bg-[color-mix(in_srgb,var(--brand)_88%,white)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand md:inline-flex"
+            >
+              Start free
+            </Link>
+            <button
+              type="button"
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+              onClick={() => setOpenAt(open ? null : pathname)}
+              className="flex size-9 items-center justify-center rounded-md text-secondary hover:text-foreground focus-visible:outline-2 focus-visible:outline-brand md:hidden"
+            >
+              {open ? <X className="size-5" strokeWidth={1.5} /> : <Menu className="size-5" strokeWidth={1.5} />}
             </button>
           </div>
-        </div>
+        </motion.div>
       </header>
 
-      {/* Mobile slide-down menu */}
       <AnimatePresence>
-        {mobileOpen && (
+        {open ? (
           <motion.div
-            key="mobile-nav"
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.18, ease: "easeOut" }}
-            className="fixed inset-x-0 top-16 z-40 border-b border-border-subtle bg-base/95 px-4 pb-5 pt-4 shadow-xl backdrop-blur-md md:hidden"
+            initial={{ opacity: 0, y: -8, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -6, transition: { duration: 0.12 } }}
+            transition={{ duration: 0.2, ease: ease.out }}
+            className="fixed inset-x-3 top-[4.75rem] z-40 origin-top rounded-xl bg-elevated p-2 shadow-lift md:hidden"
           >
-            <nav className="flex flex-col gap-1" aria-label="Mobile sections">
-              {links.map((link) => (
+            <nav aria-label="Mobile" className="flex flex-col">
+              {links.map((l) => (
                 <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={closeMobile}
-                  aria-current={isActive(pathname, link.href) ? "page" : undefined}
-                  className={cn(
-                    "rounded-md px-3 py-3 text-base transition-colors duration-150 hover:bg-surface-hover",
-                    isActive(pathname, link.href) ? "text-foreground" : "text-secondary"
-                  )}
+                  key={l.href}
+                  href={l.href}
+                  onClick={() => setOpenAt(null)}
+                  className="rounded-lg px-3 py-3 text-base text-foreground hover:bg-surface-hover"
                 >
-                  {link.label}
+                  {l.label}
                 </Link>
               ))}
             </nav>
-            <div className="mt-4 flex flex-col gap-2 border-t border-border-subtle pt-4">
-              <Link href="/login" onClick={closeMobile}>
-                <Button variant="secondary" size="sm" className="w-full">
-                  Log in
-                </Button>
+            <div className="mt-2 grid grid-cols-2 gap-2 border-t border-border-subtle pt-3">
+              <Link
+                href="/login"
+                onClick={() => setOpenAt(null)}
+                className="flex h-11 items-center justify-center rounded-lg bg-surface text-sm text-foreground shadow-frame"
+              >
+                Log in
               </Link>
-              <Link href="/register" onClick={closeMobile}>
-                <Button size="sm" className="w-full">
-                  Start free
-                  <ArrowRight className="size-4" strokeWidth={1.75} />
-                </Button>
+              <Link
+                href="/register"
+                onClick={() => setOpenAt(null)}
+                className="flex h-11 items-center justify-center rounded-lg bg-brand text-sm font-medium text-brand-ink"
+              >
+                Start free
               </Link>
             </div>
           </motion.div>
-        )}
+        ) : null}
       </AnimatePresence>
     </>
   );

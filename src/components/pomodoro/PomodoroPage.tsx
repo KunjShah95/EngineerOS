@@ -103,7 +103,7 @@ export function PomodoroPage() {
         className="mb-8"
         actions={
           <Button variant="ghost" size="icon" aria-label="Pomodoro settings" onClick={() => setShowSettings(!showSettings)}>
-            <Settings className="size-4" strokeWidth={1.75} />
+            <Settings className="size-4" strokeWidth={1.5} />
           </Button>
         }
       />
@@ -155,7 +155,7 @@ export function PomodoroPage() {
       {/* Controls */}
       <div className="flex items-center justify-center gap-3">
         <Button variant="ghost" size="icon" onClick={reset} aria-label="Reset">
-          <RotateCcw className="size-4" strokeWidth={1.75} />
+          <RotateCcw className="size-4" strokeWidth={1.5} />
         </Button>
         <Button
           size="lg"
@@ -164,9 +164,9 @@ export function PomodoroPage() {
           aria-label={running ? "Pause" : "Start"}
         >
           {running ? (
-            <><Pause className="size-5" strokeWidth={1.75} /> Pause</>
+            <><Pause className="size-5" strokeWidth={1.5} /> Pause</>
           ) : (
-            <><Play className="size-5" strokeWidth={1.75} /> Start</>
+            <><Play className="size-5" strokeWidth={1.5} /> Start</>
           )}
         </Button>
         <Button
@@ -176,7 +176,7 @@ export function PomodoroPage() {
           aria-label="Skip to next phase"
           title="Skip"
         >
-          <Coffee className="size-4" strokeWidth={1.75} />
+          <Coffee className="size-4" strokeWidth={1.5} />
         </Button>
       </div>
 
@@ -195,7 +195,7 @@ export function PomodoroPage() {
 
       {/* Settings panel */}
       {showSettings && (
-        <div className="mt-8 rounded-xl border border-default bg-surface p-5 space-y-4">
+        <div className="mt-8 rounded-xl bg-elevated shadow-card p-5 space-y-4">
           <h3 className="text-sm font-semibold">Timer settings (minutes)</h3>
           {(["work", "short_break", "long_break"] as Phase[]).map((p) => (
             <div key={p} className="flex items-center justify-between">

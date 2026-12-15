@@ -38,7 +38,7 @@ export function TaskCard({ task, onOpen, blocked = false }: TaskCardProps) {
         if (e.key === "Enter") onOpen(task.id);
       }}
       className={cn(
-        "group cursor-grab touch-none rounded-lg border border-default bg-surface p-3 shadow-card transition-all duration-150",
+        "group cursor-grab touch-none rounded-lg bg-elevated shadow-card p-3 shadow-card transition-all duration-150",
         "hover:-translate-y-0.5 hover:border-accent/30 hover:bg-surface-hover hover:shadow-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
         "active:cursor-grabbing",
         task.status === "done" && "opacity-70"
@@ -77,21 +77,21 @@ export function TaskCard({ task, onOpen, blocked = false }: TaskCardProps) {
             className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] font-medium text-warning"
             title="Blocked by an open dependency"
           >
-            <GitBranch className="size-3.5" strokeWidth={1.75} />
+            <GitBranch className="size-3.5" strokeWidth={1.5} />
             Blocked
           </span>
         ) : null}
 
         {task.due_date ? (
           <span className="inline-flex items-center gap-1">
-            <CalendarDays className="size-3.5" strokeWidth={1.75} />
+            <CalendarDays className="size-3.5" strokeWidth={1.5} />
             {task.due_date}
           </span>
         ) : null}
 
         {task.estimate != null ? (
           <span className="inline-flex items-center gap-1">
-            <Timer className="size-3.5" strokeWidth={1.75} />
+            <Timer className="size-3.5" strokeWidth={1.5} />
             {task.estimate}h
           </span>
         ) : null}

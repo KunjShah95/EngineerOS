@@ -80,9 +80,9 @@ export function TeamSection() {
   };
 
   return (
-    <section className="rounded-lg border border-default bg-surface p-5">
+    <section className="rounded-lg bg-elevated shadow-card p-5">
       <h2 className="mb-1 flex items-center gap-2 text-sm font-semibold">
-        <Users className="size-4 text-accent" strokeWidth={1.75} />
+        <Users className="size-4 text-accent" strokeWidth={1.5} />
         Team
       </h2>
       <p className="mb-4 text-xs text-faint">
@@ -123,7 +123,7 @@ export function TeamSection() {
                 }
                 className="shrink-0 rounded p-1 text-faint transition-colors hover:bg-danger/10 hover:text-danger"
               >
-                <Trash2 className="size-3.5" strokeWidth={1.75} />
+                <Trash2 className="size-3.5" strokeWidth={1.5} />
               </button>
             )}
           </li>
@@ -157,7 +157,7 @@ export function TeamSection() {
             <option value="viewer">Viewer (read-only, coming soon)</option>
           </select>
           <Button onClick={() => void submit()} disabled={invite.isPending || !email.trim()}>
-            <UserPlus className="size-4" strokeWidth={1.75} />
+            <UserPlus className="size-4" strokeWidth={1.5} />
             {invite.isPending ? "Inviting…" : "Invite"}
           </Button>
         </div>
@@ -179,7 +179,7 @@ export function TeamSection() {
                 key={pendingInvite.id}
                 className="flex items-center gap-2 rounded-md border border-border-subtle bg-base/40 px-3 py-2"
               >
-                <Mail className="size-3.5 shrink-0 text-faint" strokeWidth={1.75} />
+                <Mail className="size-3.5 shrink-0 text-faint" strokeWidth={1.5} />
                 <span className="min-w-0 flex-1 truncate text-sm text-foreground">
                   {pendingInvite.email}
                 </span>
@@ -193,7 +193,7 @@ export function TeamSection() {
                   onClick={() => void copyLink(pendingInvite.acceptPath)}
                   className="shrink-0 rounded p-1 text-faint transition-colors hover:bg-surface-hover hover:text-foreground"
                 >
-                  <Copy className="size-3.5" strokeWidth={1.75} />
+                  <Copy className="size-3.5" strokeWidth={1.5} />
                 </button>
                 <button
                   type="button"
@@ -205,7 +205,7 @@ export function TeamSection() {
                   }
                   className="shrink-0 rounded p-1 text-faint transition-colors hover:bg-danger/10 hover:text-danger"
                 >
-                  <Trash2 className="size-3.5" strokeWidth={1.75} />
+                  <Trash2 className="size-3.5" strokeWidth={1.5} />
                 </button>
               </li>
             ))}
@@ -215,7 +215,7 @@ export function TeamSection() {
 
       {gate && (
         <p className="mt-4 flex items-center gap-2 rounded-md border border-accent/30 bg-accent-muted/30 px-3 py-2 text-xs text-secondary">
-          <Users className="size-3.5 shrink-0 text-accent" strokeWidth={1.75} />
+          <Users className="size-3.5 shrink-0 text-accent" strokeWidth={1.5} />
           {members.length} of {entitlements.limits.seats ?? "∞"} seats used.
           <button
             type="button"
@@ -234,7 +234,7 @@ export function TeamSection() {
 
 function SectionCard({ title, description }: { title: string; description: string }) {
   return (
-    <section className="rounded-lg border border-default bg-surface p-5">
+    <section className="rounded-lg bg-elevated shadow-card p-5">
       <h2 className="mb-1 text-sm font-semibold">{title}</h2>
       <p className="text-xs text-faint">{description}</p>
     </section>

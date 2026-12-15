@@ -75,10 +75,10 @@ export function NoteAttachments({
   };
 
   return (
-    <div className="rounded-lg border border-border-subtle bg-surface p-4">
+    <div className="rounded-lg bg-elevated shadow-card p-4">
       <div className="mb-3 flex items-center justify-between gap-2">
         <p className="flex items-center gap-1.5 text-xs font-semibold text-secondary uppercase tracking-wide">
-          <Paperclip className="size-3.5" strokeWidth={1.75} />
+          <Paperclip className="size-3.5" strokeWidth={1.5} />
           Attachments
           {attachments && attachments.length > 0 ? ` (${attachments.length})` : ""}
         </p>
@@ -99,9 +99,9 @@ export function NoteAttachments({
           disabled={upload.isPending}
         >
           {upload.isPending ? (
-            <Loader2 className="size-3.5 animate-spin" strokeWidth={1.75} />
+            <Loader2 className="size-3.5 animate-spin" strokeWidth={1.5} />
           ) : (
-            <Upload className="size-3.5" strokeWidth={1.75} />
+            <Upload className="size-3.5" strokeWidth={1.5} />
           )}
           Attach
         </Button>
@@ -122,7 +122,7 @@ export function NoteAttachments({
                 key={a.id}
                 className="group flex items-center gap-3 rounded-md border border-border-subtle px-3 py-2 text-sm transition-colors hover:bg-surface-hover"
               >
-                <Icon className="size-4 shrink-0 text-secondary" strokeWidth={1.75} />
+                <Icon className="size-4 shrink-0 text-secondary" strokeWidth={1.5} />
                 <span className="min-w-0 flex-1 truncate" title={a.name}>
                   {a.name}
                 </span>
@@ -141,7 +141,7 @@ export function NoteAttachments({
                   aria-label={`Open ${a.name}`}
                   className="shrink-0 rounded p-1 text-faint opacity-0 transition-all hover:bg-surface-hover hover:text-accent focus-visible:opacity-100 group-hover:opacity-100"
                 >
-                  <ExternalLink className="size-3.5" strokeWidth={1.75} />
+                  <ExternalLink className="size-3.5" strokeWidth={1.5} />
                 </a>
                 <button
                   type="button"
@@ -149,7 +149,7 @@ export function NoteAttachments({
                   aria-label={`Delete ${a.name}`}
                   className="shrink-0 rounded p-1 text-faint opacity-0 transition-all hover:bg-danger/10 hover:text-danger focus-visible:opacity-100 group-hover:opacity-100"
                 >
-                  <Trash2 className="size-3.5" strokeWidth={1.75} />
+                  <Trash2 className="size-3.5" strokeWidth={1.5} />
                 </button>
               </li>
             );

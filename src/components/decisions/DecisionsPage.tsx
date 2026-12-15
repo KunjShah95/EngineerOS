@@ -78,7 +78,7 @@ export function DecisionsPage() {
           onClick={() => setView("review")}
           className="mb-5 flex w-full items-center gap-2 rounded-lg border border-warning/40 bg-warning/10 px-3 py-2 text-left text-sm text-foreground transition-colors hover:bg-warning/15"
         >
-          <AlertTriangle className="size-4 shrink-0 text-warning" strokeWidth={1.75} />
+          <AlertTriangle className="size-4 shrink-0 text-warning" strokeWidth={1.5} />
           {alertsByEarlier.size} decision{alertsByEarlier.size > 1 ? "s" : ""} may be out of date — a newer decision
           looks like it reverses {alertsByEarlier.size > 1 ? "them" : "it"}.
           <span className="ml-auto text-xs font-medium text-accent">Review</span>
@@ -88,7 +88,7 @@ export function DecisionsPage() {
       {(decisions?.length ?? 0) > 0 && (
         <div className="mb-5 flex flex-wrap items-center gap-3">
           <div className="relative min-w-48 flex-1">
-            <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-faint" strokeWidth={1.75} />
+            <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-faint" strokeWidth={1.5} />
             <Input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
@@ -244,7 +244,7 @@ function DecisionCard({
 
       <footer className="mt-4 flex items-center gap-4 text-xs">
         <Link href={`/notes/${d.note_id}`} className="inline-flex items-center gap-1 text-accent hover:text-accent-hover">
-          <FileText className="size-3.5" strokeWidth={1.75} />
+          <FileText className="size-3.5" strokeWidth={1.5} />
           Source note
         </Link>
         {d.source_url && (
@@ -254,7 +254,7 @@ function DecisionCard({
             rel="noreferrer"
             className="inline-flex items-center gap-1 text-secondary hover:text-foreground"
           >
-            <ExternalLink className="size-3.5" strokeWidth={1.75} />
+            <ExternalLink className="size-3.5" strokeWidth={1.5} />
             Pull request
           </a>
         )}
@@ -270,7 +270,7 @@ function DecisionCard({
           className="ml-auto inline-flex items-center gap-1 text-faint transition-colors hover:text-foreground"
           aria-label={`Remove decision: ${d.title}`}
         >
-          <Trash2 className="size-3.5" strokeWidth={1.75} />
+          <Trash2 className="size-3.5" strokeWidth={1.5} />
           Not a decision
         </button>
       </footer>
@@ -300,7 +300,7 @@ function ConflictAlert({
   return (
     <div className="mb-3 rounded-lg border border-warning/40 bg-warning/10 p-3 text-xs" role="alert">
       <p className="mb-1 flex items-center gap-1.5 font-semibold text-foreground">
-        <AlertTriangle className="size-3.5 text-warning" strokeWidth={1.75} />
+        <AlertTriangle className="size-3.5 text-warning" strokeWidth={1.5} />
         {alert.relation === "supersedes" ? "May be reversed by" : "May conflict with"}{" "}
         {newer ? (
           <Link href={`/notes/${newer.note_id}`} className="text-accent hover:text-accent-hover">

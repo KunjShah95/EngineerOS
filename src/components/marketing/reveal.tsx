@@ -1,6 +1,8 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+
+import { ease } from "@/lib/motion";
 
 interface RevealProps {
   children: React.ReactNode;
@@ -10,17 +12,18 @@ interface RevealProps {
   y?: number;
 }
 
-/** Quiet scroll-into-view reveal. One entrance per section, nothing looping. */
-export function Reveal({ children, className, delay = 0, y = 18 }: RevealProps) {
-  const prefersReducedMotion = useReducedMotion();
-
+/**
+ * The one entrance used on the public pages: opacity, a 10px blur and a short
+ * rise, once. Reduced motion is handled globally by <MotionConfig>.
+ */
+export function Reveal({ children, className, delay = 0, y = 10 }: RevealProps) {
   return (
     <motion.div
       className={className}
-      initial={prefersReducedMotion ? false : { opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-70px" }}
-      transition={{ duration: 0.55, delay, ease: [0.21, 0.47, 0.32, 0.98] }}
+      initial={{ opacity: 0, filter: "blur(8px)", y }}
+      whileInView={{ opacity: 1, filter: "blur(0px)", y: 0 }}
+      viewport={{ once: true, margin: "-80px" }}
+      transition={{ duration: 0.5, delay, ease: ease.out }}
     >
       {children}
     </motion.div>

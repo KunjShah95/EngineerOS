@@ -6,8 +6,8 @@ export function BrandMark({ size = "md", className }: { size?: "md" | "lg"; clas
     <span
       aria-hidden
       className={cn(
-        "figure-mono flex shrink-0 items-center justify-center rounded border border-border-subtle bg-surface leading-none text-signal",
-        size === "lg" ? "size-11 text-lg" : "size-7 text-[13px]",
+        "figure-mono flex shrink-0 items-center justify-center bg-accent leading-none font-semibold text-accent-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.35),0_1px_2px_rgb(0_0_0/0.2)]",
+        size === "lg" ? "size-11 rounded-xl text-base" : "size-6 rounded-md text-[11px]",
         className
       )}
     >

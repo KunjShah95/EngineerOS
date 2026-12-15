@@ -93,16 +93,16 @@ export default function InvitePage({ params }: { params: Promise<{ token: string
     <main className="relative flex min-h-dvh items-center justify-center bg-base px-4 py-10 text-foreground">
       <div
         aria-hidden
-        className="pointer-events-none absolute left-1/2 top-0 -z-10 h-72 w-[560px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(79,70,229,0.16),transparent_70%)] blur-3xl"
+        className="pointer-events-none absolute left-1/2 top-0 -z-10 h-72 w-[560px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,color-mix(in_srgb,var(--accent)_14%,transparent),transparent_70%)] blur-3xl"
       />
       <div className="w-full max-w-sm text-center">
         <div className="mx-auto mb-5 flex size-11 items-center justify-center rounded-xl bg-accent-muted ring-1 ring-accent/20">
           {status.state === "joined" ? (
-            <CheckCircle2 className="size-5 text-accent" strokeWidth={1.75} />
+            <CheckCircle2 className="size-5 text-accent" strokeWidth={1.5} />
           ) : status.state === "error" ? (
-            <ShieldAlert className="size-5 text-warning" strokeWidth={1.75} />
+            <ShieldAlert className="size-5 text-warning" strokeWidth={1.5} />
           ) : (
-            <Mail className="size-5 text-accent" strokeWidth={1.75} />
+            <Mail className="size-5 text-accent" strokeWidth={1.5} />
           )}
         </div>
 
@@ -136,7 +136,7 @@ export default function InvitePage({ params }: { params: Promise<{ token: string
           {status.state === "ready" && (
             <Button onClick={() => void accept()} className="w-full">
               Accept invitation
-              <ArrowRight className="size-4" strokeWidth={1.75} />
+              <ArrowRight className="size-4" strokeWidth={1.5} />
             </Button>
           )}
 

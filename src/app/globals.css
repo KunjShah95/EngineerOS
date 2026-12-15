@@ -21,15 +21,20 @@
   --color-popover: var(--bg-elevated);
   --color-popover-foreground: var(--text-primary);
   --color-primary: var(--accent);
-  --color-primary-foreground: #ffffff;
+  --color-primary-foreground: var(--accent-ink);
   --color-secondary: var(--text-secondary);
   --color-secondary-foreground: var(--text-primary);
   --color-muted: var(--bg-surface-hover);
   --color-muted-foreground: var(--text-secondary);
   --color-accent: var(--accent);
-  --color-accent-foreground: #ffffff;
+  --color-accent-foreground: var(--accent-ink);
   --color-signal: var(--signal);
   --color-signal-muted: var(--signal-muted);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-text: var(--brand-text);
+  --shadow-frame: var(--shadow-frame-token);
+  --shadow-lift: var(--shadow-lift-token);
   --color-destructive: var(--danger);
   --color-destructive-foreground: #ffffff;
   --color-border: var(--border-default);
@@ -65,20 +70,23 @@
 }
 
 :root {
-  --bg-base: #0d0e12;
-  --bg-surface: #15161c;
-  --bg-surface-hover: #1d1e26;
-  --bg-elevated: #1d1e26;
-  --border-subtle: #282a34;
-  --border-default: #34363f;
+  --bg-base: #0c0d10;
+  --bg-surface: #131418;
+  --bg-surface-hover: #1b1c22;
+  --bg-elevated: #1a1b21;
+  --border-subtle: #24252c;
+  --border-default: #31323a;
 
   --text-primary: #e9eaee;
   --text-secondary: #9b9ca7;
   --text-tertiary: #8a8b96;
 
-  --accent: #4f46e5;
-  --accent-hover: #6366f1;
-  --accent-muted: #1c2340;
+  /* Ember. One brand colour across the site and the app. Ink, not white,
+     sits on it: white on ember fails contrast at body sizes. */
+  --accent: #ff6b3d;
+  --accent-hover: #ff8257;
+  --accent-muted: #2a1710;
+  --accent-ink: #1a0a04;
 
   /* Signal mint. Semantically reserved — never decoration. It means one of:
      resolved/verified, historical state, or a live system's status. Landing
@@ -103,11 +111,38 @@
   --priority-low: #3b82f6;
   --priority-none: #65666f;
 
-  --shadow-card-token: 0 1px 2px rgb(0 0 0 / 0.2), 0 4px 12px -2px rgb(0 0 0 / 0.12);
-  --shadow-elevated-token: 0 8px 24px -8px rgb(0 0 0 / 0.4);
-  --shadow-popover-token: 0 16px 40px -12px rgb(0 0 0 / 0.5);
+  --shadow-card-token:
+    0 0 0 1px rgb(255 255 255 / 0.04),
+    0 1px 0 0 rgb(255 255 255 / 0.03) inset,
+    0 2px 6px -2px rgb(0 0 0 / 0.4);
+  --shadow-elevated-token:
+    0 0 0 1px rgb(255 255 255 / 0.06),
+    0 1px 0 0 rgb(255 255 255 / 0.05) inset,
+    0 12px 32px -12px rgb(0 0 0 / 0.6);
+  --shadow-popover-token:
+    0 0 0 1px rgb(255 255 255 / 0.08),
+    0 1px 0 0 rgb(255 255 255 / 0.06) inset,
+    0 24px 48px -16px rgb(0 0 0 / 0.7);
 
   --radius: 0.5rem;
+
+  /* Marketing brand — ember. One colour does the emphasis on public pages:
+     the primary button, one word per headline, one beam. Ink on ember (not
+     white) keeps button text above 4.5:1 in both themes. */
+  --brand: var(--accent);
+  --brand-ink: var(--accent-ink);
+  --brand-text: #ff8a63;
+  --hatch: #24262f;
+  /* Shadow that acts as a border, plus a soft drop. */
+  --shadow-frame-token:
+    0 0 0 1px rgb(255 255 255 / 0.07),
+    0 1px 0 0 rgb(255 255 255 / 0.05) inset,
+    0 8px 24px -12px rgb(0 0 0 / 0.6);
+  --shadow-lift-token:
+    0 0 0 1px rgb(255 255 255 / 0.08),
+    0 1px 0 0 rgb(255 255 255 / 0.06) inset,
+    0 30px 80px -30px rgb(0 0 0 / 0.85),
+    0 12px 24px -16px rgb(0 0 0 / 0.6);
 }
 
 /* Tell the browser's form-control renderer which scheme the app is using.
@@ -123,8 +158,8 @@
 
 [data-theme="light"] {
   color-scheme: light;
-  --bg-base: #fafafa;
-  --bg-surface: #f4f4f6;
+  --bg-base: #fbfbfa;
+  --bg-surface: #f4f4f3;
   --bg-surface-hover: #ececf0;
   --bg-elevated: #ffffff;
   --border-subtle: #e7e7eb;
@@ -134,9 +169,10 @@
   --text-secondary: #5c5d66;
   --text-tertiary: #8a8b93;
 
-  --accent: #4f46e5;
-  --accent-hover: #4338ca;
-  --accent-muted: #eceeff;
+  --accent: #f4602e;
+  --accent-hover: #e8521f;
+  --accent-muted: #fdece5;
+  --accent-ink: #1a0a04;
 
   /* Darkened for contrast on the light background. */
   --signal: #047857;
@@ -144,9 +180,33 @@
   --track-rag: #a21caf;
   --hero-mint: var(--signal);
 
-  --shadow-card-token: 0 1px 2px rgb(23 23 32 / 0.06), 0 4px 12px -2px rgb(23 23 32 / 0.05);
-  --shadow-elevated-token: 0 8px 24px -8px rgb(23 23 32 / 0.16);
-  --shadow-popover-token: 0 16px 40px -12px rgb(23 23 32 / 0.2);
+  --shadow-card-token:
+    0 0 0 1px rgb(23 23 32 / 0.06),
+    0 1px 1px -0.5px rgb(23 23 32 / 0.05),
+    0 3px 6px -3px rgb(23 23 32 / 0.06);
+  --shadow-elevated-token:
+    0 0 0 1px rgb(23 23 32 / 0.07),
+    0 2px 2px -1px rgb(23 23 32 / 0.05),
+    0 12px 24px -12px rgb(23 23 32 / 0.14);
+  --shadow-popover-token:
+    0 0 0 1px rgb(23 23 32 / 0.08),
+    0 4px 8px -4px rgb(23 23 32 / 0.08),
+    0 24px 48px -16px rgb(23 23 32 / 0.2);
+
+  --brand: var(--accent);
+  --brand-ink: var(--accent-ink);
+  --brand-text: #c2410c;
+  --hatch: #e4e4e9;
+  --shadow-frame-token:
+    0 0 0 1px rgb(23 23 32 / 0.07),
+    0 1px 1px -0.5px rgb(23 23 32 / 0.06),
+    0 3px 3px -1.5px rgb(23 23 32 / 0.05),
+    0 8px 16px -8px rgb(23 23 32 / 0.06);
+  --shadow-lift-token:
+    0 0 0 1px rgb(23 23 32 / 0.08),
+    0 2px 2px -1px rgb(23 23 32 / 0.06),
+    0 12px 24px -12px rgb(23 23 32 / 0.12),
+    0 40px 80px -40px rgb(23 23 32 / 0.25);
 }
 
 @theme inline {
@@ -217,8 +277,8 @@
     font-feature-settings: "kern", "liga", "calt";
   }
   ::selection {
-    background-color: color-mix(in srgb, var(--accent) 85%, transparent);
-    color: #ffffff;
+    background-color: color-mix(in srgb, var(--accent) 35%, transparent);
+    color: inherit;
   }
   * {
     scrollbar-width: thin;
@@ -325,4 +385,17 @@
       transparent 1px
     );
   background-size: 28px 28px;
+}
+
+/* Diagonal hatch — the structural texture of the public pages. Used for the
+   strips between sections and for empty states, never as a full background. */
+@utility bg-hatch {
+  background-image: repeating-linear-gradient(
+    315deg,
+    var(--hatch) 0,
+    var(--hatch) 1px,
+    transparent 0,
+    transparent 50%
+  );
+  background-size: 10px 10px;
 }

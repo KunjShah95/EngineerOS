@@ -77,7 +77,7 @@ export function UpgradeDialog({
       <DialogContent className="max-w-2xl">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <Sparkles className="size-4 text-accent" strokeWidth={1.75} />
+            <Sparkles className="size-4 text-accent" strokeWidth={1.5} />
             {heading}
           </DialogTitle>
           <DialogDescription>{body}</DialogDescription>

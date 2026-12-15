@@ -56,13 +56,13 @@ export function GoalsPage() {
         className="mb-6"
         actions={
           <Button size="sm" onClick={() => setAdding(true)}>
-            <Plus className="size-4" strokeWidth={1.75} /> New Goal
+            <Plus className="size-4" strokeWidth={1.5} /> New Goal
           </Button>
         }
       />
 
       {adding && (
-        <div className="mb-6 space-y-3 rounded-xl border border-default bg-surface p-4">
+        <div className="mb-6 space-y-3 rounded-xl bg-elevated shadow-card p-4">
           <div className="space-y-1.5">
             <Label>Title</Label>
             <Input autoFocus placeholder="What do you want to achieve?" value={form.title}
@@ -135,7 +135,7 @@ function GoalCard({ goal, updateGoal, deleteGoal }: {
     : null;
 
   return (
-    <div className={cn("rounded-xl border border-default bg-surface p-4", goal.status !== "active" && "opacity-60")}>
+    <div className={cn("rounded-xl bg-elevated shadow-card p-4", goal.status !== "active" && "opacity-60")}>
       <div className="mb-2 flex items-start justify-between gap-2">
         <div className="min-w-0">
           <p className={cn("font-medium", STATUS_COLORS[goal.status])}>{goal.title}</p>
@@ -150,7 +150,7 @@ function GoalCard({ goal, updateGoal, deleteGoal }: {
           )}
           <button type="button" onClick={async () => { await deleteGoal.mutateAsync(goal.id); toast.success("Goal removed"); }}
             className="rounded p-1 text-faint hover:text-danger" aria-label="Delete">
-            <Trash2 className="size-3.5" strokeWidth={1.75} />
+            <Trash2 className="size-3.5" strokeWidth={1.5} />
           </button>
         </div>
       </div>

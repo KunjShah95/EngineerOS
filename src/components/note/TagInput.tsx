@@ -53,7 +53,7 @@ export function TagInput({ workspaceId, tagIds, allTags, onChange, disabled }: T
               : undefined
           }
         >
-          <Hash className="size-3" strokeWidth={1.75} />
+          <Hash className="size-3" strokeWidth={1.5} />
           {tag.name}
           <button
             type="button"
@@ -62,7 +62,7 @@ export function TagInput({ workspaceId, tagIds, allTags, onChange, disabled }: T
             className="rounded-sm opacity-60 transition-opacity hover:opacity-100 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring/40"
             disabled={disabled}
           >
-            <X className="size-3" strokeWidth={1.75} />
+            <X className="size-3" strokeWidth={1.5} />
           </button>
         </span>
       ))}

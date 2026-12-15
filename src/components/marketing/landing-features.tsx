@@ -1,499 +1,284 @@
 "use client";
 
-import {
-  CalendarDays,
-  CheckSquare,
-  FileText,
-  GitFork,
-  Hash,
-  Link2,
-  MessageSquareText,
-  Pin,
-  Search,
-  Sparkles,
-  Workflow,
-  Zap,
-} from "lucide-react";
+import { ArrowRight, Command, CornerDownLeft, FileText, Sparkles } from "lucide-react";
 
+import { Frame, SectionHeading } from "@/components/marketing/primitives";
 import { Reveal } from "@/components/marketing/reveal";
 import { cn } from "@/lib/utils";
 
+/**
+ * The workspace the decisions live in. Each cell shows a slice of the real
+ * UI and has exactly one hover behaviour (focus works too: every cell is
+ * focusable so keyboard users get the same reveal).
+ */
 export function LandingFeatures() {
   return (
-    <section id="features" className="relative py-16 md:py-28">
-      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
-        <Reveal className="mx-auto max-w-2xl text-center">
-          <p className="label-mono">
-            The model
-          </p>
-          <h2 className="mt-5 font-serif-display text-[clamp(1.9rem,4vw,2.75rem)] font-normal leading-[1.06] tracking-[-0.02em] text-foreground">
-            Six objects. Everything else
-            is derived from them.
-          </h2>
-          <p className="mx-auto mt-5 max-w-lg text-[15px] leading-relaxed text-secondary">
-            User, Workspace, Project, Task, Note, Daily Note. Nothing you write
-            lands in a dead end, because there are no dead ends to land in.
-          </p>
+    <section id="workspace">
+      <Frame className="px-4 py-20 sm:px-8 md:py-32">
+        <Reveal>
+          <SectionHeading
+            eyebrow="The workspace"
+            title="Notes, tasks and projects that point at each other."
+            body="Decisions are only useful next to the work they explain. So the same place holds your notes, your board and your days, and everything links."
+          />
         </Reveal>
 
-        <div className="mt-10 grid grid-cols-1 gap-4 md:mt-14 md:grid-cols-6">
-          <Reveal className="md:col-span-4" delay={0}>
-            <FeatureCard
-              icon={FileText}
-              iconClass="text-accent"
-              title="Notes that read like documents"
-              body="Markdown in, rendered pages out. Headings, code blocks, tables, and task lists all styled the way your docs deserve."
-              visual={<NotesVisual />}
-            />
-          </Reveal>
-
-          <Reveal className="md:col-span-2" delay={0.06}>
-            <FeatureCard
-              icon={Search}
-              iconClass="text-info"
-              title="Search everything with Cmd K"
-              body="Notes, tasks, projects, and tags in one palette. Type, hit Enter, move on."
-              visual={<SearchVisual />}
-            />
-          </Reveal>
-
-          <Reveal className="md:col-span-2" delay={0}>
-            <FeatureCard
-              icon={CheckSquare}
-              iconClass="text-success"
-              title="A kanban that keeps up"
-              body="Drag cards between Backlog, Todo, In Progress, and Done. Positions persist, priorities stay visible."
-              visual={<KanbanVisual />}
-            />
-          </Reveal>
-
-          <Reveal className="md:col-span-2" delay={0.06}>
-            <FeatureCard
-              icon={CalendarDays}
-              iconClass="text-warning"
-              title="A daily note that shows up"
-              body="One note per day, auto-created on first visit. Morning goals, journal, wins, and problems, in a fixed order."
-              visual={<DailyVisual />}
-            />
-          </Reveal>
-
-          <Reveal className="md:col-span-2" delay={0.12}>
-            <FeatureCard
-              icon={Zap}
-              iconClass="text-[#818cf8]"
-              title="Projects that hold it together"
-              body="Tasks, notes, timeline, and resources under one roof, with progress you can see at a glance."
-              visual={<ProjectsVisual />}
-            />
-          </Reveal>
-
-          <Reveal className="md:col-span-3" delay={0}>
-            <FeatureCard
-              icon={Zap}
-              iconClass="text-accent"
-              title="Capture before it evaporates"
-              body="One dialog, two keystrokes. It becomes a note, a task, or sits in the inbox until you triage it."
-              visual={<CaptureVisual />}
-            />
-          </Reveal>
-
-          <Reveal className="md:col-span-3" delay={0.06}>
-            <FeatureCard
-              icon={Link2}
-              iconClass="text-info"
-              title="Everything is linkable"
-              body="Link a note to a task. File a note under a project. The graph is already there waiting for you."
-              visual={<LinkVisual />}
-            />
-          </Reveal>
+        <div className="mt-14 grid grid-cols-1 gap-3 md:grid-cols-6">
+          <Cell className="md:col-span-4" title="Notes with [[wikilinks]]" body="Markdown with backlinks. Hover a link to see where it goes.">
+            <NotesArt />
+          </Cell>
+          <Cell className="md:col-span-2" title="Search by meaning" body="⌘K finds the note even when you've forgotten its words.">
+            <SearchArt />
+          </Cell>
+          <Cell className="md:col-span-2" title="Days that roll over" body="One daily note. Yesterday's unfinished tasks carry forward.">
+            <DailyArt />
+          </Cell>
+          <Cell className="md:col-span-2" title="A board that keeps up" body="Kanban with priorities, due dates and linked notes.">
+            <BoardArt />
+          </Cell>
+          <Cell className="md:col-span-2" title="A graph you didn't draw" body="Links between notes, tasks and projects, mapped for you.">
+            <GraphArt />
+          </Cell>
         </div>
 
-        {/* AI Layer */}
-        <Reveal className="mt-14 border-t border-border-subtle pt-14 text-center md:mt-20 md:pt-20">
-          <p className="label-mono">
-            The AI layer
-          </p>
-          <h2 className="mx-auto mt-5 max-w-2xl font-serif-display text-[clamp(1.9rem,4vw,2.75rem)] font-normal leading-[1.06] tracking-[-0.02em] text-foreground">
-            Indexed as you write, so the
-            answer knows where it came from.
-          </h2>
-          <p className="mx-auto mt-5 max-w-lg text-[15px] leading-relaxed text-secondary">
-            Every note and task is embedded automatically. Ask in plain English,
-            follow the citation back to the source note, and watch the graph fill
-            in behind you.
+        <Reveal className="mt-10 border-t border-border-subtle pt-8">
+          <p className="max-w-3xl text-sm leading-7 text-secondary">
+            <span className="text-foreground">Also in the box:</span> GitHub issue import that stays in sync, PDF chat with
+            citations, voice notes with transcription, mind maps from any note, recurring tasks and auto-triage rules,
+            calendar export, separate workspaces for work and clients, and team invites guarded by row-level security.
           </p>
         </Reveal>
-
-        <div className="mt-8 grid grid-cols-1 gap-4 md:mt-10 md:grid-cols-6">
-          <Reveal className="md:col-span-3" delay={0}>
-            <FeatureCard
-              icon={Search}
-              iconClass="text-accent"
-              title="Semantic search, not just keywords"
-              body="Ask in plain English. The index finds the right note even when you don't remember the exact words."
-              visual={<SemanticVisual />}
-            />
-          </Reveal>
-
-          <Reveal className="md:col-span-3" delay={0.06}>
-            <FeatureCard
-              icon={MessageSquareText}
-              iconClass="text-[#818cf8]"
-              title="AI assistant with citations"
-              body="Ask questions about your workspace and get grounded answers with links back to the exact notes they came from."
-              visual={<AssistantVisual />}
-            />
-          </Reveal>
-
-          <Reveal className="md:col-span-3" delay={0}>
-            <FeatureCard
-              icon={GitFork}
-              iconClass="text-info"
-              title="Knowledge graph"
-              body="See how your notes connect via wikilinks and task links. Filter by project, drag nodes, and discover hidden relationships."
-              visual={<GraphVisual />}
-            />
-          </Reveal>
-
-          <Reveal className="md:col-span-3" delay={0.06}>
-            <FeatureCard
-              icon={Workflow}
-              iconClass="text-success"
-              title="Automation rules"
-              body="Recurring tasks create themselves. Quick captures auto-triage by keyword. Yesterday's unfinished work rolls over to today."
-              visual={<AutomationVisual />}
-            />
-          </Reveal>
-        </div>
-      </div>
+      </Frame>
     </section>
   );
 }
 
-function FeatureCard({
-  icon: Icon,
-  iconClass,
+function Cell({
   title,
   body,
-  visual,
+  className,
+  children,
 }: {
-  icon: typeof FileText;
-  iconClass: string;
   title: string;
   body: string;
-  visual: React.ReactNode;
+  className?: string;
+  children: React.ReactNode;
 }) {
   return (
-    <div className="group flex h-full flex-col border border-border-subtle bg-surface/40 p-5 transition-colors duration-200 hover:border-border-default">
-      <div className="mb-3 flex items-start gap-2.5">
-        <Icon className={cn("mt-0.5 size-3.5 shrink-0", iconClass)} strokeWidth={1.75} />
-        <h3 className="label-mono text-[10px] text-foreground">{title}</h3>
+    <Reveal className={className}>
+      <div
+        tabIndex={0}
+        className="group/cell flex h-full flex-col rounded-2xl bg-surface/60 p-1.5 shadow-frame outline-none transition-colors duration-200 hover:bg-surface focus-visible:ring-2 focus-visible:ring-brand/60"
+      >
+        <div className="@container relative h-56 overflow-hidden rounded-lg border border-border-subtle bg-base">{children}</div>
+        <div className="px-3.5 pt-4 pb-3">
+          <h3 className="text-[15px] font-medium text-foreground">{title}</h3>
+          <p className="mt-1 text-sm leading-relaxed text-secondary">{body}</p>
+        </div>
       </div>
-      <p className="mb-5 max-w-sm text-sm leading-relaxed text-secondary">{body}</p>
-      <div className="mt-auto">{visual}</div>
-    </div>
+    </Reveal>
   );
 }
 
-/* ---- Mini visuals (one micro-interaction each) ---- */
+/* ---- Art ---- */
 
-function NotesVisual() {
+function NotesArt() {
   return (
-    <div className="border border-border-subtle bg-base p-3.5 transition-colors duration-200 group-hover:border-border-default">
-      <div className="flex items-center justify-between">
-        <p className="text-[11px] font-semibold text-foreground">Architecture notes</p>
-        <Pin className="size-3 text-accent" strokeWidth={1.75} />
+    <div className="grid h-full grid-cols-[1fr_12rem] max-sm:grid-cols-1">
+      <div className="p-5 font-mono text-[12px] leading-6 text-secondary">
+        <p className="text-foreground"># Auth architecture</p>
+        <p className="mt-2">
+          Sessions live in Postgres since{" "}
+          <span className="relative inline-block">
+            <span className="rounded bg-brand/10 px-0.5 text-brand-text underline decoration-brand/40 underline-offset-2">
+              [[PR #214]]
+            </span>
+            {/* Preview: appears on hover/focus, absolutely positioned so nothing reflows. */}
+            <span className="pointer-events-none absolute top-6 left-0 z-10 w-56 origin-top-left scale-95 rounded-lg border border-border-default bg-elevated p-3 font-sans text-xs leading-snug opacity-0 shadow-lift transition-[opacity,transform] duration-150 ease-out group-hover/cell:scale-100 group-hover/cell:opacity-100 group-focus-visible/cell:scale-100 group-focus-visible/cell:opacity-100">
+              <span className="block font-medium text-foreground">Replace Redis session store</span>
+              <span className="mt-1 block text-secondary">Decision · signed cookies + Postgres. Revisit at p95 40 ms.</span>
+            </span>
+          </span>
+          .
+        </p>
+        <p>Middleware refreshes the cookie on every server render.</p>
+        <p className="mt-2">- [x] Rotate signing key</p>
+        <p>- [ ] Load test cold path</p>
       </div>
-      <pre className="mt-2 overflow-hidden rounded border border-border-subtle bg-elevated p-2 font-mono text-[9px] leading-relaxed text-secondary">
-        <span className="text-faint">{"{ "}</span>
-        <span className="text-accent">supabase</span>
-        <span className="text-faint">: </span>
-        <span className="text-success">&quot;postgres&quot;</span>
-        <span className="text-faint">{" }"}</span>
-        <br />
-        <span className="text-faint">{"{ "}</span>
-        <span className="text-accent">frontend</span>
-        <span className="text-faint">: </span>
-        <span className="text-success">&quot;next.js&quot;</span>
-        <span className="text-faint">{" }"}</span>
-      </pre>
-      <div className="mt-2 flex gap-1.5">
-        <span className="rounded bg-accent-muted px-1.5 py-0.5 text-[8px] font-medium text-accent">#architecture</span>
-        <span className="rounded bg-accent-muted px-1.5 py-0.5 text-[8px] font-medium text-accent">#stack</span>
-      </div>
-    </div>
-  );
-}
-
-function SearchVisual() {
-  return (
-    <div className="border border-border-subtle bg-base p-3 transition-colors duration-200 group-hover:border-border-default">
-      <div className="flex items-center gap-1.5 rounded border border-border-subtle bg-elevated px-2 py-1.5">
-        <Search className="size-2.5 text-faint" strokeWidth={1.75} />
-        <span className="text-[9px] text-faint">api design</span>
-        <span className="ml-auto h-2 w-px animate-pulse bg-accent" />
-      </div>
-      <div className="mt-2 space-y-1">
-        {[
-          { icon: FileText, label: "API design notes", tint: "text-accent" },
-          { icon: CheckSquare, label: "Design the task API", tint: "text-success" },
-        ].map(({ icon: Icon, label, tint }) => (
-          <div
-            key={label}
-            className="flex items-center gap-1.5 rounded px-1.5 py-1 text-[9px] text-secondary transition-colors duration-150 group-hover:bg-surface-hover"
-          >
-            <Icon className={cn("size-2.5", tint)} strokeWidth={1.75} />
-            {label}
-          </div>
+      <div className="border-l border-border-subtle bg-surface/40 p-4 max-sm:hidden">
+        <p className="font-mono text-[10px] tracking-wider text-faint uppercase">Backlinks · 3</p>
+        {["Incident: mass logout", "Sprint 14 plan", "Onboarding checklist"].map((t) => (
+          <p key={t} className="mt-3 flex items-center gap-2 text-xs text-secondary">
+            <FileText className="size-3 shrink-0 text-faint" strokeWidth={1.5} />
+            {t}
+          </p>
         ))}
       </div>
     </div>
   );
 }
 
-function KanbanVisual() {
+function SearchArt() {
+  const keyword = ["No results for “why are users logged out”"];
+  const semantic = ["Incident: mass logout on deploy", "Replace Redis session store", "Auth architecture"];
   return (
-    <div className="grid grid-cols-4 gap-1.5 border border-border-subtle bg-base p-3 transition-colors duration-200 group-hover:border-border-default">
-      {[
-        { label: "BACKLOG", count: 3 },
-        { label: "TODO", count: 2 },
-        { label: "DOING", count: 1 },
-        { label: "DONE", count: 4 },
-      ].map((col) => (
-        <div key={col.label} className="min-w-0">
-          <p className="mb-1 truncate text-[7px] font-semibold tracking-wide text-faint uppercase">
-            {col.label}
-          </p>
-          <div className="space-y-1">
-            {Array.from({ length: col.count }).map((_, i) => (
-              <div
-                key={i}
-                className={cn(
-                  "h-3 rounded border border-border-subtle bg-surface",
-                  col.label === "DONE" && "bg-surface/50"
-                )}
-              />
+    <div className="flex h-full items-center justify-center p-4">
+      <div className="w-full rounded-lg border border-border-default bg-elevated shadow-frame">
+        <div className="flex items-center gap-2 border-b border-border-subtle px-3 py-2.5 text-xs text-foreground">
+          <Command className="size-3.5 text-faint" strokeWidth={1.5} />
+          why are users logged out
+        </div>
+        <div className="flex items-center gap-1 px-3 pt-2 font-mono text-[10px]">
+          <span className="rounded px-1.5 py-0.5 text-faint transition-colors group-hover/cell:text-faint">keyword</span>
+          <span className="rounded px-1.5 py-0.5 text-faint transition-colors duration-200 group-hover/cell:bg-brand/15 group-hover/cell:text-brand-text group-focus-visible/cell:bg-brand/15 group-focus-visible/cell:text-brand-text">
+            <Sparkles className="mr-1 inline size-2.5" strokeWidth={1.5} />
+            meaning
+          </span>
+        </div>
+        <div className="relative h-24">
+          <ul className="absolute inset-0 p-2 transition-opacity duration-200 group-hover/cell:opacity-0 group-focus-visible/cell:opacity-0">
+            {keyword.map((r) => (
+              <li key={r} className="px-2 py-1.5 text-xs text-faint">{r}</li>
             ))}
-            {col.label === "DOING" ? (
-              <div className="h-3 animate-pulse rounded border border-accent/50 bg-accent/20" />
+          </ul>
+          <ul className="absolute inset-0 p-2 opacity-0 transition-opacity duration-300 group-hover/cell:opacity-100 group-focus-visible/cell:opacity-100">
+            {semantic.map((r, i) => (
+              <li key={r} className={cn("flex items-center justify-between rounded px-2 py-1 text-xs text-secondary", i === 0 && "bg-surface-hover text-foreground")}>
+                {r}
+                {i === 0 ? <CornerDownLeft className="size-3 text-faint" strokeWidth={1.5} /> : null}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function DailyArt() {
+  return (
+    <div className="grid h-full grid-cols-2 gap-px bg-border-subtle">
+      {["Yesterday", "Today"].map((d, col) => (
+        <div key={d} className="relative bg-base p-3">
+          <p className="font-mono text-[10px] tracking-wider text-faint uppercase">{d}</p>
+          <ul className="mt-3 space-y-2 text-[11px]">
+            {col === 0 ? (
+              <>
+                <li className="text-faint line-through">Rotate signing key</li>
+                <li className="text-faint line-through">Review PR #214</li>
+              </>
+            ) : (
+              <>
+                <li className="text-secondary">Write migration notes</li>
+                <li className="text-secondary">Standup 10:00</li>
+              </>
+            )}
+          </ul>
+        </div>
+      ))}
+      {/* The rolled-over task travels from yesterday into today on hover. */}
+      <div className="pointer-events-none absolute top-[6.4rem] left-3 rounded border border-brand/30 bg-brand/[0.08] px-2 py-1 text-[11px] text-foreground transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/cell:translate-x-[calc(50cqw)] group-focus-visible/cell:translate-x-[calc(50cqw)]">
+        Load test cold path <ArrowRight className="ml-0.5 inline size-3 text-brand-text" strokeWidth={1.5} />
+      </div>
+    </div>
+  );
+}
+
+function BoardArt() {
+  const cols = ["Todo", "Doing", "Done"];
+  return (
+    <div className="grid h-full grid-cols-3 gap-2 p-3">
+      {cols.map((c, i) => (
+        <div key={c} className="rounded-md bg-surface/60 p-2">
+          <p className="font-mono text-[10px] text-faint">{c}</p>
+          <div className="mt-2 space-y-1.5">
+            {i === 0 ? <Card label="Alert on p95" dot="bg-warning" /> : null}
+            {i === 1 ? (
+              <div className="transition-opacity duration-200 group-hover/cell:opacity-0 group-focus-visible/cell:opacity-0">
+                <Card label="Session table" dot="bg-danger" />
+              </div>
+            ) : null}
+            {i === 2 ? (
+              <>
+                <Card label="Rotate key" dot="bg-info" done />
+                <Card label="Cookie flags" dot="bg-info" done />
+              </>
             ) : null}
           </div>
         </div>
       ))}
+      {/* The "Doing" card is picked up and dropped into Done. */}
+      <div className="pointer-events-none absolute top-[2.85rem] left-[calc(33.33%+0.25rem)] w-[calc(33.33%-1.25rem)] opacity-0 transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/cell:translate-x-[calc(100%+1.25rem)] group-hover/cell:translate-y-[4.6rem] group-hover/cell:rotate-0 group-hover/cell:opacity-100 group-focus-visible/cell:translate-x-[calc(100%+1.25rem)] group-focus-visible/cell:translate-y-[4.6rem] group-focus-visible/cell:opacity-100">
+        <Card label="Session table" dot="bg-danger" lifted />
+      </div>
     </div>
   );
 }
 
-function DailyVisual() {
+function Card({ label, dot, done, lifted }: { label: string; dot: string; done?: boolean; lifted?: boolean }) {
   return (
-    <div className="border border-border-subtle bg-base p-3 transition-colors duration-200 group-hover:border-border-default">
-      <div className="flex items-center gap-1.5">
-        {["M", "T", "W", "T", "F", "S", "S"].map((d, i) => (
-          <span
-            key={i}
+    <div
+      className={cn(
+        "rounded border border-border-subtle bg-elevated px-2 py-1.5 text-[10px]",
+        done ? "text-faint" : "text-foreground",
+        lifted && "border-brand/40 shadow-lift"
+      )}
+    >
+      <span className={cn("mr-1.5 inline-block size-1.5 rounded-full", dot)} />
+      {label}
+    </div>
+  );
+}
+
+const NODES = [
+  { x: 50, y: 50, r: 7, hub: true },
+  { x: 20, y: 28, r: 4 },
+  { x: 80, y: 24, r: 4 },
+  { x: 84, y: 66, r: 5 },
+  { x: 22, y: 74, r: 4 },
+  { x: 50, y: 14, r: 3 },
+  { x: 62, y: 84, r: 3 },
+  { x: 8, y: 50, r: 3 },
+  { x: 94, y: 44, r: 3 },
+];
+const EDGES = [[0, 1], [0, 2], [0, 3], [0, 4], [1, 5], [2, 5], [3, 6], [4, 7], [2, 8], [3, 8], [4, 6]];
+
+function GraphArt() {
+  return (
+    <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" className="h-full w-full p-4" aria-hidden>
+      {EDGES.map(([a, b]) => {
+        const hub = a === 0;
+        return (
+          <line
+            key={`${a}-${b}`}
+            x1={NODES[a].x}
+            y1={NODES[a].y}
+            x2={NODES[b].x}
+            y2={NODES[b].y}
+            strokeWidth={0.4}
             className={cn(
-              "flex size-5 items-center justify-center rounded text-[8px] font-medium",
-              i === 2
-                ? "bg-accent text-white"
-                : "bg-surface-hover text-faint"
+              "stroke-[var(--border-default)] transition-[stroke] duration-300",
+              hub && "group-hover/cell:stroke-[var(--brand)] group-focus-visible/cell:stroke-[var(--brand)]"
             )}
-          >
-            {d}
-          </span>
-        ))}
-      </div>
-      <div className="mt-2 space-y-1">
-        {["Morning goals", "Journal", "Learned"].map((s, i) => (
-          <div
-            key={s}
-            className={cn(
-              "flex items-center gap-1.5 rounded px-1.5 py-1 text-[9px]",
-              i === 0 ? "bg-surface-hover text-foreground" : "text-faint"
-            )}
-          >
-            <span className="size-1 rounded-full bg-accent" />
-            {s}
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function ProjectsVisual() {
-  return (
-    <div className="space-y-2 border border-border-subtle bg-base p-3 transition-colors duration-200 group-hover:border-border-default">
-      {[
-        { name: "EngineerOS", color: "bg-accent", w: "70%", pct: "70%" },
-        { name: "Research", color: "bg-[#60a5fa]", w: "40%", pct: "40%" },
-      ].map((p) => (
-        <div key={p.name}>
-          <div className="mb-1 flex items-center justify-between text-[9px]">
-            <span className="text-foreground">{p.name}</span>
-            <span className="font-mono text-faint">{p.pct}</span>
-          </div>
-          <div className="h-1.5 overflow-hidden rounded-full bg-surface-hover">
-            <div
-              className={cn("h-full rounded-full transition-all duration-300", p.color)}
-              style={{ width: p.w }}
-            />
-          </div>
-        </div>
+          />
+        );
+      })}
+      {NODES.map((n, i) => (
+        <circle
+          key={i}
+          cx={n.x}
+          cy={n.y}
+          r={n.r}
+          className={cn(
+            "transition-[fill] duration-300",
+            n.hub
+              ? "fill-[var(--brand)]"
+              : i <= 4
+                ? "fill-[var(--border-default)] group-hover/cell:fill-[var(--brand-text)] group-focus-visible/cell:fill-[var(--brand-text)]"
+                : "fill-[var(--border-default)]"
+          )}
+        />
       ))}
-    </div>
+    </svg>
   );
 }
-
-function CaptureVisual() {
-  return (
-    <div className="border border-border-subtle bg-base p-3 transition-colors duration-200 group-hover:border-border-default">
-      <div className="flex items-center gap-1.5 rounded border border-border-subtle bg-elevated px-2 py-1.5">
-        <Zap className="size-2.5 text-accent" strokeWidth={1.75} />
-        <span className="text-[9px] text-faint">ship the landing redesign</span>
-      </div>
-      <div className="mt-2 flex gap-1.5">
-        <span className="rounded bg-accent px-2 py-0.5 text-[8px] font-medium text-white">Note</span>
-        <span className="rounded bg-surface-hover px-2 py-0.5 text-[8px] font-medium text-secondary transition-colors duration-150 group-hover:bg-accent group-hover:text-white">
-          Task
-        </span>
-        <span className="rounded bg-surface-hover px-2 py-0.5 text-[8px] font-medium text-secondary transition-colors duration-150 group-hover:bg-accent group-hover:text-white">
-          Inbox
-        </span>
-      </div>
-    </div>
-  );
-}
-
-function LinkVisual() {
-  return (
-    <div className="border border-border-subtle bg-base p-3 transition-colors duration-200 group-hover:border-border-default">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-1.5 rounded border border-border-subtle bg-elevated px-2 py-1 text-[9px] text-foreground">
-          <CheckSquare className="size-2.5 text-success" strokeWidth={1.75} />
-          Ship kanban
-        </div>
-        <Link2 className="size-3 text-accent transition-transform duration-200 group-hover:rotate-45" strokeWidth={1.75} />
-        <div className="flex items-center gap-1.5 rounded border border-border-subtle bg-elevated px-2 py-1 text-[9px] text-foreground">
-          <FileText className="size-2.5 text-accent" strokeWidth={1.75} />
-          Drag spec
-        </div>
-      </div>
-      <div className="mt-2 flex flex-wrap gap-1.5">
-        <Hash className="size-3 text-faint" strokeWidth={1.75} />
-        {["#mvp", "#dnd"].map((t) => (
-          <span key={t} className="rounded bg-accent-muted px-1.5 py-0.5 text-[8px] font-medium text-accent">
-            {t}
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function SemanticVisual() {
-  return (
-    <div className="border border-border-subtle bg-base p-3 transition-colors duration-200 group-hover:border-border-default">
-      <div className="flex items-center gap-1.5 rounded border border-border-subtle bg-elevated px-2 py-1.5">
-        <Sparkles className="size-2.5 text-accent" strokeWidth={1.75} />
-        <span className="text-[9px] text-faint">how does auth work?</span>
-        <span className="ml-auto h-2 w-px animate-pulse bg-accent" />
-      </div>
-      <div className="mt-2 space-y-1">
-        {[
-          { label: "Supabase auth setup notes", score: "0.94", kind: "note" },
-          { label: "Auth middleware task", score: "0.87", kind: "task" },
-          { label: "JWT refresh flow", score: "0.81", kind: "note" },
-        ].map(({ label, score, kind }) => (
-          <div key={label} className="flex items-center gap-1.5 rounded px-1.5 py-1 text-[9px] text-secondary transition-colors duration-150 group-hover:bg-surface-hover">
-            {kind === "note"
-              ? <FileText className="size-2.5 text-accent shrink-0" strokeWidth={1.75} />
-              : <CheckSquare className="size-2.5 text-success shrink-0" strokeWidth={1.75} />
-            }
-            <span className="flex-1 truncate">{label}</span>
-            <span className="font-mono text-[8px] text-faint">{score}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function AssistantVisual() {
-  return (
-    <div className="space-y-2 border border-border-subtle bg-base p-3 transition-colors duration-200 group-hover:border-border-default">
-      <div className="flex justify-end">
-        <span className="max-w-[80%] rounded-lg bg-accent-muted px-2 py-1.5 text-[9px] text-accent">
-          How do I structure a new feature?
-        </span>
-      </div>
-      <div className="flex items-start gap-1.5">
-        <span className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded bg-gradient-to-br from-[#4f46e5] to-[#1e40af]">
-          <Sparkles className="size-2.5 text-white" strokeWidth={2} />
-        </span>
-        <div className="rounded-lg border border-border-subtle bg-surface px-2 py-1.5 text-[9px] leading-relaxed text-foreground">
-          Start with the data model, then the API route, then the hook…
-          <div className="mt-1.5 flex items-center gap-1">
-            <FileText className="size-2.5 text-accent" strokeWidth={1.75} />
-            <span className="font-mono text-[8px] text-accent">Architecture notes</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function GraphVisual() {
-  return (
-    <div className="border border-border-subtle bg-base p-3 transition-colors duration-200 group-hover:border-border-default">
-      <svg viewBox="0 0 120 64" className="w-full" aria-hidden>
-        {/* edges */}
-        <line x1="60" y1="32" x2="22" y2="14" stroke="var(--border-default)" strokeWidth="1" />
-        <line x1="60" y1="32" x2="98" y2="14" stroke="var(--border-default)" strokeWidth="1" />
-        <line x1="60" y1="32" x2="22" y2="50" stroke="var(--border-default)" strokeWidth="1" />
-        <line x1="60" y1="32" x2="98" y2="50" stroke="var(--border-default)" strokeWidth="1" className="transition-all duration-300 group-hover:stroke-accent/50" />
-        <line x1="22" y1="14" x2="98" y2="14" stroke="var(--border-subtle)" strokeWidth="0.75" strokeDasharray="3 2" />
-        {/* center node */}
-        <circle cx="60" cy="32" r="6" fill="var(--accent)" opacity="0.9" />
-        {/* leaf nodes */}
-        <circle cx="22" cy="14" r="4" fill="var(--bg-elevated)" stroke="var(--border-default)" strokeWidth="1" />
-        <circle cx="98" cy="14" r="4" fill="var(--bg-elevated)" stroke="var(--border-default)" strokeWidth="1" />
-        <circle cx="22" cy="50" r="4" fill="var(--bg-elevated)" stroke="var(--border-default)" strokeWidth="1" />
-        <circle cx="98" cy="50" r="4" fill="var(--bg-elevated)" stroke="var(--accent)" strokeWidth="1" className="transition-all duration-300 group-hover:fill-accent/20" />
-        {/* labels */}
-        <text x="60" y="32" textAnchor="middle" dominantBaseline="central" fontSize="4" fill="white" fontWeight="600">OS</text>
-        <text x="22" y="14" textAnchor="middle" dominantBaseline="central" fontSize="3.5" fill="var(--text-secondary)">Auth</text>
-        <text x="98" y="14" textAnchor="middle" dominantBaseline="central" fontSize="3.5" fill="var(--text-secondary)">API</text>
-        <text x="22" y="50" textAnchor="middle" dominantBaseline="central" fontSize="3.5" fill="var(--text-secondary)">DB</text>
-        <text x="98" y="50" textAnchor="middle" dominantBaseline="central" fontSize="3.5" fill="var(--text-accent)">Tasks</text>
-      </svg>
-      <div className="mt-1 flex gap-2 text-[8px] text-faint">
-        <span className="flex items-center gap-1"><span className="size-1.5 rounded-full bg-accent inline-block" />note link</span>
-        <span className="flex items-center gap-1"><span className="size-1.5 rounded-full bg-info inline-block" />task link</span>
-        <span className="flex items-center gap-1"><span className="h-px w-3 border-t border-dashed border-border-default inline-block" />wikilink</span>
-      </div>
-    </div>
-  );
-}
-
-function AutomationVisual() {
-  return (
-    <div className="space-y-2 border border-border-subtle bg-base p-3 transition-colors duration-200 group-hover:border-border-default">
-      {[
-        { label: "Daily standup", cadence: "Daily", color: "bg-accent" },
-        { label: "Weekly review", cadence: "Weekly", color: "bg-info" },
-      ].map((rule) => (
-        <div key={rule.label} className="flex items-center gap-2 rounded border border-border-subtle bg-surface px-2 py-1.5">
-          <span className={cn("size-1.5 shrink-0 rounded-full", rule.color)} />
-          <span className="flex-1 truncate text-[9px] text-foreground">{rule.label}</span>
-          <span className="rounded bg-surface-hover px-1.5 py-0.5 font-mono text-[7px] text-faint">{rule.cadence}</span>
-        </div>
-      ))}
-      <div className="flex items-center gap-1.5 rounded border border-dashed border-success/40 bg-success/5 px-2 py-1.5">
-        <Zap className="size-2.5 shrink-0 text-success" strokeWidth={1.75} />
-        <span className="text-[9px] text-success">2 tasks created · rollover done</span>
-      </div>
-    </div>
-  );
-}
-
-

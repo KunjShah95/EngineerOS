@@ -70,7 +70,7 @@ export function TaskForm({
       <DialogContent className="max-w-md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <CheckSquare className="size-4 text-accent" strokeWidth={1.75} />
+            <CheckSquare className="size-4 text-accent" strokeWidth={1.5} />
             New task
           </DialogTitle>
           <DialogDescription>Add a task to the board.</DialogDescription>

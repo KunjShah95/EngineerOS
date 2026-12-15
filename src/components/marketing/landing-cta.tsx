@@ -1,55 +1,27 @@
-"use client";
-
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-
-import { Button } from "@/components/ui/button";
+import { Frame, PrimaryLink, SecondaryLink } from "@/components/marketing/primitives";
 import { Reveal } from "@/components/marketing/reveal";
 
 export function LandingCta() {
   return (
-    <section id="cta" className="relative overflow-hidden border-t border-border-subtle py-16 md:py-24">
-      {/* Same blueprint grid as the hero — the page closes where it opened */}
+    <section className="relative isolate overflow-hidden">
       <div
         aria-hidden
-        className="bg-blueprint pointer-events-none absolute inset-0 -z-10 opacity-70 [mask-image:radial-gradient(ellipse_70%_100%_at_50%_100%,black,transparent)] [background-size:72px_72px]"
+        className="pointer-events-none absolute bottom-[-30rem] left-1/2 -z-10 h-[50rem] w-[90rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--brand)_14%,transparent),transparent)]"
       />
-
-      <Reveal className="mx-auto w-full max-w-2xl px-4 text-center sm:px-6">
-        <p className="label-mono">
-          Start small
-        </p>
-        <h2 className="mt-5 font-serif-display text-[clamp(2rem,4.5vw,3rem)] font-normal leading-[1.04] tracking-[-0.02em] text-foreground">
-          Read one lesson.
-          <br />
-          <em className="not-italic font-light italic text-[color:var(--signal)]">
-            Judge it yourself.
-          </em>
-        </h2>
-        <p className="mx-auto mt-5 max-w-md text-[15px] leading-relaxed text-secondary">
-          Pick a topic, answer the practice questions, mark it done. If it earns a place in
-          your week, add a workspace to keep what you learn next to what you build.
-        </p>
-
-        <div className="mt-9 flex flex-col items-center gap-4">
-          <div className="flex flex-col items-center gap-3 sm:flex-row">
-            <Link href="/learn">
-              <Button size="lg">
-                Start learning
-                <ArrowRight className="size-4" strokeWidth={1.75} />
-              </Button>
-            </Link>
-            <Link href="/register">
-              <Button size="lg" variant="secondary">
-                Create a workspace
-              </Button>
-            </Link>
-          </div>
-          <p className="figure-mono text-[11px] tracking-wide text-faint">
-            Free to learn · Workspace plans start at $0
+      <Frame className="px-4 py-24 text-center sm:px-8 md:py-36">
+        <Reveal>
+          <h2 className="mx-auto max-w-3xl font-serif-display text-4xl leading-[1.04] font-normal tracking-[-0.03em] text-foreground md:text-6xl">
+            Stop re-deciding what you <em className="font-light text-brand-text italic">already decided.</em>
+          </h2>
+          <p className="mx-auto mt-6 max-w-md text-lg leading-relaxed text-secondary">
+            Link one repo. Your next merged PR becomes the first page of your team&apos;s memory.
           </p>
-        </div>
-      </Reveal>
+          <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
+            <PrimaryLink href="/register">Start free</PrimaryLink>
+            <SecondaryLink href="/learn">Read a free lesson first</SecondaryLink>
+          </div>
+        </Reveal>
+      </Frame>
     </section>
   );
 }

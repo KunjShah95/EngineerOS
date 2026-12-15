@@ -40,14 +40,16 @@ function SidebarHeader({
   return (
     <div
       className={cn(
-        "flex h-14 shrink-0 items-center border-b border-default px-4",
+        "flex h-14 shrink-0 items-center px-4",
         collapsed ? "justify-center" : "justify-between",
         className
       )}
     >
-      <BrandMark />
       {!collapsed && (
-        <span className="text-sm font-semibold tracking-tight text-foreground">EngineerOS</span>
+        <span className="flex items-center gap-2">
+          <BrandMark />
+          <span className="text-sm font-semibold tracking-tight text-foreground">EngineerOS</span>
+        </span>
       )}
       <Button
         variant="ghost"
@@ -57,9 +59,9 @@ function SidebarHeader({
         className={cn("size-7 text-secondary hover:text-foreground", collapsed && "mt-1")}
       >
         {collapsed ? (
-          <PanelLeftOpen className="size-4" strokeWidth={1.75} />
+          <PanelLeftOpen className="size-4" strokeWidth={1.5} />
         ) : (
-          <PanelLeftClose className="size-4" strokeWidth={1.75} />
+          <PanelLeftClose className="size-4" strokeWidth={1.5} />
         )}
       </Button>
     </div>
@@ -295,7 +297,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     return (
       <div className="flex h-dvh flex-col items-center justify-center gap-3 bg-base px-8 text-center text-foreground">
         <div className="rounded-md bg-accent-muted p-3">
-          <LogIn className="size-6 text-accent" strokeWidth={1.75} />
+          <LogIn className="size-6 text-accent" strokeWidth={1.5} />
         </div>
         <h3 className="text-sm font-medium">Sign in required</h3>
         <p className="max-w-sm text-sm text-faint">
@@ -310,7 +312,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   const drawer = (
     <div className="flex h-full w-64 flex-col bg-surface">
-      <div className="flex h-14 shrink-0 items-center justify-between gap-2 border-b border-default pr-2 md:hidden">
+      <div className="flex h-14 shrink-0 items-center justify-between gap-2 pr-2 md:hidden">
         <div className="flex flex-1 items-center gap-2 border-b-0 pl-4">
           <BrandMark />
           <span className="text-sm font-semibold tracking-tight text-foreground">EngineerOS</span>
@@ -322,7 +324,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           autoFocus
           onClick={() => setMobileNavOpen(false)}
         >
-          <X className="size-4" strokeWidth={1.75} />
+          <X className="size-4" strokeWidth={1.5} />
         </Button>
       </div>
       <AppNav />
@@ -330,7 +332,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <div className="flex h-dvh overflow-hidden bg-base text-foreground">
+    <div className="flex h-dvh overflow-hidden bg-surface text-foreground">
       {/* Skip link for keyboard users */}
       <a
         href="#main-content"
@@ -342,32 +344,38 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {/* Desktop sidebar */}
       <aside
         className={cn(
-          "hidden shrink-0 flex-col border-r border-default bg-surface transition-[width] duration-200 md:flex",
-          focusMode ? "w-0 overflow-hidden border-0" : sidebarCollapsed ? "w-16" : "w-56"
+          "hidden shrink-0 flex-col bg-surface transition-[width] duration-200 ease-out md:flex",
+          focusMode ? "w-0 overflow-hidden" : sidebarCollapsed ? "w-16" : "w-60"
         )}
       >
         <SidebarHeader collapsed={sidebarCollapsed} onToggle={toggleSidebar} />
         <AppNav collapsed={sidebarCollapsed} />
       </aside>
 
-      <div className="flex min-w-0 flex-1 flex-col">
+      {/* The work sits on a raised panel inset from the frame, so the sidebar
+          reads as chrome and the page reads as the document. */}
+      <div
+        className={cn(
+          "flex min-w-0 flex-1 flex-col overflow-hidden bg-base md:my-2 md:mr-2 md:rounded-xl md:shadow-card",
+          focusMode && "md:ml-2"
+        )}
+      >
         <TopBar onOpenMobileNav={() => setMobileNavOpen(true)} />
         <main
           id="main-content"
           tabIndex={-1}
           className="relative flex-1 overflow-y-auto focus:outline-none"
         >
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={pathname}
-              initial={reducedMotion ? false : { opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={reducedMotion ? undefined : { opacity: 0, y: -10 }}
-              transition={reducedMotion ? { duration: 0 } : { duration: 0.2, ease: "easeOut" }}
-            >
-              {children}
-            </motion.div>
-          </AnimatePresence>
+          {/* Enter only, and short: an exit animation would delay every
+              navigation, and this is the most-repeated action in the app. */}
+          <motion.div
+            key={pathname}
+            initial={reducedMotion ? false : { opacity: 0, y: 4 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={reducedMotion ? { duration: 0 } : { duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {children}
+          </motion.div>
         </main>
       </div>
 

@@ -172,7 +172,7 @@ export function KnowledgeMap() {
         </div>
       </div>
 
-      <aside className="rounded-lg border border-border-subtle bg-surface p-5 lg:sticky lg:top-24 lg:self-start" aria-live="polite">
+      <aside className="rounded-lg bg-elevated shadow-card p-5 lg:sticky lg:top-24 lg:self-start" aria-live="polite">
         {selectedTopic ? (
           <div>
             <div className="flex items-start justify-between gap-3">
@@ -183,7 +183,7 @@ export function KnowledgeMap() {
                 className="-m-1 rounded p-1 text-faint hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                 aria-label="Clear selection"
               >
-                <X className="size-4" strokeWidth={1.75} />
+                <X className="size-4" strokeWidth={1.5} />
               </button>
             </div>
             <h2 className="mt-3 font-serif-display text-2xl leading-snug tracking-[-0.01em] text-foreground">
@@ -200,7 +200,7 @@ export function KnowledgeMap() {
                 href={`/learn/${selectedTopic.track}/${selectedTopic.id}`}
                 className="inline-flex h-9 items-center gap-1.5 rounded-md bg-primary px-3.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
               >
-                Open lesson <ArrowRight className="size-4" strokeWidth={1.75} />
+                Open lesson <ArrowRight className="size-4" strokeWidth={1.5} />
               </Link>
               <button
                 type="button"
@@ -208,7 +208,7 @@ export function KnowledgeMap() {
                 aria-pressed={completed.has(selectedTopic.id)}
                 className="inline-flex h-9 items-center gap-1.5 rounded-md border border-border-subtle px-3.5 text-sm text-secondary transition-colors hover:border-default hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
               >
-                <Check className="size-4" strokeWidth={1.75} />
+                <Check className="size-4" strokeWidth={1.5} />
                 {completed.has(selectedTopic.id) ? "Done" : "Mark done"}
               </button>
             </div>

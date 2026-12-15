@@ -215,18 +215,18 @@ export function TaskDetailPanel({ workspaceId, taskId, onClose }: TaskDetailPane
               className="rounded p-0.5 text-secondary transition-colors hover:text-foreground"
             >
               {isDone ? (
-                <CheckCircle2 className="size-5 text-success" strokeWidth={1.75} />
+                <CheckCircle2 className="size-5 text-success" strokeWidth={1.5} />
               ) : (
-                <Circle className="size-5" strokeWidth={1.75} />
+                <Circle className="size-5" strokeWidth={1.5} />
               )}
             </button>
             <span className="text-xs font-medium tracking-wide text-secondary uppercase">
-              <CheckSquare className="inline size-3.5 mr-1" strokeWidth={1.75} />
+              <CheckSquare className="inline size-3.5 mr-1" strokeWidth={1.5} />
               Task
             </span>
             {isOverdue && (
               <Badge variant="destructive" className="gap-1 text-[10px] px-1.5 py-0">
-                <AlertCircle className="size-2.5" strokeWidth={1.75} />
+                <AlertCircle className="size-2.5" strokeWidth={1.5} />
                 Overdue
               </Badge>
             )}
@@ -237,7 +237,7 @@ export function TaskDetailPanel({ workspaceId, taskId, onClose }: TaskDetailPane
             aria-label="Close task details"
             className="rounded-md p-1 text-secondary transition-colors duration-150 hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
           >
-            <X className="size-4" strokeWidth={1.75} />
+            <X className="size-4" strokeWidth={1.5} />
           </button>
         </div>
 
@@ -398,7 +398,7 @@ export function TaskDetailPanel({ workspaceId, taskId, onClose }: TaskDetailPane
             <Label className="inline-flex items-center gap-1.5">
               Tags
             </Label>
-            <div className="rounded-md border border-default bg-surface px-2 py-1.5">
+            <div className="rounded-md bg-elevated shadow-card px-2 py-1.5">
               <TagInput
                 workspaceId={workspaceId}
                 tagIds={tagIds}
@@ -425,7 +425,7 @@ export function TaskDetailPanel({ workspaceId, taskId, onClose }: TaskDetailPane
           {/* Subtasks */}
           <div className="space-y-2">
             <Label className="inline-flex items-center gap-1.5">
-              <ListChecks className="size-4" strokeWidth={1.75} />
+              <ListChecks className="size-4" strokeWidth={1.5} />
               Subtasks
               {task.subtasks?.length > 0 && (
                 <span className="text-xs text-faint">
@@ -447,9 +447,9 @@ export function TaskDetailPanel({ workspaceId, taskId, onClose }: TaskDetailPane
                   className="shrink-0 text-secondary hover:text-foreground"
                 >
                   {sub.done ? (
-                    <CheckCircle2 className="size-4 text-success" strokeWidth={1.75} />
+                    <CheckCircle2 className="size-4 text-success" strokeWidth={1.5} />
                   ) : (
-                    <Circle className="size-4" strokeWidth={1.75} />
+                    <Circle className="size-4" strokeWidth={1.5} />
                   )}
                 </button>
                 <span className={cn("flex-1 text-sm", sub.done && "line-through text-faint")}>
@@ -461,7 +461,7 @@ export function TaskDetailPanel({ workspaceId, taskId, onClose }: TaskDetailPane
                   aria-label={`Delete subtask ${sub.title}`}
                   className="shrink-0 rounded p-0.5 text-faint hover:text-danger"
                 >
-                  <X className="size-3" strokeWidth={1.75} />
+                  <X className="size-3" strokeWidth={1.5} />
                 </button>
               </div>
             ))}
@@ -498,7 +498,7 @@ export function TaskDetailPanel({ workspaceId, taskId, onClose }: TaskDetailPane
                   setNewSubtask("");
                 }}
               >
-                <Plus className="size-4" strokeWidth={1.75} />
+                <Plus className="size-4" strokeWidth={1.5} />
               </Button>
             </div>
           </div>
@@ -506,7 +506,7 @@ export function TaskDetailPanel({ workspaceId, taskId, onClose }: TaskDetailPane
           {/* Time tracking */}
           <div className="space-y-2">
             <Label className="inline-flex items-center gap-1.5">
-              <Clock className="size-4" strokeWidth={1.75} />
+              <Clock className="size-4" strokeWidth={1.5} />
               Time logged
               {task.time_spent ? (
                 <span className="text-xs text-faint">{task.time_spent} hrs total</span>
@@ -541,7 +541,7 @@ export function TaskDetailPanel({ workspaceId, taskId, onClose }: TaskDetailPane
           {/* Sprint 3 — dependencies */}
           <div className="space-y-2">
             <Label className="inline-flex items-center gap-1.5">
-              <GitBranch className="size-4" strokeWidth={1.75} />
+              <GitBranch className="size-4" strokeWidth={1.5} />
               Dependencies
             </Label>
 
@@ -554,7 +554,7 @@ export function TaskDetailPanel({ workspaceId, taskId, onClose }: TaskDetailPane
                   {(deps?.dependsOn ?? []).map((dep) => (
                     <div
                       key={dep.id}
-                      className="flex items-center justify-between gap-2 rounded-md border border-border-subtle bg-surface px-3 py-2 text-sm"
+                      className="flex items-center justify-between gap-2 rounded-md bg-elevated shadow-card px-3 py-2 text-sm"
                     >
                       <span className="inline-flex min-w-0 items-center gap-2">
                         <span
@@ -572,7 +572,7 @@ export function TaskDetailPanel({ workspaceId, taskId, onClose }: TaskDetailPane
                         aria-label={`Remove dependency on ${dep.title}`}
                         className="rounded p-1 text-faint transition-colors hover:bg-surface-hover hover:text-danger"
                       >
-                        <X className="size-3.5" strokeWidth={1.75} />
+                        <X className="size-3.5" strokeWidth={1.5} />
                       </button>
                     </div>
                   ))}
@@ -586,7 +586,7 @@ export function TaskDetailPanel({ workspaceId, taskId, onClose }: TaskDetailPane
                     {(deps?.blocking ?? []).map((dep) => (
                       <div
                         key={dep.id}
-                        className="flex items-center gap-2 rounded-md border border-border-subtle bg-surface px-3 py-2 text-sm"
+                        className="flex items-center gap-2 rounded-md bg-elevated shadow-card px-3 py-2 text-sm"
                       >
                         <span className="size-2 shrink-0 rounded-full bg-info" aria-hidden />
                         <span className="truncate">{dep.title}</span>
@@ -646,7 +646,7 @@ export function TaskDetailPanel({ workspaceId, taskId, onClose }: TaskDetailPane
 
           <div className="space-y-2">
             <Label className="inline-flex items-center gap-1.5">
-              <Link2 className="size-4" strokeWidth={1.75} />
+              <Link2 className="size-4" strokeWidth={1.5} />
               Linked notes
             </Label>
 
@@ -657,10 +657,10 @@ export function TaskDetailPanel({ workspaceId, taskId, onClose }: TaskDetailPane
                 {(linkedNotes ?? []).map((ln) => (
                   <div
                     key={ln.note_id}
-                    className="flex items-center justify-between rounded-md border border-border-subtle bg-surface px-3 py-2 text-sm"
+                    className="flex items-center justify-between rounded-md bg-elevated shadow-card px-3 py-2 text-sm"
                   >
                     <span className="inline-flex min-w-0 items-center gap-2">
-                      <FileText className="size-4 shrink-0 text-secondary" strokeWidth={1.75} />
+                      <FileText className="size-4 shrink-0 text-secondary" strokeWidth={1.5} />
                       <span className="truncate">{ln.note.title}</span>
                     </span>
                     <button
@@ -669,7 +669,7 @@ export function TaskDetailPanel({ workspaceId, taskId, onClose }: TaskDetailPane
                       aria-label={`Unlink ${ln.note.title}`}
                       className="rounded p-1 text-faint transition-colors hover:bg-surface-hover hover:text-danger"
                     >
-                      <X className="size-3.5" strokeWidth={1.75} />
+                      <X className="size-3.5" strokeWidth={1.5} />
                     </button>
                   </div>
                 ))}
@@ -697,7 +697,7 @@ export function TaskDetailPanel({ workspaceId, taskId, onClose }: TaskDetailPane
                   disabled={noteToAdd === "none"}
                   onClick={() => void addLinkedNote(noteToAdd)}
                 >
-                  <Plus className="size-4" strokeWidth={1.75} />
+                  <Plus className="size-4" strokeWidth={1.5} />
                 </Button>
               </div>
             ) : null}
@@ -706,7 +706,7 @@ export function TaskDetailPanel({ workspaceId, taskId, onClose }: TaskDetailPane
           {/* Comments */}
           <div className="space-y-2">
             <Label className="inline-flex items-center gap-1.5">
-              <MessageCircle className="size-4" strokeWidth={1.75} />
+              <MessageCircle className="size-4" strokeWidth={1.5} />
               Comments
               {comments && comments.length > 0 && (
                 <span className="text-xs text-faint">({comments.length})</span>
@@ -719,7 +719,7 @@ export function TaskDetailPanel({ workspaceId, taskId, onClose }: TaskDetailPane
                 {(comments ?? []).map((c) => (
                   <div
                     key={c.id}
-                    className="group flex gap-2 rounded-md border border-border-subtle bg-surface px-3 py-2"
+                    className="group flex gap-2 rounded-md bg-elevated shadow-card px-3 py-2"
                   >
                     <p className="flex-1 text-sm leading-relaxed whitespace-pre-wrap break-words">{c.body}</p>
                     <div className="flex shrink-0 flex-col items-end gap-1">
@@ -732,7 +732,7 @@ export function TaskDetailPanel({ workspaceId, taskId, onClose }: TaskDetailPane
                         className="rounded p-0.5 text-faint opacity-0 transition-opacity hover:text-danger group-hover:opacity-100"
                         aria-label="Delete comment"
                       >
-                        <X className="size-3" strokeWidth={1.75} />
+                        <X className="size-3" strokeWidth={1.5} />
                       </button>
                     </div>
                   </div>
@@ -758,7 +758,7 @@ export function TaskDetailPanel({ workspaceId, taskId, onClose }: TaskDetailPane
                   toast.success("Comment added");
                 }}
               >
-                <Plus className="size-3.5" strokeWidth={1.75} />
+                <Plus className="size-3.5" strokeWidth={1.5} />
                 Post comment
               </Button>
             </div>
@@ -767,7 +767,7 @@ export function TaskDetailPanel({ workspaceId, taskId, onClose }: TaskDetailPane
           {/* Sprint 3 — activity history */}
           <div className="space-y-2">
             <Label className="inline-flex items-center gap-1.5">
-              <History className="size-4" strokeWidth={1.75} />
+              <History className="size-4" strokeWidth={1.5} />
               Activity
               {activity && activity.length > 0 && (
                 <span className="text-xs text-faint">({activity.length})</span>
@@ -784,11 +784,11 @@ export function TaskDetailPanel({ workspaceId, taskId, onClose }: TaskDetailPane
                   return (
                     <div
                       key={row.id}
-                      className="flex items-start gap-2 rounded-md border border-border-subtle bg-surface px-3 py-2"
+                      className="flex items-start gap-2 rounded-md bg-elevated shadow-card px-3 py-2"
                     >
                       <Icon
                         className="mt-0.5 size-3.5 shrink-0 text-secondary"
-                        strokeWidth={1.75}
+                        strokeWidth={1.5}
                       />
                       <div className="min-w-0 flex-1">
                         <p className="text-[13px] leading-snug text-foreground">
@@ -814,7 +814,7 @@ export function TaskDetailPanel({ workspaceId, taskId, onClose }: TaskDetailPane
               onClick={handleSave}
               disabled={updateTask.isPending}
             >
-              <Save className="size-4" strokeWidth={1.75} />
+              <Save className="size-4" strokeWidth={1.5} />
               {updateTask.isPending ? "Saving…" : "Save"}
             </Button>
             <Button
@@ -825,7 +825,7 @@ export function TaskDetailPanel({ workspaceId, taskId, onClose }: TaskDetailPane
               aria-label="Duplicate task"
               title="Duplicate"
             >
-              <Copy className="size-4" strokeWidth={1.75} />
+              <Copy className="size-4" strokeWidth={1.5} />
             </Button>
           </div>
           <Button
@@ -833,7 +833,7 @@ export function TaskDetailPanel({ workspaceId, taskId, onClose }: TaskDetailPane
             className="w-full text-danger hover:bg-danger/10 hover:text-danger"
             onClick={() => void handleDelete()}
           >
-            <Trash2 className="size-4" strokeWidth={1.75} />
+            <Trash2 className="size-4" strokeWidth={1.5} />
             Delete
           </Button>
         </div>

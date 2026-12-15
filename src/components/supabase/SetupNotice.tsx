@@ -31,7 +31,7 @@ export function SetupNotice({
       <div className="w-full max-w-lg">
         <div className="mb-6 text-center">
           <div className="mx-auto mb-4 inline-flex rounded-md bg-accent-muted p-3">
-            <Database className="size-6 text-accent" strokeWidth={1.75} />
+            <Database className="size-6 text-accent" strokeWidth={1.5} />
           </div>
           <h1 className="mb-2 text-lg font-semibold">{title}</h1>
           <p className="text-sm text-secondary">{description}</p>
@@ -43,14 +43,14 @@ export function SetupNotice({
             return (
               <li
                 key={step.title}
-                className="flex items-start gap-3 rounded-lg border border-default bg-surface p-4"
+                className="flex items-start gap-3 rounded-lg bg-elevated shadow-card p-4"
               >
                 <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-accent-muted text-xs font-semibold text-accent">
                   {i + 1}
                 </span>
                 <div className="min-w-0">
                   <p className="flex items-center gap-2 text-sm font-medium">
-                    <Icon className="size-4 text-secondary" strokeWidth={1.75} />
+                    <Icon className="size-4 text-secondary" strokeWidth={1.5} />
                     {step.title}
                   </p>
                   <p className="mt-1 text-sm text-secondary">{step.body}</p>
@@ -67,7 +67,7 @@ export function SetupNotice({
             target="_blank"
             rel="noreferrer"
           >
-            <ExternalLink className="size-4" strokeWidth={1.75} />
+            <ExternalLink className="size-4" strokeWidth={1.5} />
             Create a project
           </Link>
           <span className="text-faint">·</span>
