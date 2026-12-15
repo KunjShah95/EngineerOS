@@ -17,6 +17,8 @@ const PROTECTED_PREFIXES = [
   "/pdf-chat",
   "/voice",
   "/settings",
+  // OAuth consent for the Claude connector: sign in first, then come back.
+  "/oauth",
 ];
 
 const AUTH_ROUTES = ["/login", "/register"];
@@ -67,7 +69,9 @@ export async function updateSession(request: NextRequest) {
   if (!user && isProtected && !AUTH_ROUTES.includes(pathname)) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";
-    url.searchParams.set("next", pathname);
+    // Keep the query: the OAuth consent page needs its authorization_id back.
+    url.search = "";
+    url.searchParams.set("next", pathname + request.nextUrl.search);
     return NextResponse.redirect(url);
   }
 

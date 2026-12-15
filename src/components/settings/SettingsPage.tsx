@@ -48,6 +48,7 @@ import { createClient } from "@/lib/supabase/client";
 import { useSyncedState } from "@/lib/use-synced-state";
 import { useQueryClient } from "@tanstack/react-query";
 import { GitHubSection } from "@/components/integrations/GitHubSection";
+import { ConnectedApps } from "@/components/integrations/ConnectedApps";
 import { TeamSection } from "@/components/settings/TeamSection";
 import { BillingSection } from "@/components/settings/BillingSection";
 import { useAiConfig } from "@/hooks/useAiConfig";
@@ -84,7 +85,12 @@ const SECTIONS: { id: SettingsSection; label: string; icon: LucideIcon }[] = [
 export function SettingsPage() {
   const router = useRouter();
   const queryClient = useQueryClient();
-  const [activeSection, setActiveSection] = useState<SettingsSection>("profile");
+  // ?section=integrations deep-links a tab (the OAuth consent page uses it).
+  const [activeSection, setActiveSection] = useState<SettingsSection>(() => {
+    if (typeof window === "undefined") return "profile";
+    const wanted = new URLSearchParams(window.location.search).get("section");
+    return SECTIONS.find((s) => s.id === wanted)?.id ?? "profile";
+  });
 
   const { data: profile, isLoading: profileLoading } = useProfile();
   const { data: workspace, isLoading: workspaceLoading } = useWorkspace();
@@ -695,6 +701,7 @@ export function SettingsPage() {
             <section className="rounded-lg bg-elevated shadow-card p-5">
               <h2 className="mb-4 text-sm font-semibold">Integrations</h2>
               <GitHubSection workspaceId={workspace.id} />
+              <ConnectedApps />
             </section>
           )}
 
