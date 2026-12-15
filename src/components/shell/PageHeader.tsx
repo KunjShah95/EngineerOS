@@ -47,7 +47,7 @@ export function PageHeader({
         ) : null}
         <div className="min-w-0">
           {eyebrow ? <p className="label-mono mb-1">{eyebrow}</p> : null}
-          <h1 className="font-serif-display text-3xl leading-tight font-normal tracking-[-0.025em] text-foreground">
+          <h1 className="font-serif-display text-[1.75rem] leading-tight md:text-3xl font-normal tracking-[-0.025em] text-foreground">
             {title}
           </h1>
           {description ? (
@@ -56,7 +56,7 @@ export function PageHeader({
         </div>
       </div>
       {actions ? (
-        <div className="flex shrink-0 flex-wrap items-center gap-2">
+        <div className="flex max-w-full min-w-0 shrink-0 flex-wrap items-center gap-2">
           {actions}
         </div>
       ) : null}

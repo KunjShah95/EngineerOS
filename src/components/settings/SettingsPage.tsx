@@ -312,17 +312,17 @@ export function SettingsPage() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-5xl p-6">
+    <div className="mx-auto w-full max-w-5xl p-4 md:p-6">
       <PageHeader
         icon={Settings}
         title="Settings"
         description="Manage your profile, workspace, and account."
       />
 
-      <div className="mt-2 flex gap-6">
+      <div className="mt-2 flex flex-col gap-4 md:flex-row md:gap-6">
         {/* Settings sidebar */}
-        <aside className="w-44 shrink-0">
-          <nav className="sticky top-6 flex flex-col gap-0.5">
+        <aside className="-mx-4 shrink-0 md:mx-0 md:w-44">
+          <nav className="flex gap-1 overflow-x-auto px-4 pb-1 [scrollbar-width:none] md:sticky md:top-6 md:flex-col md:gap-0.5 md:overflow-visible md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden">
             {SECTIONS.map((section) => {
               const Icon = section.icon;
               const active = activeSection === section.id;
@@ -332,7 +332,7 @@ export function SettingsPage() {
                   type="button"
                   onClick={() => setActiveSection(section.id)}
                   className={cn(
-                    "flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
+                    "flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-lg px-3 py-2 text-left text-sm font-medium md:w-full transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
                     active
                       ? "bg-accent-muted/60 text-foreground"
                       : "text-secondary hover:bg-surface-hover hover:text-foreground"
