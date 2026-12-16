@@ -9,21 +9,20 @@ const COLUMNS = [
   {
     title: "Product",
     links: [
-      { href: "/#how", label: "How it works" },
-      { href: "/#workspace", label: "Workspace" },
+      { href: "/product", label: "Product tour" },
+      { href: "/use-cases", label: "Use cases" },
+      { href: "/integrations", label: "Integrations" },
+      { href: "/connect", label: "Claude connector" },
       { href: "/pricing", label: "Pricing" },
-      { href: "/register", label: "Start free" },
-      { href: "/login", label: "Log in" },
+      { href: "/changelog", label: "Changelog" },
     ],
   },
   {
-    title: "Learn",
+    title: "Get started",
     links: [
-      { href: "/learn/system-design", label: "System design" },
-      { href: "/learn/ai-engineering", label: "AI engineering" },
-      { href: "/learn/rag-engineering", label: "RAG engineering" },
-      { href: "/map", label: "Knowledge map" },
-      { href: "/connect", label: "MCP for agents" },
+      { href: "/register", label: "Start free" },
+      { href: "/login", label: "Log in" },
+      { href: "/security", label: "Security" },
     ],
   },
   {
@@ -38,6 +37,7 @@ const COLUMNS = [
   {
     title: "Company",
     links: [
+      { href: "/about", label: "About" },
       { href: "https://github.com/KunjShah95/EngineerOS", label: "GitHub" },
       { href: "/privacy", label: "Privacy" },
       { href: "/terms", label: "Terms" },

@@ -48,6 +48,7 @@ import { createClient } from "@/lib/supabase/client";
 import { useSyncedState } from "@/lib/use-synced-state";
 import { useQueryClient } from "@tanstack/react-query";
 import { GitHubSection } from "@/components/integrations/GitHubSection";
+import { ConnectedApps } from "@/components/integrations/ConnectedApps";
 import { TeamSection } from "@/components/settings/TeamSection";
 import { BillingSection } from "@/components/settings/BillingSection";
 import { useAiConfig } from "@/hooks/useAiConfig";
@@ -84,7 +85,12 @@ const SECTIONS: { id: SettingsSection; label: string; icon: LucideIcon }[] = [
 export function SettingsPage() {
   const router = useRouter();
   const queryClient = useQueryClient();
-  const [activeSection, setActiveSection] = useState<SettingsSection>("profile");
+  // ?section=integrations deep-links a tab (the OAuth consent page uses it).
+  const [activeSection, setActiveSection] = useState<SettingsSection>(() => {
+    if (typeof window === "undefined") return "profile";
+    const wanted = new URLSearchParams(window.location.search).get("section");
+    return SECTIONS.find((s) => s.id === wanted)?.id ?? "profile";
+  });
 
   const { data: profile, isLoading: profileLoading } = useProfile();
   const { data: workspace, isLoading: workspaceLoading } = useWorkspace();
@@ -312,17 +318,17 @@ export function SettingsPage() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-5xl p-6">
+    <div className="mx-auto w-full max-w-5xl p-4 md:p-6">
       <PageHeader
         icon={Settings}
         title="Settings"
         description="Manage your profile, workspace, and account."
       />
 
-      <div className="mt-2 flex gap-6">
+      <div className="mt-2 flex flex-col gap-4 md:flex-row md:gap-6">
         {/* Settings sidebar */}
-        <aside className="w-44 shrink-0">
-          <nav className="sticky top-6 flex flex-col gap-0.5">
+        <aside className="-mx-4 shrink-0 md:mx-0 md:w-44">
+          <nav className="flex gap-1 overflow-x-auto px-4 pb-1 [scrollbar-width:none] md:sticky md:top-6 md:flex-col md:gap-0.5 md:overflow-visible md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden">
             {SECTIONS.map((section) => {
               const Icon = section.icon;
               const active = activeSection === section.id;
@@ -332,7 +338,7 @@ export function SettingsPage() {
                   type="button"
                   onClick={() => setActiveSection(section.id)}
                   className={cn(
-                    "flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
+                    "flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-lg px-3 py-2 text-left text-sm font-medium md:w-full transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
                     active
                       ? "bg-accent-muted/60 text-foreground"
                       : "text-secondary hover:bg-surface-hover hover:text-foreground"
@@ -695,6 +701,7 @@ export function SettingsPage() {
             <section className="rounded-lg bg-elevated shadow-card p-5">
               <h2 className="mb-4 text-sm font-semibold">Integrations</h2>
               <GitHubSection workspaceId={workspace.id} />
+              <ConnectedApps />
             </section>
           )}
 

@@ -55,7 +55,8 @@ export function TopBar({ onOpenMobileNav }: { onOpenMobileNav: () => void }) {
           className="group flex h-8 w-full min-w-0 max-w-72 flex-1 items-center gap-2 rounded-lg bg-surface px-2.5 text-[13px] text-faint shadow-card transition-colors duration-150 hover:bg-surface-hover hover:text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 sm:w-72 sm:flex-none"
         >
           <Search className="size-4 shrink-0" strokeWidth={1.5} />
-          <span className="min-w-0 flex-1 truncate text-left">Search or ask anything…</span>
+          <span className="min-w-0 flex-1 truncate text-left sm:hidden">Search</span>
+          <span className="hidden min-w-0 flex-1 truncate text-left sm:block">Search or ask anything…</span>
           <kbd className="figure-mono hidden rounded-md bg-base px-1.5 py-0.5 text-[10px] text-faint shadow-card sm:block">
             {searchShortcut}
           </kbd>
@@ -78,7 +79,7 @@ export function TopBar({ onOpenMobileNav }: { onOpenMobileNav: () => void }) {
           onClick={toggleFocusMode}
           aria-label={focusMode ? "Exit focus mode" : "Enter focus mode"}
           title={focusMode ? "Exit focus mode" : "Focus mode"}
-          className={cn(focusMode && "text-accent")}
+          className={cn("hidden md:inline-flex", focusMode && "text-accent")}
         >
           <Focus className="size-4" strokeWidth={1.5} />
         </Button>

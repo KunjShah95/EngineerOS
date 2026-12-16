@@ -1,6 +1,5 @@
 import { MetadataRoute } from "next";
 
-import { ALL_TOPICS, TRACKS } from "@/content/learn";
 import { getSortedPosts } from "@/content/posts";
 
 const BASE = process.env.NEXT_PUBLIC_APP_URL ?? "https://engineeros-delta.vercel.app";
@@ -8,28 +7,26 @@ const BASE = process.env.NEXT_PUBLIC_APP_URL ?? "https://engineeros-delta.vercel
 export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getSortedPosts();
 
-  const learn: MetadataRoute.Sitemap = [
-    { url: `${BASE}/learn`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.95 },
-    { url: `${BASE}/map`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.9 },
-    { url: `${BASE}/connect`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
-    { url: `${BASE}/terms`, lastModified: new Date(), changeFrequency: "yearly", priority: 0.3 },
-    { url: `${BASE}/privacy`, lastModified: new Date(), changeFrequency: "yearly", priority: 0.3 },
-    ...TRACKS.map((t) => ({
-      url: `${BASE}/learn/${t.id}`,
-      lastModified: new Date(),
-      changeFrequency: "weekly" as const,
-      priority: 0.9,
-    })),
-    ...ALL_TOPICS.map((t) => ({
-      url: `${BASE}/learn/${t.track}/${t.id}`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    })),
-  ];
+  const pages: MetadataRoute.Sitemap = [
+    ["/product", 0.95],
+    ["/use-cases", 0.9],
+    ["/connect", 0.9],
+    ["/integrations", 0.8],
+    ["/security", 0.8],
+    ["/pricing", 0.9],
+    ["/changelog", 0.6],
+    ["/about", 0.6],
+    ["/terms", 0.3],
+    ["/privacy", 0.3],
+  ].map(([path, priority]) => ({
+    url: `${BASE}${path}`,
+    lastModified: new Date(),
+    changeFrequency: "monthly" as const,
+    priority: priority as number,
+  }));
 
   return [
-    ...learn,
+    ...pages,
     {
       url: BASE,
       lastModified: new Date(),

@@ -82,7 +82,7 @@ function Cell({
 
 /* ---- Art ---- */
 
-function NotesArt() {
+export function NotesArt() {
   return (
     <div className="grid h-full grid-cols-[1fr_12rem] max-sm:grid-cols-1">
       <div className="p-5 font-mono text-[12px] leading-6 text-secondary">
@@ -118,7 +118,7 @@ function NotesArt() {
   );
 }
 
-function SearchArt() {
+export function SearchArt() {
   const keyword = ["No results for “why are users logged out”"];
   const semantic = ["Incident: mass logout on deploy", "Replace Redis session store", "Auth architecture"];
   return (
@@ -155,7 +155,7 @@ function SearchArt() {
   );
 }
 
-function DailyArt() {
+export function DailyArt() {
   return (
     <div className="grid h-full grid-cols-2 gap-px bg-border-subtle">
       {["Yesterday", "Today"].map((d, col) => (
@@ -184,7 +184,7 @@ function DailyArt() {
   );
 }
 
-function BoardArt() {
+export function BoardArt() {
   const cols = ["Todo", "Doing", "Done"];
   return (
     <div className="grid h-full grid-cols-3 gap-2 p-3">
@@ -243,7 +243,7 @@ const NODES = [
 ];
 const EDGES = [[0, 1], [0, 2], [0, 3], [0, 4], [1, 5], [2, 5], [3, 6], [4, 7], [2, 8], [3, 8], [4, 6]];
 
-function GraphArt() {
+export function GraphArt() {
   return (
     <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" className="h-full w-full p-4" aria-hidden>
       {EDGES.map(([a, b]) => {

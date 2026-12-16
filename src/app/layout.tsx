@@ -30,15 +30,15 @@ const fraunces = Fraunces({
 export const metadata: Metadata = {
   title: { default: "EngineerOS", template: "%s · EngineerOS" },
   description:
-    "Learn system design and AI engineering, explore the knowledge map, and connect your Grok, Claude and Cursor agents over MCP. Plus an AI-native workspace for notes, tasks and projects.",
+    "EngineerOS turns merged PRs, chats and notes into decision records, answers questions about your engineering work with citations, and connects to Claude. Notes, tasks and projects in one workspace.",
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? "https://engineeros-delta.vercel.app"),
   applicationName: "EngineerOS",
   keywords: [
-    "system design",
-    "AI engineering",
+    "decision records",
+    "architecture decision records",
+    "engineering memory",
+    "Claude connector",
     "MCP server",
-    "RAG",
-    "AI agents",
     "notes",
     "tasks",
     "projects",
@@ -54,9 +54,9 @@ export const metadata: Metadata = {
     "automation",
   ],
   openGraph: {
-    title: "EngineerOS — learn system design & AI engineering",
+    title: "EngineerOS — remember why you built it that way",
     description:
-      "Lessons on system design and AI engineering, a live knowledge map, and an MCP server for your agents.",
+      "Decision records from merged PRs and chats, cited answers about your engineering work, and a Claude connector.",
     type: "website",
     siteName: "EngineerOS",
     locale: "en_US",
@@ -72,9 +72,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "EngineerOS — learn system design & AI engineering",
+    title: "EngineerOS — remember why you built it that way",
     description:
-      "Lessons on system design and AI engineering, a live knowledge map, and an MCP server for your agents.",
+      "Decision records from merged PRs and chats, cited answers about your engineering work, and a Claude connector.",
     images: ["/og-image.png"],
   },
   robots: {
