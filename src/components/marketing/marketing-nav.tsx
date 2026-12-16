@@ -11,9 +11,9 @@ import { ease } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 const links = [
-  { href: "/#how", label: "How it works" },
-  { href: "/learn", label: "Learn" },
-  { href: "/connect", label: "For agents" },
+  { href: "/product", label: "Product" },
+  { href: "/use-cases", label: "Use cases" },
+  { href: "/connect", label: "Claude" },
   { href: "/pricing", label: "Pricing" },
 ];
 

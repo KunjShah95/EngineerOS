@@ -5,7 +5,7 @@ import { LandingHero } from "@/components/marketing/landing-hero";
 import { LandingHow } from "@/components/marketing/landing-how";
 import { LandingFeatures } from "@/components/marketing/landing-features";
 import { LandingTrust } from "@/components/marketing/landing-trust";
-import { LandingOpen } from "@/components/marketing/landing-open";
+import { LandingClaude } from "@/components/marketing/landing-claude";
 import { LandingFounder } from "@/components/marketing/landing-founder";
 import { LandingOffer } from "@/components/marketing/landing-offer";
 import { LandingFaq } from "@/components/marketing/landing-faq";
@@ -202,7 +202,7 @@ export default function LandingPage() {
           <Divider />
           <LandingTrust />
           <Divider />
-          <LandingOpen />
+          <LandingClaude />
           <Divider />
           <LandingFounder />
           <Divider />

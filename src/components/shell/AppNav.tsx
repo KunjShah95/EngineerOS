@@ -5,8 +5,6 @@ import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import {
   BookOpenText,
-  GraduationCap,
-  Map as MapIcon,
   Plug,
   Bookmark,
   Calendar,
@@ -81,12 +79,8 @@ const LIBRARY: NavItem[] = [
   { href: "/reading", label: "Reading list", icon: BookOpenText },
 ];
 
-/** The public curriculum, one click from the workspace. */
-const LEARN: NavItem[] = [
-  { href: "/learn", label: "Learn", icon: GraduationCap },
-  { href: "/map", label: "Knowledge map", icon: MapIcon },
-  { href: "/connect", label: "Connect bots", icon: Plug },
-];
+/** Using the workspace from outside: Claude and other MCP clients. */
+const CONNECT: NavItem[] = [{ href: "/connect", label: "Connect Claude", icon: Plug }];
 
 /**
  * Everything whose name assumes a context, or whose value only appears once
@@ -192,7 +186,7 @@ export function AppNav({ collapsed = false }: { collapsed?: boolean }) {
         <div className="flex flex-col gap-5">
           <NavGroup items={ESSENTIALS} collapsed={collapsed} />
           <NavGroup label="Library" items={LIBRARY} collapsed={collapsed} />
-          <NavGroup label="Learn" items={LEARN} collapsed={collapsed} />
+          <NavGroup label="Connect" items={CONNECT} collapsed={collapsed} />
           {advancedToolsOpen && <NavGroup label="All tools" items={ADVANCED} collapsed={collapsed} />}
 
           {/* Progressive disclosure. Sits below the list it controls and above

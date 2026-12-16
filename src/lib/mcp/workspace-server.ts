@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { MCP_ERRORS, negotiateVersion, type JsonRpcRequest, type JsonRpcResponse } from "./server";
+import { MCP_ERRORS, negotiateVersion, type JsonRpcRequest, type JsonRpcResponse } from "./protocol";
 import { ToolError, WORKSPACE_TOOLS, type ToolContext } from "./workspace-tools";
 
 /**

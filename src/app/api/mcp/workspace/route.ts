@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 
 import { limitOrNull } from "@/lib/mcp/http";
 import { authenticate, bearerToken, CONNECTOR_CORS, publicOrigin, unauthorized } from "@/lib/mcp/oauth";
-import { MCP_ERRORS, type JsonRpcResponse } from "@/lib/mcp/server";
+import { MCP_ERRORS, type JsonRpcResponse } from "@/lib/mcp/protocol";
 import { handleWorkspaceMessage } from "@/lib/mcp/workspace-server";
 
 /**

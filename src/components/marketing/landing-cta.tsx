@@ -1,7 +1,11 @@
 import { Frame, PrimaryLink, SecondaryLink } from "@/components/marketing/primitives";
 import { Reveal } from "@/components/marketing/reveal";
 
-export function LandingCta() {
+type Action = { href: string; label: string };
+
+export function LandingCta({
+  secondary = { href: "/product", label: "Take the product tour" },
+}: { secondary?: Action | null } = {}) {
   return (
     <section className="relative isolate overflow-hidden">
       <div
@@ -18,7 +22,7 @@ export function LandingCta() {
           </p>
           <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
             <PrimaryLink href="/register">Start free</PrimaryLink>
-            <SecondaryLink href="/learn">Read a free lesson first</SecondaryLink>
+            {secondary ? <SecondaryLink href={secondary.href}>{secondary.label}</SecondaryLink> : null}
           </div>
         </Reveal>
       </Frame>

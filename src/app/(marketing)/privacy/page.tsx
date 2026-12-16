@@ -7,14 +7,13 @@ export const metadata = pageMeta({
   path: "/privacy",
 });
 
-const UPDATED = "2026-11-20";
+const UPDATED = "2026-12-16";
 
 const SECTIONS: { h: string; p: string[] }[] = [
-  { h: "Learning without an account", p: ["Lessons, the map and the public API need no account. Your lesson progress is stored in your own browser and is not sent to us."] },
   { h: "Accounts and workspaces", p: ["If you create an account we store your email and the content you add to your workspace so the product can work. Authentication and storage are provided by Supabase."] },
   { h: "AI features", p: ["When you use the assistant, the text needed to answer your request is sent to the AI provider configured for your workspace. If you bring your own key, requests go to your provider account."] },
   { h: "Payments", p: ["EngineerOS does not store card details. Payment handling is described when you subscribe."] },
-  { h: "Public API", p: ["Requests to the public API and MCP server are rate limited using your network address, which is held in memory for that purpose and not stored."] },
+  { h: "Claude and other connected apps", p: ["If you connect Claude or another MCP client, it signs in as you and can read and write your workspace through the connector's tools, within the same permissions you have in the app. You can disconnect it in Settings → Integrations.", "Connector requests are rate limited using your network address, which is held in memory for that purpose and not stored."] },
   { h: "Your choices", p: ["You can export your workspace content from settings, and you can ask for your account and data to be deleted by contacting us through github.com/KunjShah95/engineeros."] },
 ];
 
