@@ -116,6 +116,27 @@ export interface Task {
   /** URL of the GitHub issue this task was imported from, if any. */
   source_url: string | null;
   time_spent: number | null;
+  /** What kind of work this is. Absent on deployments without the 20261216 migration. */
+  type?: TaskType;
+  /** Workspace member the task is assigned to. */
+  assignee_id?: string | null;
+  /** Who created the task (null for tasks older than the column). */
+  created_by?: string | null;
+}
+
+export type TaskType = 'task' | 'bug' | 'feature' | 'improvement' | 'chore';
+
+/** A reference file on a task — visible only to admins, the assignee and the creator. */
+export interface TaskAttachment {
+  id: string;
+  task_id: string;
+  workspace_id: string;
+  uploaded_by: string | null;
+  name: string;
+  storage_path: string;
+  mime_type: string | null;
+  size_bytes: number | null;
+  created_at: string;
 }
 
 export interface TaskComment {
@@ -336,6 +357,8 @@ export interface ProjectWithCounts extends Project {
 /** Task with its project resolved for card rendering. */
 export interface TaskWithProject extends Task {
   project: { id: string; name: string; color: string | null } | null;
+  /** Labels, embedded through task_tags. */
+  task_tags?: { tag: Pick<Tag, 'id' | 'name' | 'color'> | null }[];
 }
 
 /** Note with its project and tags resolved. */
