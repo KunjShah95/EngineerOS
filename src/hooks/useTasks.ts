@@ -13,6 +13,7 @@ import type {
   TaskComment,
   TaskPriority,
   TaskStatus,
+  TaskType,
   TaskWithProject,
 } from "@/types/database";
 
@@ -28,7 +29,7 @@ export function tasksQueryKey(workspaceId: string | null, filters?: TaskFilters 
   return ["tasks", workspaceId ?? "", filters ?? null] as const;
 }
 
-const taskSelect = "*, project:projects(id, name, color)";
+const taskSelect = "*, project:projects(id, name, color), task_tags(tag:tags(id, name, color))";
 
 export async function fetchTasks(
   workspaceId: string,
@@ -96,6 +97,17 @@ export interface CreateTaskInput {
   position?: number;
   /** GitHub issue URL this task was imported from. */
   source_url?: string | null;
+  type?: TaskType;
+  /** Workspace member to assign; must be a member (enforced in the database). */
+  assignee_id?: string | null;
+}
+
+/** Columns added by the task-assignment migration; dropped on older schemas. */
+const ASSIGNMENT_COLUMNS = ["type", "assignee_id"] as const;
+
+/** PostgREST "column not found in schema cache" — the migration isn't applied yet. */
+function isMissingColumn(error: { code?: string; message?: string } | null): boolean {
+  return Boolean(error && (error.code === "PGRST204" || error.code === "42703"));
 }
 
 export function useCreateTask(workspaceId: string | null, filters?: TaskFilters | null) {
@@ -113,25 +125,32 @@ export function useCreateTask(workspaceId: string | null, filters?: TaskFilters 
         .eq("status", input.status ?? "backlog")
         .is("deleted_at", null);
 
-      const { data, error } = await supabase
-        .from("tasks")
-        .insert({
-          workspace_id: workspaceId,
-          title: input.title,
-          description: input.description ?? null,
-          status: input.status ?? "backlog",
-          priority: input.priority ?? "none",
-          project_id: input.project_id ?? null,
-          due_date: input.due_date ?? null,
-          due_time: input.due_time ?? null,
-          // duration_minutes omitted: the column default (60) applies, so a
-          // newly timed task renders as a 1h block until resized.
-          estimate: input.estimate ?? null,
-          position: count ?? 0,
-          source_url: input.source_url ?? null,
-        })
-        .select()
-        .single();
+      const row: Record<string, unknown> = {
+        workspace_id: workspaceId,
+        title: input.title,
+        description: input.description ?? null,
+        status: input.status ?? "backlog",
+        priority: input.priority ?? "none",
+        project_id: input.project_id ?? null,
+        due_date: input.due_date ?? null,
+        due_time: input.due_time ?? null,
+        // duration_minutes omitted: the column default (60) applies, so a
+        // newly timed task renders as a 1h block until resized.
+        estimate: input.estimate ?? null,
+        position: count ?? 0,
+        source_url: input.source_url ?? null,
+      };
+      if (input.type) row.type = input.type;
+      if (input.assignee_id) row.assignee_id = input.assignee_id;
+
+      let { data, error } = await supabase.from("tasks").insert(row).select().single();
+
+      // A deployment that hasn't applied the assignment migration still gets
+      // its task; it just loses the type and assignee.
+      if (isMissingColumn(error) && ASSIGNMENT_COLUMNS.some((c) => c in row)) {
+        for (const c of ASSIGNMENT_COLUMNS) delete row[c];
+        ({ data, error } = await supabase.from("tasks").insert(row).select().single());
+      }
 
       if (error) throw error;
       return data as Task;
@@ -146,7 +165,7 @@ export function useCreateTask(workspaceId: string | null, filters?: TaskFilters 
 export type TaskPatch = Partial<
   Pick<
     Task,
-    "title" | "description" | "project_id" | "priority" | "due_date" | "due_time" | "duration_minutes" | "estimate" | "status" | "subtasks" | "time_spent"
+    "title" | "description" | "project_id" | "priority" | "due_date" | "due_time" | "duration_minutes" | "estimate" | "status" | "subtasks" | "time_spent" | "type" | "assignee_id"
   >
 >;
 
@@ -408,6 +427,16 @@ export function useTaskTags(taskId: string | null) {
   });
 }
 
+/** Add tags to a freshly created task (no existing links to replace). */
+export async function addTaskTags(taskId: string, tagIds: string[]): Promise<void> {
+  if (tagIds.length === 0) return;
+  const supabase = createClient();
+  const { error } = await supabase
+    .from("task_tags")
+    .insert(tagIds.map((tag_id) => ({ task_id: taskId, tag_id })));
+  if (error) throw error;
+}
+
 export function useSetTaskTags(taskId: string | null) {
   const queryClient = useQueryClient();
   return useMutation({
@@ -428,6 +457,8 @@ export function useSetTaskTags(taskId: string | null) {
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ["task_tags", taskId ?? ""] });
       queryClient.invalidateQueries({ queryKey: ["tags"] });
+      // Cards show labels, embedded in the task list.
+      queryClient.invalidateQueries({ queryKey: ["tasks"] });
     },
   });
 }

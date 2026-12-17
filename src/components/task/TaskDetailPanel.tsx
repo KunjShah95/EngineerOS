@@ -60,10 +60,13 @@ import { useProjects } from "@/hooks/useProjects";
 import { useTags } from "@/hooks/useTags";
 import { DependencyCycleError, wouldCreateDependencyCycle } from "@/lib/task-dependencies";
 import { TagInput } from "@/components/note/TagInput";
-import { PRIORITY_META, TASK_STATUS_META } from "@/lib/task-meta";
+import { AssigneeAvatar } from "@/components/task/AssigneeAvatar";
+import { TaskAttachments } from "@/components/task/TaskAttachments";
+import { useAssignees } from "@/hooks/useAssignees";
+import { PRIORITY_META, TASK_STATUS_META, TASK_TYPE_META } from "@/lib/task-meta";
 import { useSyncedState } from "@/lib/use-synced-state";
 import { cn } from "@/lib/utils";
-import type { TaskPriority, TaskStatus } from "@/types/database";
+import type { TaskPriority, TaskStatus, TaskType } from "@/types/database";
 import { ACTIVITY_ICONS, activityText } from "@/lib/task-activity";
 
 interface TaskDetailPanelProps {
@@ -79,6 +82,7 @@ export function TaskDetailPanel({ workspaceId, taskId, onClose }: TaskDetailPane
   const createTask = useCreateTask(workspaceId);
 
   const { data: projects } = useProjects(workspaceId);
+  const { people } = useAssignees(workspaceId);
   const { data: notes } = useNotes(workspaceId);
   const { data: linkedNotes } = useTaskLinkedNotes(taskId);
   const linkNote = useLinkNoteToTask(taskId);
@@ -176,6 +180,8 @@ export function TaskDetailPanel({ workspaceId, taskId, onClose }: TaskDetailPane
       project_id: task.project_id,
       due_date: task.due_date,
       estimate: task.estimate,
+      type: task.type,
+      assignee_id: task.assignee_id,
     });
     toast.success("Task duplicated");
   };
@@ -251,6 +257,56 @@ export function TaskDetailPanel({ workspaceId, taskId, onClose }: TaskDetailPane
               onChange={(e) => setTitle(e.target.value)}
               className={cn(isDone && "line-through text-faint")}
             />
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            <div className="space-y-1.5">
+              <Label>Type</Label>
+              <Select
+                value={task.type ?? "task"}
+                onValueChange={(v) => patch({ type: v as TaskType })}
+              >
+                <SelectTrigger className="w-full" aria-label="Type">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {TASK_TYPE_META.map((t) => (
+                    <SelectItem key={t.value} value={t.value}>
+                      <span className="inline-flex items-center gap-2">
+                        <t.icon className="size-3.5" strokeWidth={1.5} style={{ color: t.color }} />
+                        {t.label}
+                      </span>
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div className="space-y-1.5">
+              <Label>Assignee</Label>
+              <Select
+                value={task.assignee_id ?? "unassigned"}
+                onValueChange={(v) => patch({ assignee_id: v === "unassigned" ? null : v })}
+              >
+                <SelectTrigger className="w-full" aria-label="Assignee">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {task.assignee_id && !people.some((p) => p.id === task.assignee_id) ? (
+                    <SelectItem value={task.assignee_id}>Former member</SelectItem>
+                  ) : null}
+                  {people.map((p) => (
+                    <SelectItem key={p.id} value={p.id}>
+                      <span className="inline-flex items-center gap-2">
+                        <AssigneeAvatar name={p.name} url={p.avatarUrl} className="size-5" />
+                        {p.isMe ? "Me" : p.name}
+                      </span>
+                    </SelectItem>
+                  ))}
+                  <SelectItem value="unassigned">Unassigned</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
           </div>
 
           <div className="grid grid-cols-2 gap-3">
@@ -393,10 +449,12 @@ export function TaskDetailPanel({ workspaceId, taskId, onClose }: TaskDetailPane
             />
           </div>
 
+          <TaskAttachments taskId={taskId} workspaceId={workspaceId} />
+
           {/* Tags */}
           <div className="space-y-1.5">
             <Label className="inline-flex items-center gap-1.5">
-              Tags
+              Labels
             </Label>
             <div className="rounded-md bg-elevated shadow-card px-2 py-1.5">
               <TagInput
