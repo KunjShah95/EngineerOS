@@ -122,6 +122,8 @@ export interface Task {
   assignee_id?: string | null;
   /** Who created the task (null for tasks older than the column). */
   created_by?: string | null;
+  /** Life area (Life OS migration). */
+  area_id?: string | null;
 }
 
 export type TaskType = 'task' | 'bug' | 'feature' | 'improvement' | 'chore';
@@ -236,6 +238,7 @@ export interface Habit {
   color: string | null;
   frequency: HabitFrequency;
   target_days: number[] | null;
+  area_id?: string | null;
   created_at: string;
   updated_at: string;
   deleted_at: string | null;
@@ -266,6 +269,7 @@ export interface Goal {
   unit: string | null;
   due_date: string | null;
   status: GoalStatus;
+  area_id?: string | null;
   created_at: string;
   updated_at: string;
   deleted_at: string | null;
@@ -664,3 +668,59 @@ export interface ReminderRow {
 }
 
 
+
+// ---------------------------------------------------------------------------
+// Life OS: areas, check-in metrics, reviews
+// ---------------------------------------------------------------------------
+export interface LifeArea {
+  id: string;
+  workspace_id: string;
+  name: string;
+  icon: string;
+  color: string | null;
+  description: string | null;
+  position: number;
+  archived_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export type MetricKind = 'scale' | 'number' | 'duration' | 'boolean';
+
+export interface Metric {
+  id: string;
+  workspace_id: string;
+  key: string;
+  label: string;
+  kind: MetricKind;
+  unit: string | null;
+  min_value: number | null;
+  max_value: number | null;
+  area_id: string | null;
+  position: number;
+  archived_at: string | null;
+}
+
+export interface MetricEntry {
+  id: string;
+  workspace_id: string;
+  metric_id: string;
+  date: string;
+  value: number;
+  note: string | null;
+  created_at: string;
+}
+
+export type ReviewPeriod = 'week' | 'month' | 'quarter';
+
+export interface Review {
+  id: string;
+  workspace_id: string;
+  period: ReviewPeriod;
+  period_start: string;
+  area_scores: Record<string, { score: number; note?: string }>;
+  answers: { went_well?: string; didnt?: string; change?: string };
+  completed_at: string | null;
+  created_at: string;
+  updated_at: string;
+}

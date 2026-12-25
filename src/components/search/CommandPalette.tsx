@@ -3,6 +3,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
+  ClipboardCheck,
+  Inbox,
+  LayoutGrid,
   Calendar,
   CalendarDays,
   CheckSquare,
@@ -176,6 +179,10 @@ export function CommandPalette({ workspaceId }: { workspaceId: string }) {
   ];
 
   const navItems: PaletteCommand[] = [
+    { id: "nav-today", label: "Today", keywords: "day agenda check-in mood sleep", icon: Sun, run: () => goto("/today") },
+    { id: "nav-inbox", label: "Inbox", keywords: "captures process sort", icon: Inbox, run: () => goto("/inbox") },
+    { id: "nav-areas", label: "Areas", keywords: "life health money work areas", icon: LayoutGrid, run: () => goto("/areas") },
+    { id: "nav-review", label: "Weekly review", keywords: "review reflect score week", icon: ClipboardCheck, run: () => goto("/review") },
     { id: "nav-dashboard", label: "Dashboard", keywords: "home overview", icon: LayoutDashboard, run: () => goto("/dashboard") },
     { id: "nav-projects", label: "Projects", keywords: "workspaces folders", icon: FolderKanban, run: () => goto("/projects") },
     { id: "nav-tasks", label: "Tasks", keywords: "kanban todo board", icon: CheckSquare, run: () => goto("/tasks") },

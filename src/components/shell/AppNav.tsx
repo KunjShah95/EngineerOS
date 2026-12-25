@@ -9,6 +9,10 @@ import {
   Bookmark,
   Calendar,
   CalendarDays,
+  ClipboardCheck,
+  Inbox,
+  LayoutGrid,
+  Sun,
   CheckSquare,
   ChevronRight,
   Code2,
@@ -62,13 +66,23 @@ interface NavItem {
   icon: LucideIcon;
 }
 
-/** What a new person recognises immediately: write, track, plan. */
+/** The daily loop: capture, see the day, do the work. */
 const ESSENTIALS: NavItem[] = [
-  { href: "/dashboard", label: "Home", icon: LayoutDashboard },
+  { href: "/today", label: "Today", icon: Sun },
+  { href: "/inbox", label: "Inbox", icon: Inbox },
   { href: "/tasks", label: "Tasks", icon: CheckSquare },
-  { href: "/notes", label: "Notes", icon: FileText },
   { href: "/calendar", label: "Calendar", icon: Calendar },
+  { href: "/notes", label: "Notes", icon: FileText },
   { href: "/daily", label: "Journal", icon: CalendarDays },
+];
+
+/** The rest of life: areas it rolls up into, and the review that keeps it honest. */
+const LIFE: NavItem[] = [
+  { href: "/areas", label: "Areas", icon: LayoutGrid },
+  { href: "/goals", label: "Goals", icon: Target },
+  { href: "/habits", label: "Habits", icon: TrendingUp },
+  { href: "/contacts", label: "People", icon: Users },
+  { href: "/review", label: "Weekly review", icon: ClipboardCheck },
 ];
 
 /** Collecting and asking — the two things that pull people back in. */
@@ -87,9 +101,8 @@ const CONNECT: NavItem[] = [{ href: "/connect", label: "Connect Claude", icon: P
  * there's real data in the workspace. Hidden by default, never restricted.
  */
 const ADVANCED: NavItem[] = [
+  { href: "/dashboard", label: "Overview", icon: LayoutDashboard },
   { href: "/projects", label: "Projects", icon: FolderKanban },
-  { href: "/goals", label: "Goals", icon: Target },
-  { href: "/habits", label: "Habits", icon: TrendingUp },
   { href: "/automation", label: "Automations", icon: Workflow },
   { href: "/graph", label: "Knowledge graph", icon: GitFork },
   { href: "/mindmap", label: "Mind map", icon: Network },
@@ -99,7 +112,6 @@ const ADVANCED: NavItem[] = [
   { href: "/pdf-chat", label: "PDF chat", icon: MessageSquareText },
   { href: "/voice", label: "Voice notes", icon: Mic },
   { href: "/meetings", label: "Meetings", icon: Users },
-  { href: "/contacts", label: "People", icon: Users },
   { href: "/pomodoro", label: "Focus timer", icon: Timer },
 ];
 
@@ -185,6 +197,7 @@ export function AppNav({ collapsed = false }: { collapsed?: boolean }) {
       <div className="flex-1 overflow-y-auto p-3">
         <div className="flex flex-col gap-5">
           <NavGroup items={ESSENTIALS} collapsed={collapsed} />
+          <NavGroup label="Life" items={LIFE} collapsed={collapsed} />
           <NavGroup label="Library" items={LIBRARY} collapsed={collapsed} />
           <NavGroup label="Connect" items={CONNECT} collapsed={collapsed} />
           {advancedToolsOpen && <NavGroup label="All tools" items={ADVANCED} collapsed={collapsed} />}

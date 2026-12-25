@@ -11,6 +11,7 @@ import { PageHeader } from "@/components/shell/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useCreateGoal, useDeleteGoal, useGoals, useUpdateGoal } from "@/hooks/useGoals";
 import { useWorkspace } from "@/hooks/useWorkspace";
+import { AreaChip } from "@/components/life/AreaChip";
 import { cn } from "@/lib/utils";
 import type { Goal, GoalStatus } from "@/types/database";
 
@@ -139,7 +140,10 @@ function GoalCard({ goal, updateGoal, deleteGoal }: {
       <div className="mb-2 flex items-start justify-between gap-2">
         <div className="min-w-0">
           <p className={cn("font-medium", STATUS_COLORS[goal.status])}>{goal.title}</p>
-          {goal.due_date && <p className="text-xs text-faint">Due {goal.due_date}</p>}
+          <div className="mt-1 flex flex-wrap items-center gap-2">
+            <AreaChip workspaceId={goal.workspace_id} table="goals" id={goal.id} areaId={goal.area_id} />
+            {goal.due_date && <p className="text-xs text-faint">Due {goal.due_date}</p>}
+          </div>
         </div>
         <div className="flex shrink-0 items-center gap-1">
           {goal.status === "active" && (

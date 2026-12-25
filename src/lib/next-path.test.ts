@@ -11,23 +11,23 @@ describe("safeNextPath", () => {
 
   it("falls back for missing, empty or non-string values", () => {
     for (const value of [null, undefined, "", 42, {}]) {
-      expect(safeNextPath(value as never)).toBe("/dashboard");
+      expect(safeNextPath(value as never)).toBe("/today");
     }
   });
 
   it("rejects a protocol-relative URL", () => {
     // The whole reason this helper exists: "//evil.example" resolves against the
     // current scheme and leaves the origin.
-    expect(safeNextPath("//evil.example")).toBe("/dashboard");
-    expect(safeNextPath("//evil.example/path")).toBe("/dashboard");
+    expect(safeNextPath("//evil.example")).toBe("/today");
+    expect(safeNextPath("//evil.example/path")).toBe("/today");
   });
 
   it("rejects the backslash trick browsers treat as a slash", () => {
-    expect(safeNextPath("/\\evil.example")).toBe("/dashboard");
+    expect(safeNextPath("/\\evil.example")).toBe("/today");
   });
 
   it("rejects an absolute URL with a scheme", () => {
-    expect(safeNextPath("/https://evil.example")).toBe("/dashboard");
+    expect(safeNextPath("/https://evil.example")).toBe("/today");
   });
 
   it("honours a custom fallback", () => {
@@ -44,7 +44,7 @@ describe("safeNextPath", () => {
     ];
     for (const value of hostile) {
       const out = safeNextPath(value);
-      expect(out).toBe("/dashboard");
+      expect(out).toBe("/today");
     }
   });
 });

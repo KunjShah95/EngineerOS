@@ -63,6 +63,7 @@ import { DependencyCycleError, wouldCreateDependencyCycle } from "@/lib/task-dep
 import { TagInput } from "@/components/note/TagInput";
 import { AssigneeAvatar } from "@/components/task/AssigneeAvatar";
 import { TaskAttachments } from "@/components/task/TaskAttachments";
+import { AreaPicker } from "@/components/life/AreaPicker";
 import { useAssignees } from "@/hooks/useAssignees";
 import { PRIORITY_META, TASK_STATUS_META, TASK_TYPE_META } from "@/lib/task-meta";
 import { useSyncedState } from "@/lib/use-synced-state";
@@ -260,6 +261,15 @@ export function TaskDetailPanel({ workspaceId, taskId, onClose }: TaskDetailPane
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               className={cn(isDone && "line-through text-faint")}
+            />
+          </div>
+
+          <div className="space-y-1.5">
+            <Label>Area</Label>
+            <AreaPicker
+              workspaceId={workspaceId}
+              value={task.area_id ?? null}
+              onChange={(areaId) => patch({ area_id: areaId })}
             />
           </div>
 
