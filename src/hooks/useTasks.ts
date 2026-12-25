@@ -110,6 +110,20 @@ function isMissingColumn(error: { code?: string; message?: string } | null): boo
   return Boolean(error && (error.code === "PGRST204" || error.code === "42703"));
 }
 
+/** Shown when type/assignee can't be saved because the database is behind the app. */
+export const ASSIGNMENT_MIGRATION_HINT =
+  "Your database is missing the task assignment migration. Run `supabase db push` (migration 20261216000001_task_assignment) and reload.";
+
+/** A readable message for a failed task write. */
+export function describeTaskError(error: unknown): string {
+  const e = error as { code?: string; message?: string } | null;
+  if (isMissingColumn(e)) return ASSIGNMENT_MIGRATION_HINT;
+  if (e?.message?.includes("assignee is not a member")) {
+    return "That person isn't a member of this workspace.";
+  }
+  return e?.message || "Couldn't save the change.";
+}
+
 export function useCreateTask(workspaceId: string | null, filters?: TaskFilters | null) {
   const queryClient = useQueryClient();
 
@@ -147,13 +161,15 @@ export function useCreateTask(workspaceId: string | null, filters?: TaskFilters 
 
       // A deployment that hasn't applied the assignment migration still gets
       // its task; it just loses the type and assignee.
+      let assignmentSkipped = false;
       if (isMissingColumn(error) && ASSIGNMENT_COLUMNS.some((c) => c in row)) {
         for (const c of ASSIGNMENT_COLUMNS) delete row[c];
+        assignmentSkipped = true;
         ({ data, error } = await supabase.from("tasks").insert(row).select().single());
       }
 
       if (error) throw error;
-      return data as Task;
+      return { ...(data as Task), assignmentSkipped };
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: tasksQueryKey(workspaceId, filters) });
@@ -184,6 +200,18 @@ export function useUpdateTask(workspaceId: string | null) {
 
       if (error) throw error;
       return data as Task;
+    },
+    // Show the change at once in the open detail panel; roll back if it fails,
+    // so a refused write is visible instead of a select that silently snaps back.
+    onMutate: async ({ id, patch }) => {
+      const key = ["task", id];
+      await queryClient.cancelQueries({ queryKey: key });
+      const previous = queryClient.getQueryData<TaskWithProject | null>(key);
+      if (previous) queryClient.setQueryData(key, { ...previous, ...patch });
+      return { previous };
+    },
+    onError: (_error, { id }, context) => {
+      if (context?.previous) queryClient.setQueryData(["task", id], context.previous);
     },
     onSettled: (_data, _error, variables) => {
       // Keep the open TaskDetailPanel (keyed on ["task", id]) in sync with edits.
