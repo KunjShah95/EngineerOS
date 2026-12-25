@@ -42,8 +42,6 @@ export function UpgradeDialog({
   description?: string;
 }) {
   const entitlements = useEntitlements();
-  // One step up from where they are.
-  const target: "pro" | "team" = entitlements.plan === "pro" ? "team" : "pro";
 
   const heading =
     title ??
@@ -134,16 +132,8 @@ export function UpgradeDialog({
         )}
 
         <div className="flex flex-col gap-2 sm:flex-row">
-          <Button asChild className="flex-1">
-            <Link
-              href={`/settings?section=billing&upgrade=${target}&interval=year`}
-              onClick={() => onOpenChange(false)}
-            >
-              Upgrade to {PLANS[target].name}
-            </Link>
-          </Button>
-          <Button variant="ghost" onClick={() => onOpenChange(false)}>
-            Not now
+          <Button className="flex-1" onClick={() => onOpenChange(false)}>
+            Got it
           </Button>
         </div>
       </DialogContent>

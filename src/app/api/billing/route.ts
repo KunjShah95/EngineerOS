@@ -7,7 +7,6 @@ import {
   entitlementsFor,
   readAiQuota,
 } from "@/lib/saas/entitlements";
-import { checkoutReadiness } from "@/lib/billing/server";
 
 /**
  * Plan + usage for the active workspace, in one round trip.
@@ -25,20 +24,11 @@ export async function GET() {
   const { supabase, workspace } = auth;
 
   const entitlements = entitlementsFor(workspace);
-  const [ownedWorkspaces, seatsUsed, ai, subscription] = await Promise.all([
+  const [ownedWorkspaces, seatsUsed, ai] = await Promise.all([
     countOwnedWorkspaces(supabase),
     countSeats(supabase, workspace.id),
     readAiQuota(supabase, workspace, entitlements),
-    // Your own subscription (RLS: own row only). Absent before the billing
-    // migration, which reads as "no subscription".
-    supabase
-      .from("billing_customers")
-      .select("plan, status, billing_interval, current_period_end, cancel_at_period_end")
-      .eq("user_id", auth.user.id)
-      .maybeSingle()
-      .then(({ data }) => data ?? null),
   ]);
-  const readiness = checkoutReadiness();
 
   return NextResponse.json({
     plan: entitlements.plan,
@@ -48,7 +38,5 @@ export async function GET() {
     usage: { ownedWorkspaces, seatsUsed },
     ai,
     role: workspace.role,
-    subscription,
-    checkout: readiness.ready ? { available: true } : { available: false, reason: readiness.reason },
   });
 }
