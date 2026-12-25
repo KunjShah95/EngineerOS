@@ -147,7 +147,6 @@ Everything is opt-in. At minimum you need the Supabase pair for real data.
 | `SENTRY_ORG` / `SENTRY_PROJECT` / `SENTRY_AUTH_TOKEN` | Sentry source-map upload (CI only) |
 | `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` | Analytics |
 | `NEXT_PUBLIC_APP_URL` | Canonical origin for metadata — auto-derived from `VERCEL_URL` if not set |
-| `NEXT_PUBLIC_BILLING_ENFORCED` / `STRIPE_SECRET_KEY` / `STRIPE_WEBHOOK_SECRET` | Paid plans and Stripe checkout. Setup steps in [docs/billing.md](docs/billing.md). Leave unset to run with no limits |
 | `CRON_SECRET` | Server cron auth — Vercel sends it as `Authorization: Bearer` to `/api/cron/drain` |
 | `SUPABASE_SERVICE_ROLE_KEY` | Server cron drain and GitHub webhook only — never expose to the client |
 | `NEXT_PUBLIC_BILLING_ENFORCED` | Set to `true` to enforce Free/Pro/Team limits. Off by default: the tenancy migration makes `plan` exist, this makes it bind. Inlined at build, so it needs a redeploy |

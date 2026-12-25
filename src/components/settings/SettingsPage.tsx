@@ -72,7 +72,7 @@ const ALL_SECTIONS: { id: SettingsSection; label: string; icon: LucideIcon }[] =
   { id: "profile", label: "Profile", icon: User },
   { id: "workspace", label: "Workspace", icon: Building2 },
   { id: "team", label: "Team", icon: Users },
-  { id: "billing", label: "Plan & billing", icon: CreditCard },
+  { id: "billing", label: "Plan & usage", icon: CreditCard },
   { id: "notifications", label: "Notifications", icon: Bell },
   { id: "ai", label: "AI Provider", icon: Brain },
   { id: "voice", label: "Voice Agent", icon: Mic },
@@ -91,9 +91,7 @@ export function SettingsPage() {
   // ?section=integrations deep-links a tab (the OAuth consent page uses it).
   const [activeSection, setActiveSection] = useState<SettingsSection>(() => {
     if (typeof window === "undefined") return "profile";
-    const params = new URLSearchParams(window.location.search);
-    // Returning from checkout or arriving from the pricing page opens Billing.
-    const wanted = params.get("billing") || params.get("upgrade") ? "billing" : params.get("section");
+    const wanted = new URLSearchParams(window.location.search).get("section");
     return SECTIONS.find((s) => s.id === wanted)?.id ?? "profile";
   });
 
