@@ -98,7 +98,7 @@ export default function UseCasesPage() {
         </p>
       </PageSection>
 
-      <LandingCta secondary={{ href: "/pricing", label: "See pricing" }} />
+      <LandingCta />
     </MarketingShell>
   );
 }

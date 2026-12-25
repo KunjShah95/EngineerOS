@@ -13,7 +13,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/connect", 0.9],
     ["/integrations", 0.8],
     ["/security", 0.8],
-    ["/pricing", 0.9],
     ["/changelog", 0.6],
     ["/about", 0.6],
     ["/terms", 0.3],

@@ -105,7 +105,7 @@ export function upgradeRequiredResponse(reason: BlockedReason, entitlements: Ent
       message: blockedMessage(reason),
       plan: entitlements.plan,
       upgradeTo: nextPlan(entitlements.plan),
-      pricingHref: "/pricing",
+      pricingHref: "/settings?section=billing",
     },
     { status: 402 }
   );

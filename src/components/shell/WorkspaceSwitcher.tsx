@@ -27,6 +27,7 @@ import { Label } from "@/components/ui/label";
 import { UpgradeDialog } from "@/components/saas/UpgradeDialog";
 import { useCreateWorkspace, useSwitchWorkspace, useWorkspaces } from "@/hooks/useWorkspace";
 import { canCreateWorkspace, planDefinition } from "@/lib/saas/plans";
+import { isBillingEnabled } from "@/lib/saas/billing-enabled";
 import { UpgradeRequiredError } from "@/hooks/useWorkspace";
 import { cn } from "@/lib/utils";
 
@@ -62,7 +63,8 @@ export function WorkspaceSwitcher({ collapsed = false }: { collapsed?: boolean }
   const [upgradeOpen, setUpgradeOpen] = useState(false);
 
   const atWorkspaceLimit = !canCreateWorkspace(entitlements, workspaces.length);
-  const planName = activeWorkspace?.plan ? planDefinition(activeWorkspace.plan).name : null;
+  // No plan badge while the product is free for everyone.
+  const planName = isBillingEnabled() && activeWorkspace?.plan ? planDefinition(activeWorkspace.plan).name : null;
 
   const choose = (id: string) => {
     if (id === activeWorkspace?.id) return;

@@ -14,7 +14,6 @@ const links = [
   { href: "/product", label: "Product" },
   { href: "/use-cases", label: "Use cases" },
   { href: "/connect", label: "Claude" },
-  { href: "/pricing", label: "Pricing" },
 ];
 
 function isActive(pathname: string, href: string) {
