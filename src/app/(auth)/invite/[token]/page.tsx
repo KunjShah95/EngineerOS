@@ -83,7 +83,7 @@ export default function InvitePage({ params }: { params: Promise<{ token: string
       return;
     }
     setStatus({ state: "joined" });
-    router.push("/dashboard");
+    router.push("/today");
     router.refresh();
   };
 

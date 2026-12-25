@@ -1,6 +1,10 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { z } from "zod";
 
+import { parseCheckin } from "@/lib/life/checkin-parser";
+import { addDays, weekStart } from "@/lib/life/dates";
+import { summarizeWeek } from "@/lib/life/review";
+
 /**
  * Tools for the authenticated workspace connector (/api/mcp/workspace).
  *
@@ -531,7 +535,275 @@ export const WORKSPACE_TOOLS: WorkspaceTool[] = [
       return { ...row, url: links(ctx.origin).note(row.note_id) };
     },
   },
+  // -------------------------------------------------------------------------
+  // Life OS: areas, today, check-ins, inbox, weekly review
+  // -------------------------------------------------------------------------
+  {
+    name: "list_areas",
+    title: "List life areas",
+    description:
+      "List the areas of life (Health, Work, Money...) that projects, goals, habits and tasks belong to, with how many open tasks each has.",
+    inputSchema: { type: "object", properties: { workspace_id: workspaceProp }, additionalProperties: false },
+    annotations: READ,
+    run: async (ctx, args) => {
+      const a = z.object({ ...optionalWorkspace }).strict().parse(args ?? {});
+      const ws = await resolveWorkspace(ctx, a.workspace_id);
+      const areas = check(
+        await ctx.db
+          .from("life_areas")
+          .select("id, name, description")
+          .eq("workspace_id", ws)
+          .is("archived_at", null)
+          .order("position"),
+        "list areas (is the Life OS migration applied?)"
+      ) as { id: string; name: string; description: string | null }[];
+      const open = check(
+        await ctx.db
+          .from("tasks")
+          .select("area_id")
+          .eq("workspace_id", ws)
+          .is("deleted_at", null)
+          .neq("status", "done")
+          .not("area_id", "is", null),
+        "count tasks per area"
+      ) as { area_id: string }[];
+      return {
+        workspace_id: ws,
+        areas: areas.map((ar) => ({
+          ...ar,
+          open_tasks: open.filter((t) => t.area_id === ar.id).length,
+          url: `${ctx.origin}/areas/${ar.id}`,
+        })),
+      };
+    },
+  },
+  {
+    name: "get_today",
+    title: "Get today",
+    description:
+      "The user's day in one call: tasks due or overdue, tasks in progress, today's events, habits and whether each is done, the check-in so far, and how many inbox items wait. Pass date (the user's local YYYY-MM-DD) when you know it.",
+    inputSchema: {
+      type: "object",
+      properties: { date: { type: "string", description: "YYYY-MM-DD, the user's local date" }, workspace_id: workspaceProp },
+      additionalProperties: false,
+    },
+    annotations: READ,
+    run: async (ctx, args) => {
+      const a = z.object({ date: isoDate.optional(), ...optionalWorkspace }).strict().parse(args ?? {});
+      const ws = await resolveWorkspace(ctx, a.workspace_id);
+      const date = a.date ?? new Date().toISOString().slice(0, 10);
+      const [tasks, events, habits, entries, metrics, values, inbox] = await Promise.all([
+        ctx.db
+          .from("tasks")
+          .select("id, title, status, priority, due_date")
+          .eq("workspace_id", ws)
+          .is("deleted_at", null)
+          .neq("status", "done")
+          .or(`due_date.lte.${date},status.eq.in_progress`)
+          .order("due_date", { ascending: true, nullsFirst: false })
+          .limit(50),
+        ctx.db
+          .from("events")
+          .select("id, title, starts_at, ends_at, all_day")
+          .eq("workspace_id", ws)
+          .is("deleted_at", null)
+          .gte("starts_at", `${date}T00:00:00`)
+          .lte("starts_at", `${date}T23:59:59`)
+          .order("starts_at"),
+        ctx.db.from("habits").select("id, name").eq("workspace_id", ws).is("deleted_at", null),
+        ctx.db.from("habit_entries").select("habit_id, completed").eq("date", date),
+        ctx.db.from("metrics").select("id, key, label, unit").eq("workspace_id", ws).is("archived_at", null),
+        ctx.db.from("metric_entries").select("metric_id, value").eq("workspace_id", ws).eq("date", date),
+        ctx.db
+          .from("quick_captures")
+          .select("id", { count: "exact", head: true })
+          .eq("workspace_id", ws)
+          .is("triaged_into", null),
+      ]);
+      const done = new Set(((entries.data ?? []) as { habit_id: string; completed: boolean }[]).filter((e) => e.completed).map((e) => e.habit_id));
+      const valueOf = new Map(((values.data ?? []) as { metric_id: string; value: number }[]).map((v) => [v.metric_id, Number(v.value)]));
+      const link = links(ctx.origin);
+      return {
+        date,
+        tasks: ((check(tasks, "load tasks") ?? []) as { id: string; due_date: string | null }[]).map((t) => ({
+          ...t,
+          overdue: Boolean(t.due_date && t.due_date < date),
+          url: link.task(t.id),
+        })),
+        events: events.data ?? [],
+        habits: ((habits.data ?? []) as { id: string; name: string }[]).map((h) => ({ ...h, done: done.has(h.id) })),
+        checkin: ((metrics.data ?? []) as { id: string; key: string; label: string; unit: string | null }[]).map((m) => ({
+          key: m.key,
+          label: m.label,
+          unit: m.unit,
+          value: valueOf.get(m.id) ?? null,
+        })),
+        inbox_count: inbox.count ?? 0,
+        url: `${ctx.origin}/today`,
+      };
+    },
+  },
+  {
+    name: "log_checkin",
+    title: "Log a daily check-in",
+    description:
+      "Record how the day is going. Pass values by metric key (mood and energy are 1-9, sleep is hours, exercise is minutes) and/or text, which is parsed: 'slept 7 hours, mood 6, ran 30 minutes'. Parts of the text that aren't check-in values are added to the inbox. Use list of keys from get_today.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        values: { type: "object", additionalProperties: { type: "number" }, description: "e.g. { \"mood\": 6, \"sleep\": 7.5 }" },
+        text: { type: "string", maxLength: 2000, description: "A spoken or typed check-in to parse" },
+        date: { type: "string", description: "YYYY-MM-DD, the user's local date" },
+        workspace_id: workspaceProp,
+      },
+      additionalProperties: false,
+    },
+    annotations: UPDATE,
+    run: async (ctx, args) => {
+      const a = z
+        .object({
+          values: z.record(z.string(), z.number()).optional(),
+          text: z.string().max(2000).optional(),
+          date: isoDate.optional(),
+          ...optionalWorkspace,
+        })
+        .strict()
+        .parse(args ?? {});
+      if (!a.values && !a.text) throw new ToolError("Pass values, text, or both.");
+      const ws = await resolveWorkspace(ctx, a.workspace_id);
+      const date = a.date ?? new Date().toISOString().slice(0, 10);
+      const parsed = a.text ? parseCheckin(a.text) : { values: {}, rest: [] as string[] };
+      const wanted: Record<string, number> = { ...parsed.values, ...(a.values ?? {}) };
+
+      const metrics = check(
+        await ctx.db.from("metrics").select("id, key, min_value, max_value").eq("workspace_id", ws).is("archived_at", null),
+        "load metrics (is the Life OS migration applied?)"
+      ) as { id: string; key: string; min_value: number | null; max_value: number | null }[];
+      const byKey = new Map(metrics.map((m) => [m.key, m]));
+      const unknown = Object.keys(wanted).filter((k) => !byKey.has(k));
+      const rows = Object.entries(wanted)
+        .filter(([k]) => byKey.has(k))
+        .map(([k, v]) => {
+          const m = byKey.get(k)!;
+          const lo = m.min_value ?? -Infinity;
+          const hi = m.max_value ?? Infinity;
+          return { workspace_id: ws, metric_id: m.id, date, value: Math.min(hi, Math.max(lo, v)), updated_at: new Date().toISOString() };
+        });
+      if (rows.length > 0) {
+        check(await ctx.db.from("metric_entries").upsert(rows, { onConflict: "metric_id,date" }).select("id"), "save the check-in");
+      }
+      if (parsed.rest.length > 0) {
+        check(
+          await ctx.db
+            .from("quick_captures")
+            .insert(parsed.rest.map((raw_text) => ({ workspace_id: ws, raw_text })))
+            .select("id"),
+          "add leftovers to the inbox"
+        );
+      }
+      return {
+        date,
+        saved: Object.fromEntries(rows.map((r) => [metrics.find((m) => m.id === r.metric_id)!.key, r.value])),
+        sent_to_inbox: parsed.rest,
+        unknown_keys: unknown,
+        available_keys: metrics.map((m) => m.key),
+      };
+    },
+  },
+  {
+    name: "add_to_inbox",
+    title: "Add to inbox",
+    description:
+      "Capture one or more items (thoughts, errands, ideas, transcribed voice memos) to the inbox, to be sorted later into tasks or notes. Prefer this over create_task when the user is brain-dumping.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        items: { type: "array", items: { type: "string", minLength: 1, maxLength: 2000 }, minItems: 1, maxItems: 50 },
+        workspace_id: workspaceProp,
+      },
+      required: ["items"],
+      additionalProperties: false,
+    },
+    annotations: CREATE,
+    run: async (ctx, args) => {
+      const a = z
+        .object({ items: z.array(z.string().trim().min(1).max(2000)).min(1).max(50), ...optionalWorkspace })
+        .strict()
+        .parse(args ?? {});
+      const ws = await resolveWorkspace(ctx, a.workspace_id);
+      const rows = check(
+        await ctx.db
+          .from("quick_captures")
+          .insert(a.items.map((raw_text) => ({ workspace_id: ws, raw_text })))
+          .select("id, raw_text"),
+        "add to the inbox"
+      ) as { id: string }[];
+      return { added: rows.length, items: rows, url: `${ctx.origin}/inbox` };
+    },
+  },
+  {
+    name: "get_week_review",
+    title: "Get a weekly review",
+    description:
+      "Facts for a week (tasks done, overdue, habit rate, average mood/energy/sleep, exercise) plus the saved review for that week if any: per-area scores and answers. Use it to run or discuss the user's weekly review.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        date: { type: "string", description: "Any YYYY-MM-DD in the week (default: this week)" },
+        workspace_id: workspaceProp,
+      },
+      additionalProperties: false,
+    },
+    annotations: READ,
+    run: async (ctx, args) => {
+      const a = z.object({ date: isoDate.optional(), ...optionalWorkspace }).strict().parse(args ?? {});
+      const ws = await resolveWorkspace(ctx, a.workspace_id);
+      const today = new Date().toISOString().slice(0, 10);
+      const start = weekStart(a.date ?? today);
+      const end = addDays(start, 6);
+      const [tasks, habits, habitEntries, metrics, entries, review, areas] = await Promise.all([
+        ctx.db
+          .from("tasks")
+          .select("status, due_date, completed_at, area_id")
+          .eq("workspace_id", ws)
+          .is("deleted_at", null)
+          .or(`status.neq.done,completed_at.gte.${start}T00:00:00`),
+        ctx.db.from("habits").select("id, area_id").eq("workspace_id", ws).is("deleted_at", null),
+        ctx.db.from("habit_entries").select("habit_id, date, completed").gte("date", start).lte("date", end),
+        ctx.db.from("metrics").select("id, key").eq("workspace_id", ws),
+        ctx.db.from("metric_entries").select("metric_id, date, value").eq("workspace_id", ws).gte("date", start).lte("date", end),
+        ctx.db.from("reviews").select("area_scores, answers, completed_at").eq("workspace_id", ws).eq("period", "week").eq("period_start", start).maybeSingle(),
+        ctx.db.from("life_areas").select("id, name").eq("workspace_id", ws),
+      ]);
+      const summary = summarizeWeek({
+        start,
+        end,
+        today,
+        tasks: (check(tasks, "load tasks") ?? []) as WeekTasks,
+        habits: (habits.data ?? []) as { id: string; area_id: string | null }[],
+        habitEntries: (habitEntries.data ?? []) as { habit_id: string; date: string; completed: boolean }[],
+        metrics: (metrics.data ?? []) as { id: string; key: string }[],
+        entries: ((entries.data ?? []) as { metric_id: string; date: string; value: number }[]).map((e) => ({ ...e, value: Number(e.value) })),
+      });
+      const nameOf = new Map(((areas.data ?? []) as { id: string; name: string }[]).map((x) => [x.id, x.name]));
+      const saved = review.data as { area_scores: Record<string, { score: number; note?: string }>; answers: unknown; completed_at: string | null } | null;
+      return {
+        week: { start, end },
+        summary: { ...summary, activeAreas: summary.activeAreas.map((id) => nameOf.get(id) ?? id) },
+        review: saved
+          ? {
+              completed: Boolean(saved.completed_at),
+              area_scores: Object.fromEntries(Object.entries(saved.area_scores ?? {}).map(([id, s]) => [nameOf.get(id) ?? id, s])),
+              answers: saved.answers,
+            }
+          : null,
+        url: `${ctx.origin}/review`,
+      };
+    },
+  },
 ];
+
+type WeekTasks = { status: string; due_date: string | null; completed_at: string | null; area_id: string | null }[];
 
 export function listWorkspaceToolSummaries() {
   return WORKSPACE_TOOLS.map(({ name, title, description, annotations }) => ({

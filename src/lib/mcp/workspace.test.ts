@@ -25,7 +25,7 @@ describe("workspace MCP server", () => {
     const r = await handleWorkspaceMessage({ jsonrpc: "2.0", id: 2, method: "tools/list" }, ctx);
     const tools = (r?.result as { tools: { name: string; annotations: { readOnlyHint: boolean } }[] }).tools;
     const writes = tools.filter((t) => !t.annotations.readOnlyHint).map((t) => t.name).sort();
-    expect(writes).toEqual(["create_note", "create_task", "update_task"]);
+    expect(writes).toEqual(["add_to_inbox", "create_note", "create_task", "log_checkin", "update_task"]);
     expect(tools.some((t) => /delete|remove/.test(t.name))).toBe(false);
   });
 
@@ -34,6 +34,9 @@ describe("workspace MCP server", () => {
     expect(r?.result).toMatchObject({ isError: true });
     const extra = await call("create_task", { title: "x", workspace_id: "not-a-uuid" });
     expect(extra?.result).toMatchObject({ isError: true });
+    expect((await call("add_to_inbox", { items: [] }))?.result).toMatchObject({ isError: true });
+    expect((await call("log_checkin", {}))?.result).toMatchObject({ isError: true });
+    expect((await call("get_today", { date: "today" }))?.result).toMatchObject({ isError: true });
   });
 
   it("answers unknown tools and methods with JSON-RPC errors, notifications with nothing", async () => {

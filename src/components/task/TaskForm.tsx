@@ -26,6 +26,7 @@ import {
 } from "@/components/ui/select";
 import { RelatedDecisions } from "@/components/decisions/RelatedDecisions";
 import { AssigneeAvatar } from "@/components/task/AssigneeAvatar";
+import { AreaPicker } from "@/components/life/AreaPicker";
 import {
   ASSIGNMENT_MIGRATION_HINT,
   addTaskTags,
@@ -180,6 +181,7 @@ function TaskFormFields({
   onCancel: () => void;
 }) {
   const [projectId, setProjectId] = useState<string>("none");
+  const [areaId, setAreaId] = useState<string | null>(null);
   const [type, setType] = useState<TaskType>("task");
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
@@ -224,6 +226,7 @@ function TaskFormFields({
           status,
           priority,
           project_id: projectId === "none" ? null : projectId,
+          area_id: areaId,
           due_date: dueDate || null,
           due_time: dueTime || null,
           duration_minutes: calcDurationMinutes(),
@@ -245,7 +248,7 @@ function TaskFormFields({
       }}
     >
       <div className="space-y-4 px-6 pb-6">
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <Field label="Project">
             <Select value={projectId} onValueChange={setProjectId}>
               <SelectTrigger className="w-full" aria-label="Project">
@@ -260,6 +263,10 @@ function TaskFormFields({
                 ))}
               </SelectContent>
             </Select>
+          </Field>
+
+          <Field label="Area">
+            <AreaPicker workspaceId={workspaceId} value={areaId} onChange={setAreaId} />
           </Field>
 
           <Field label="Type">

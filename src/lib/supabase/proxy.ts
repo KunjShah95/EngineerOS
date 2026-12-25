@@ -5,6 +5,10 @@ import { isSupabaseConfigured, supabaseAnonKey, supabaseUrl } from "@/lib/supaba
 
 const PROTECTED_PREFIXES = [
   "/dashboard",
+  "/today",
+  "/inbox",
+  "/areas",
+  "/review",
   "/projects",
   "/notes",
   "/tasks",
@@ -77,7 +81,7 @@ export async function updateSession(request: NextRequest) {
 
   if (user && AUTH_ROUTES.includes(pathname)) {
     const url = request.nextUrl.clone();
-    url.pathname = "/dashboard";
+    url.pathname = "/today";
     return NextResponse.redirect(url);
   }
 

@@ -10,6 +10,7 @@ import { PageHeader } from "@/components/shell/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useCreateHabit, useDeleteHabit, useHabitEntries, useHabits, useToggleHabitEntry } from "@/hooks/useHabits";
 import { useWorkspace } from "@/hooks/useWorkspace";
+import { AreaChip } from "@/components/life/AreaChip";
 import { cn } from "@/lib/utils";
 import { toISODate, addDays } from "@/lib/calendar";
 
@@ -134,6 +135,7 @@ export function HabitsPage() {
                 <div className="flex items-center gap-2 min-w-0">
                   <span className="size-2.5 shrink-0 rounded-full" style={{ backgroundColor: habit.color ?? "#ff6b3d" }} />
                   <span className="truncate text-sm font-medium">{habit.name}</span>
+                  <AreaChip workspaceId={workspaceId} table="habits" id={habit.id} areaId={habit.area_id} className="hidden sm:inline-flex" />
                 </div>
                 {days.map((d) => {
                   const done = doneSet.has(`${habit.id}:${d}`);

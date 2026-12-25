@@ -100,10 +100,12 @@ export interface CreateTaskInput {
   type?: TaskType;
   /** Workspace member to assign; must be a member (enforced in the database). */
   assignee_id?: string | null;
+  /** Life area the task belongs to. */
+  area_id?: string | null;
 }
 
 /** Columns added by the task-assignment migration; dropped on older schemas. */
-const ASSIGNMENT_COLUMNS = ["type", "assignee_id"] as const;
+const ASSIGNMENT_COLUMNS = ["type", "assignee_id", "area_id"] as const;
 
 /** PostgREST "column not found in schema cache" — the migration isn't applied yet. */
 function isMissingColumn(error: { code?: string; message?: string } | null): boolean {
@@ -156,6 +158,7 @@ export function useCreateTask(workspaceId: string | null, filters?: TaskFilters 
       };
       if (input.type) row.type = input.type;
       if (input.assignee_id) row.assignee_id = input.assignee_id;
+      if (input.area_id) row.area_id = input.area_id;
 
       let { data, error } = await supabase.from("tasks").insert(row).select().single();
 
@@ -181,7 +184,7 @@ export function useCreateTask(workspaceId: string | null, filters?: TaskFilters 
 export type TaskPatch = Partial<
   Pick<
     Task,
-    "title" | "description" | "project_id" | "priority" | "due_date" | "due_time" | "duration_minutes" | "estimate" | "status" | "subtasks" | "time_spent" | "type" | "assignee_id"
+    "title" | "description" | "project_id" | "priority" | "due_date" | "due_time" | "duration_minutes" | "estimate" | "status" | "subtasks" | "time_spent" | "type" | "assignee_id" | "area_id"
   >
 >;
 
