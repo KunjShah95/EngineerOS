@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -15,6 +14,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { createClient } from "@/lib/supabase/client";
 import { nextPathFromLocation } from "@/lib/next-path";
+import { AuthSwitchLink } from "@/components/auth/AuthSwitchLink";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { SetupNotice } from "@/components/supabase/SetupNotice";
 import { GitHubSignInButton, OAuthDivider, OAuthErrorNotice } from "@/components/auth/GitHubSignInButton";
@@ -64,9 +64,9 @@ export default function LoginPage() {
       footer={
         <>
           New to EngineerOS?{" "}
-          <Link href="/register" className="font-medium text-foreground underline decoration-border-default underline-offset-4 hover:decoration-accent">
+          <AuthSwitchLink to="/register" className="font-medium text-foreground underline decoration-border-default underline-offset-4 hover:decoration-accent">
             Create an account
-          </Link>
+          </AuthSwitchLink>
         </>
       }
     >

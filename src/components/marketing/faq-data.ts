@@ -25,10 +25,10 @@ export const FAQS = [
   },
   {
     q: "Is it free?",
-    a: "Yes for one person: unlimited notes, tasks, projects and daily notes, semantic search and the knowledge graph. Pro adds more workspaces and collaborators; Team gives a small team one shared memory with 25 seats and SSO. Every lesson, the knowledge map and the MCP server are free on every plan, without an account.",
+    a: "Yes for one person: Today, the inbox, check-ins and the weekly review, unlimited tasks, notes and projects, search and the Claude connector. Pro ($12 a month, or $120 a year) adds more workspaces, collaborators and AI messages; Team ($29 a month, or $290 a year) gives up to 25 people one shared workspace.",
   },
   {
     q: "Can I cancel or leave?",
-    a: "Yes. Plans are billed monthly or yearly, and your notes are markdown in a Postgres database you can export from at any time.",
+    a: "Yes. Cancel from Settings → Plan & billing in two clicks and keep your plan until the end of the period you paid for. Payments go through Stripe, and your notes are markdown you can export at any time.",
   },
 ];

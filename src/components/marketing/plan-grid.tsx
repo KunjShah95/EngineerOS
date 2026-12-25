@@ -81,7 +81,7 @@ export function PlanGrid() {
             </button>
           ))}
         </div>
-        <p className="text-sm text-secondary">Every lesson, the map and the MCP server stay free on every plan.</p>
+        <p className="text-sm text-secondary">Every plan includes the full daily loop and the Claude connector.</p>
       </div>
 
       <div className="mt-8 grid gap-3 lg:grid-cols-3">
@@ -136,7 +136,11 @@ export function PlanGrid() {
                 </ul>
 
                 <Link
-                  href="/register"
+                  href={
+                    plan.price.monthly === 0
+                      ? "/register"
+                      : `/register?next=${encodeURIComponent(`/settings?section=billing&upgrade=${id}&interval=${period === "annual" ? "year" : "month"}`)}`
+                  }
                   className={cn(
                     "mt-8 inline-flex h-11 items-center justify-center rounded-lg text-sm font-medium transition-[background-color,transform] duration-150 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
                     featured

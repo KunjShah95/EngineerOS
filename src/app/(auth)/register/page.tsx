@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -15,6 +14,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { createClient } from "@/lib/supabase/client";
 import { nextPathFromLocation } from "@/lib/next-path";
+import { AuthSwitchLink } from "@/components/auth/AuthSwitchLink";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { SetupNotice } from "@/components/supabase/SetupNotice";
 import { GitHubSignInButton, OAuthDivider } from "@/components/auth/GitHubSignInButton";
@@ -32,9 +32,9 @@ function AuthShell({ children }: { children: React.ReactNode }) {
       footer={
         <>
           Already have an account?{" "}
-          <Link href="/login" className="font-medium text-foreground underline decoration-border-default underline-offset-4 hover:decoration-accent">
+          <AuthSwitchLink to="/login" className="font-medium text-foreground underline decoration-border-default underline-offset-4 hover:decoration-accent">
             Log in
-          </Link>
+          </AuthSwitchLink>
         </>
       }
     >
@@ -72,12 +72,12 @@ export default function RegisterPage() {
           <p className="mt-2 text-sm leading-relaxed text-secondary">
             We sent a confirmation link to{" "}
             <span className="font-medium text-foreground">{confirmSent}</span>.
-            Click it to finish creating your account, then log in.
+            Click it to finish creating your account. You&apos;ll be signed in and taken straight back.
           </p>
           <div className="mt-6">
-            <Link href="/login" className="text-sm font-medium text-accent hover:text-accent-hover">
+            <AuthSwitchLink to="/login" className="text-sm font-medium text-accent hover:text-accent-hover">
               Back to login
-            </Link>
+            </AuthSwitchLink>
           </div>
         </div>
       </AuthShell>
@@ -90,6 +90,9 @@ export default function RegisterPage() {
     const { data, error: authError } = await supabase.auth.signUp({
       email: values.email,
       password: values.password,
+      // The confirmation link signs them in and lands them where they were
+      // headed (checkout, an invite), not on a "now log in" dead end.
+      options: { emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(nextPathFromLocation())}` },
     });
 
     if (authError) {
