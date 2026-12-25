@@ -7,10 +7,8 @@ import { Copy, Mail, Trash2, UserPlus, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { UpgradeDialog } from "@/components/saas/UpgradeDialog";
-import { useEntitlements, useWorkspace } from "@/hooks/useWorkspace";
+import { useWorkspace } from "@/hooks/useWorkspace";
 import { useInviteMember, useRemoveFromTeam, useTeam } from "@/hooks/useTeam";
-import { checkGate } from "@/lib/saas/plans";
 import { cn } from "@/lib/utils";
 
 /**
@@ -25,18 +23,15 @@ import { cn } from "@/lib/utils";
  */
 export function TeamSection() {
   const { data: workspace } = useWorkspace();
-  const entitlements = useEntitlements();
   const { data: team } = useTeam(workspace?.id ?? null);
   const invite = useInviteMember(workspace?.id ?? null);
   const remove = useRemoveFromTeam(workspace?.id ?? null);
 
   const [email, setEmail] = useState("");
   const [role, setRole] = useState<"editor" | "viewer">("editor");
-  const [upgradeOpen, setUpgradeOpen] = useState(false);
 
   const members = team?.members ?? [];
   const invites = team?.invites ?? [];
-  const gate = checkGate(entitlements, { type: "invite_member", currentSeats: members.length });
 
   if (team?.unavailable) {
     return (
@@ -50,10 +45,6 @@ export function TeamSection() {
   const submit = async () => {
     const trimmed = email.trim().toLowerCase();
     if (!trimmed) return;
-    if (gate) {
-      setUpgradeOpen(true);
-      return;
-    }
     try {
       const body = await invite.mutateAsync({ email: trimmed, role });
       setEmail("");
@@ -63,9 +54,7 @@ export function TeamSection() {
           : "Invitation created."
       );
     } catch (err) {
-      const error = err as Error & { upgrade?: boolean };
-      if (error.upgrade) setUpgradeOpen(true);
-      toast.error(error.message);
+      toast.error((err as Error).message);
     }
   };
 
@@ -212,22 +201,6 @@ export function TeamSection() {
           </ul>
         </div>
       )}
-
-      {gate && (
-        <p className="mt-4 flex items-center gap-2 rounded-md border border-accent/30 bg-accent-muted/30 px-3 py-2 text-xs text-secondary">
-          <Users className="size-3.5 shrink-0 text-accent" strokeWidth={1.5} />
-          {members.length} of {entitlements.limits.seats ?? "∞"} seats used.
-          <button
-            type="button"
-            onClick={() => setUpgradeOpen(true)}
-            className="ml-auto font-medium text-accent hover:underline"
-          >
-            Upgrade
-          </button>
-        </p>
-      )}
-
-      <UpgradeDialog open={upgradeOpen} onOpenChange={setUpgradeOpen} reason={gate} />
     </section>
   );
 }

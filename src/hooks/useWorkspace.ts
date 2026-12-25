@@ -5,8 +5,6 @@ import { createClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { isMissingSchemaError } from "@/lib/supabase/errors";
 import { resolveActiveWorkspaceId } from "@/lib/workspace/active";
-import { getEntitlements, type Entitlements } from "@/lib/saas/plans";
-import { isBillingEnabled } from "@/lib/saas/billing-enabled";
 import { useUiStore } from "@/lib/store/ui";
 import type { Workspace, WorkspaceRole, WorkspaceWithRole } from "@/types/database";
 
@@ -117,8 +115,6 @@ export function useWorkspaces() {
     activeWorkspace,
     activeWorkspaceId,
     setActiveWorkspace,
-    /** `plan: null` — billing isn't configured on this deployment: no limits. */
-    entitlements: getEntitlements(activeWorkspace?.plan ?? null, isBillingEnabled()),
     /** Null role means the membership layer isn't installed, so they own it. */
     isOwner: activeWorkspace ? activeWorkspace.role === null || activeWorkspace.role === "owner" : false,
   };
@@ -140,36 +136,13 @@ export function useWorkspace() {
   };
 }
 
-/** Entitlements for the active workspace, derived from its stored plan. */
-export function useEntitlements(): Entitlements {
-  const { data: workspace } = useWorkspace();
-  return getEntitlements(workspace?.plan ?? null, isBillingEnabled());
-}
-
-/** Raised when the API refused an action because of the plan. */
-export class UpgradeRequiredError extends Error {
-  readonly upgradeTo: string | null;
-  constructor(message: string, upgradeTo: string | null) {
-    super(message);
-    this.name = "UpgradeRequiredError";
-    this.upgradeTo = upgradeTo;
-  }
-}
-
-/** Turn a route response into an error, surfacing the 402 upgrade contract. */
+/** Turn a route response into an error with the server's message. */
 async function readApiError(res: Response, fallback: string): Promise<Error> {
-  const body = (await res.json().catch(() => null)) as {
-    error?: string;
-    message?: string;
-    upgradeTo?: string | null;
-  } | null;
-  if (body?.error === "upgrade_required") {
-    return new UpgradeRequiredError(body.message ?? "Upgrade your plan to continue.", body.upgradeTo ?? null);
-  }
+  const body = (await res.json().catch(() => null)) as { error?: string; message?: string } | null;
   return new Error(body?.message ?? body?.error ?? fallback);
 }
 
-/** Create a workspace through the API, where the plan limit is enforced. */
+/** Create a workspace through the API. */
 export function useCreateWorkspace() {
   const queryClient = useQueryClient();
   const setActiveWorkspace = useUiStore((s) => s.setActiveWorkspaceId);
