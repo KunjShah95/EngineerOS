@@ -28,7 +28,19 @@ function nameOf(displayName: string | null | undefined, email: string | null | u
  * directory isn't installed (pre-migration deployments) or the call fails.
  */
 export function useAssignees(workspaceId: string | null) {
-  const { data: me } = useProfile();
+  const { data: profile } = useProfile();
+
+  // The signed-in user, straight from the session. The `users` profile row can
+  // be missing or slow, and "Me" must never depend on it.
+  const session = useQuery({
+    queryKey: ["auth_user"],
+    queryFn: async () => {
+      const { data } = await createClient().auth.getUser();
+      return data.user ? { id: data.user.id, email: data.user.email ?? null } : null;
+    },
+    staleTime: 5 * 60_000,
+    retry: false,
+  });
 
   const directory = useQuery({
     queryKey: ["member_directory", workspaceId ?? ""],
@@ -44,6 +56,17 @@ export function useAssignees(workspaceId: string | null) {
     staleTime: 5 * 60_000,
     retry: false,
   });
+
+  const meId = profile?.id ?? session.data?.id ?? null;
+  const meRow = (directory.data ?? []).find((r) => r.user_id === meId);
+  const me = meId
+    ? {
+        id: meId,
+        display_name: profile?.display_name ?? meRow?.display_name ?? null,
+        email: profile?.email ?? meRow?.email ?? session.data?.email ?? null,
+        avatar_url: profile?.avatar_url ?? meRow?.avatar_url ?? null,
+      }
+    : null;
 
   const people: Assignee[] = [];
   if (me) {
@@ -66,7 +89,7 @@ export function useAssignees(workspaceId: string | null) {
     });
   }
 
-  return { people, meId: me?.id ?? null, isLoading: directory.isLoading };
+  return { people, meId, isLoading: directory.isLoading || session.isLoading };
 }
 
 export function initialsOf(name: string): string {

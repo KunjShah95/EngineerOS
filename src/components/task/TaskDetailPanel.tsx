@@ -39,6 +39,7 @@ import {
   useAddTaskDependency,
   useCreateTask,
   useCreateTaskComment,
+  describeTaskError,
   useDeleteTask,
   useDeleteTaskComment,
   useLinkNoteToTask,
@@ -157,7 +158,10 @@ export function TaskDetailPanel({ workspaceId, taskId, onClose }: TaskDetailPane
   const patch = (p: Parameters<typeof updateTask.mutate>[0]["patch"]) =>
     updateTask.mutate(
       { id: taskId, patch: p },
-      { onSuccess: () => toast.success("Task updated") }
+      {
+        onSuccess: () => toast.success("Task updated"),
+        onError: (error) => toast.error(describeTaskError(error)),
+      }
     );
 
   const handleSave = () => {

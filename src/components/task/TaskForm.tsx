@@ -27,7 +27,9 @@ import {
 import { RelatedDecisions } from "@/components/decisions/RelatedDecisions";
 import { AssigneeAvatar } from "@/components/task/AssigneeAvatar";
 import {
+  ASSIGNMENT_MIGRATION_HINT,
   addTaskTags,
+  describeTaskError,
   useCreateTask,
   type CreateTaskInput,
   type TaskFilters,
@@ -85,6 +87,9 @@ export function TaskForm({
 
       // The task exists now; anything below is best-effort and reported, not fatal.
       const problems: string[] = [];
+      if (task.assignmentSkipped && (input.assignee_id || (input.type && input.type !== "task"))) {
+        toast.warning("Type and assignee weren't saved", { description: ASSIGNMENT_MIGRATION_HINT });
+      }
       if (labels.length > 0) {
         setPhase("Adding labels…");
         try {
@@ -117,7 +122,7 @@ export function TaskForm({
       }
       setIsOpen(false);
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Couldn't create the task");
+      toast.error(describeTaskError(error));
     } finally {
       setPhase(null);
     }
