@@ -7,12 +7,12 @@ import { PLANS, PLAN_ORDER } from "@/lib/saas/plans";
 import { appOrigin } from "@/lib/app-url";
 
 export const metadata = {
-  title: "Pricing — EngineerOS",
+  title: "Pricing",
   description:
     "Free for one person, Pro for more context, Team for shared memory. Bring your own AI key on any plan and the assistant limit disappears.",
   alternates: { canonical: "/pricing" },
   openGraph: {
-    title: "Pricing — EngineerOS",
+    title: "Pricing",
     description:
       "Plans for EngineerOS. Unlimited notes, tasks and search on every tier — plans add collaborators, workspaces and AI volume.",
     type: "website",

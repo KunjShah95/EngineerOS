@@ -8,7 +8,6 @@ import {
   countOwnedWorkspaces,
   entitlementsFor,
 } from "@/lib/saas/entitlements";
-import { bestPlan, isPlanId } from "@/lib/saas/plans";
 import { ACTIVE_WORKSPACE_COOKIE } from "@/lib/workspace/active";
 
 /**
@@ -85,25 +84,13 @@ export async function POST(request: NextRequest) {
   const blocked = await assertCanCreateWorkspace(supabase, entitlements);
   if (blocked) return blocked;
 
-  // What plan should the new workspace be on? `plan` defaults to 'free' in the
-  // schema, so a Pro account's second workspace would otherwise be a worse
-  // product than their first. Read the best plan the account already owns and
-  // carry it over.
-  const { data: owned } = await supabase
-    .from("workspaces")
-    .select("plan")
-    .eq("owner_id", user.id)
-    .is("deleted_at", null);
-  const inherited = bestPlan(
-    ((owned ?? []) as Array<{ plan?: unknown }>).map((r) => (isPlanId(r.plan) ? r.plan : null))
-  );
-
+  // The plan comes from the database: a trigger gives a new workspace the plan
+  // its owner's account pays for, and ignores any plan a client sends.
   const { data, error } = await supabase
     .from("workspaces")
     .insert({
       owner_id: user.id,
       name: parsed.data.name,
-      ...(inherited ? { plan: inherited } : {}),
     })
     .select("*")
     .single();

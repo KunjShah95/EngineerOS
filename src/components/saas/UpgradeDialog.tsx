@@ -42,6 +42,8 @@ export function UpgradeDialog({
   description?: string;
 }) {
   const entitlements = useEntitlements();
+  // One step up from where they are.
+  const target: "pro" | "team" = entitlements.plan === "pro" ? "team" : "pro";
 
   const heading =
     title ??
@@ -99,7 +101,7 @@ export function UpgradeDialog({
                 <p className="mt-0.5 text-xs text-faint">
                   {plan.price.monthly === 0
                     ? "Free"
-                    : `$${plan.price.monthly}/mo`}
+                    : `$${plan.price.monthly}/mo, or $${plan.price.annual}/yr`}
                 </p>
                 <p className="mt-2 line-clamp-2 text-xs text-secondary">{plan.tagline}</p>
                 <ul className="mt-3 space-y-1.5">
@@ -123,7 +125,7 @@ export function UpgradeDialog({
         {reason?.kind === "ai_messages" && (
           <p className="rounded-md border border-border-subtle bg-surface-hover/50 px-3 py-2 text-xs text-secondary">
             Faster than upgrading: save your own AI key in{" "}
-            <Link href="/settings" className="font-medium text-accent hover:underline">
+            <Link href="/settings?section=ai" className="font-medium text-accent hover:underline">
               Settings → AI Provider
             </Link>{" "}
             and the assistant limit disappears — that usage is billed to you
@@ -133,7 +135,12 @@ export function UpgradeDialog({
 
         <div className="flex flex-col gap-2 sm:flex-row">
           <Button asChild className="flex-1">
-            <Link href="/pricing">Compare plans</Link>
+            <Link
+              href={`/settings?section=billing&upgrade=${target}&interval=year`}
+              onClick={() => onOpenChange(false)}
+            >
+              Upgrade to {PLANS[target].name}
+            </Link>
           </Button>
           <Button variant="ghost" onClick={() => onOpenChange(false)}>
             Not now
