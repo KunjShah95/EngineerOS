@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import {
@@ -50,6 +49,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { GitHubSection } from "@/components/integrations/GitHubSection";
 import { ConnectedApps } from "@/components/integrations/ConnectedApps";
 import { TeamSection } from "@/components/settings/TeamSection";
+import { isBillingEnabled } from "@/lib/saas/billing-enabled";
 import { BillingSection } from "@/components/settings/BillingSection";
 import { useAiConfig } from "@/hooks/useAiConfig";
 import { cn } from "@/lib/utils";
@@ -68,7 +68,7 @@ type SettingsSection =
   | "data"
   | "account";
 
-const SECTIONS: { id: SettingsSection; label: string; icon: LucideIcon }[] = [
+const ALL_SECTIONS: { id: SettingsSection; label: string; icon: LucideIcon }[] = [
   { id: "profile", label: "Profile", icon: User },
   { id: "workspace", label: "Workspace", icon: Building2 },
   { id: "team", label: "Team", icon: Users },
@@ -81,6 +81,9 @@ const SECTIONS: { id: SettingsSection; label: string; icon: LucideIcon }[] = [
   { id: "data", label: "Data", icon: Database },
   { id: "account", label: "Account", icon: ShieldAlert },
 ];
+
+// Plan & billing only exists once paid plans are switched on.
+const SECTIONS = isBillingEnabled() ? ALL_SECTIONS : ALL_SECTIONS.filter((s) => s.id !== "billing");
 
 export function SettingsPage() {
   const router = useRouter();
@@ -451,11 +454,6 @@ export function SettingsPage() {
                   The name shown at the top of the sidebar and in invitations.
                   {workspace.role && workspace.role !== "owner" && " Only the workspace owner can rename it."}
                 </p>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  <Button variant="outline" size="sm" asChild>
-                    <Link href="/pricing">Manage plan</Link>
-                  </Button>
-                </div>
               </div>
             </section>
           )}
@@ -464,7 +462,7 @@ export function SettingsPage() {
           {activeSection === "team" && <TeamSection />}
 
           {/* Plan & usage */}
-          {activeSection === "billing" && <BillingSection />}
+          {activeSection === "billing" && isBillingEnabled() && <BillingSection />}
 
           {/* Notifications */}
           {activeSection === "notifications" && (

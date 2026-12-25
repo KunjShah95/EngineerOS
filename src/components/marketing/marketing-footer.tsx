@@ -13,7 +13,6 @@ const COLUMNS = [
       { href: "/use-cases", label: "Use cases" },
       { href: "/integrations", label: "Integrations" },
       { href: "/connect", label: "Claude connector" },
-      { href: "/pricing", label: "Pricing" },
       { href: "/changelog", label: "Changelog" },
     ],
   },

@@ -22,7 +22,7 @@ const PRINCIPLES = [
   },
   {
     title: "Enforced, not implied",
-    body: "Plans, permissions and workspace boundaries are checked by the server and the database, not hidden behind buttons.",
+    body: "Permissions and workspace boundaries are checked by the server and the database, not hidden behind buttons.",
   },
   {
     title: "Open by default",

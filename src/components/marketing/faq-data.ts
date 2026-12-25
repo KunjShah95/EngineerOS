@@ -13,11 +13,11 @@ export const FAQS = [
   },
   {
     q: "Do I need an AI key?",
-    a: "No. Without one, search uses local keyword ranking and the assistant gives extractive answers; nothing is invented. With your own key from any of nine providers (OpenAI, Anthropic, Gemini, Mistral, Groq, Cohere, Hugging Face, NVIDIA NIM or OpenRouter) you get semantic search, decision records and the full assistant, and the plan's assistant limit no longer applies.",
+    a: "No. Without one, search uses local keyword ranking and the assistant gives extractive answers; nothing is invented. With your own key from any of nine providers (OpenAI, Anthropic, Gemini, Mistral, Groq, Cohere, Hugging Face, NVIDIA NIM or OpenRouter) you get semantic search, decision records and the full assistant.",
   },
   {
     q: "Where does my data live?",
-    a: "In a Supabase (Postgres) project, protected by row-level security, so a member sees their workspace and nothing else. You can export at any time, or self-host EngineerOS against your own Supabase project; an instance without billing configured enforces no limits.",
+    a: "In a Supabase (Postgres) project, protected by row-level security, so a member sees their workspace and nothing else. You can export at any time, or self-host EngineerOS against your own Supabase project.",
   },
   {
     q: "How does GitHub capture work?",
@@ -25,10 +25,10 @@ export const FAQS = [
   },
   {
     q: "Is it free?",
-    a: "Yes for one person: Today, the inbox, check-ins and the weekly review, unlimited tasks, notes and projects, search and the Claude connector. Pro ($12 a month, or $120 a year) adds more workspaces, collaborators and AI messages; Team ($29 a month, or $290 a year) gives up to 25 people one shared workspace.",
+    a: "Yes. Everything is free while EngineerOS is in early access: Today, the inbox, check-ins and the weekly review, unlimited tasks, notes and projects, workspaces and collaborators, search and the Claude connector. No card, no trial clock.",
   },
   {
-    q: "Can I cancel or leave?",
-    a: "Yes. Cancel from Settings → Plan & billing in two clicks and keep your plan until the end of the period you paid for. Payments go through Stripe, and your notes are markdown you can export at any time.",
+    q: "Can I leave and take my data?",
+    a: "Yes. Your notes are markdown you can export from Settings at any time, and you can delete your account whenever you like.",
   },
 ];
