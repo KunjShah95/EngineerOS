@@ -7,7 +7,6 @@ import {
   Bell,
   Brain,
   Building2,
-  CreditCard,
   Database,
   Download,
   Link2,
@@ -49,8 +48,6 @@ import { useQueryClient } from "@tanstack/react-query";
 import { GitHubSection } from "@/components/integrations/GitHubSection";
 import { ConnectedApps } from "@/components/integrations/ConnectedApps";
 import { TeamSection } from "@/components/settings/TeamSection";
-import { isBillingEnabled } from "@/lib/saas/billing-enabled";
-import { BillingSection } from "@/components/settings/BillingSection";
 import { useAiConfig } from "@/hooks/useAiConfig";
 import { cn } from "@/lib/utils";
 import type { LucideIcon } from "lucide-react";
@@ -59,7 +56,6 @@ type SettingsSection =
   | "profile"
   | "workspace"
   | "team"
-  | "billing"
   | "notifications"
   | "ai"
   | "voice"
@@ -68,11 +64,10 @@ type SettingsSection =
   | "data"
   | "account";
 
-const ALL_SECTIONS: { id: SettingsSection; label: string; icon: LucideIcon }[] = [
+const SECTIONS: { id: SettingsSection; label: string; icon: LucideIcon }[] = [
   { id: "profile", label: "Profile", icon: User },
   { id: "workspace", label: "Workspace", icon: Building2 },
   { id: "team", label: "Team", icon: Users },
-  { id: "billing", label: "Plan & usage", icon: CreditCard },
   { id: "notifications", label: "Notifications", icon: Bell },
   { id: "ai", label: "AI Provider", icon: Brain },
   { id: "voice", label: "Voice Agent", icon: Mic },
@@ -82,8 +77,6 @@ const ALL_SECTIONS: { id: SettingsSection; label: string; icon: LucideIcon }[] =
   { id: "account", label: "Account", icon: ShieldAlert },
 ];
 
-// Plan & billing only exists once paid plans are switched on.
-const SECTIONS = isBillingEnabled() ? ALL_SECTIONS : ALL_SECTIONS.filter((s) => s.id !== "billing");
 
 export function SettingsPage() {
   const router = useRouter();
@@ -460,7 +453,6 @@ export function SettingsPage() {
           {activeSection === "team" && <TeamSection />}
 
           {/* Plan & usage */}
-          {activeSection === "billing" && isBillingEnabled() && <BillingSection />}
 
           {/* Notifications */}
           {activeSection === "notifications" && (

@@ -24,11 +24,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { UpgradeDialog } from "@/components/saas/UpgradeDialog";
 import { useCreateWorkspace, useSwitchWorkspace, useWorkspaces } from "@/hooks/useWorkspace";
-import { canCreateWorkspace, planDefinition } from "@/lib/saas/plans";
-import { isBillingEnabled } from "@/lib/saas/billing-enabled";
-import { UpgradeRequiredError } from "@/hooks/useWorkspace";
 import { cn } from "@/lib/utils";
 
 /**
@@ -38,10 +34,6 @@ import { cn } from "@/lib/utils";
  * now the switcher, because that's where people look for it and because a
  * multi-workspace app that can't show its current workspace is how you end up
  * writing notes into the wrong life.
- *
- * The "new workspace" path goes through the API rather than a direct insert so
- * the plan's workspace limit is real. A refusal comes back as 402, which is
- * turned into the same upgrade dialog every other gated surface uses.
  */
 
 /** Short human label for a membership role; null renders nothing. */
@@ -54,17 +46,12 @@ function roleLabel(role: string | null): string | null {
 
 export function WorkspaceSwitcher({ collapsed = false }: { collapsed?: boolean }) {
   const router = useRouter();
-  const { workspaces, activeWorkspace, setActiveWorkspace, entitlements } = useWorkspaces();
+  const { workspaces, activeWorkspace, setActiveWorkspace } = useWorkspaces();
   const switchWorkspace = useSwitchWorkspace();
   const createWorkspace = useCreateWorkspace();
 
   const [createOpen, setCreateOpen] = useState(false);
   const [name, setName] = useState("");
-  const [upgradeOpen, setUpgradeOpen] = useState(false);
-
-  const atWorkspaceLimit = !canCreateWorkspace(entitlements, workspaces.length);
-  // No plan badge while the product is free for everyone.
-  const planName = isBillingEnabled() && activeWorkspace?.plan ? planDefinition(activeWorkspace.plan).name : null;
 
   const choose = (id: string) => {
     if (id === activeWorkspace?.id) return;
@@ -79,11 +66,6 @@ export function WorkspaceSwitcher({ collapsed = false }: { collapsed?: boolean }
   const submitCreate = async () => {
     const trimmed = name.trim();
     if (!trimmed) return;
-    if (atWorkspaceLimit) {
-      setCreateOpen(false);
-      setUpgradeOpen(true);
-      return;
-    }
     try {
       const workspace = await createWorkspace.mutateAsync(trimmed);
       setActiveWorkspace(workspace.id);
@@ -92,11 +74,6 @@ export function WorkspaceSwitcher({ collapsed = false }: { collapsed?: boolean }
       toast.success(`Created ${workspace.name}`);
       router.push("/dashboard");
     } catch (err) {
-      if (err instanceof UpgradeRequiredError) {
-        setCreateOpen(false);
-        setUpgradeOpen(true);
-        return;
-      }
       toast.error(err instanceof Error ? err.message : "Could not create workspace");
     }
   };
@@ -123,11 +100,6 @@ export function WorkspaceSwitcher({ collapsed = false }: { collapsed?: boolean }
                     <span className="block truncate text-sm font-medium text-foreground">
                       {activeWorkspace?.name ?? "Workspace"}
                     </span>
-                    {planName && (
-                      <span className="block truncate text-[10px] uppercase tracking-wide text-faint">
-                        {planName}
-                      </span>
-                    )}
                   </span>
                   <ChevronsUpDown className="size-3.5 shrink-0 text-faint" strokeWidth={1.5} />
                 </>
@@ -166,22 +138,11 @@ export function WorkspaceSwitcher({ collapsed = false }: { collapsed?: boolean }
             })}
             <DropdownMenuSeparator />
             <DropdownMenuItem
-              onSelect={() => {
-                if (atWorkspaceLimit) {
-                  setUpgradeOpen(true);
-                  return;
-                }
-                setCreateOpen(true);
-              }}
+              onSelect={() => setCreateOpen(true)}
               className="gap-2"
             >
               <Plus className="size-3.5 shrink-0" strokeWidth={1.5} />
               New workspace
-              {atWorkspaceLimit && (
-                <span className="ml-auto text-[10px] font-semibold uppercase tracking-wide text-accent">
-                  Upgrade
-                </span>
-              )}
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
@@ -208,11 +169,6 @@ export function WorkspaceSwitcher({ collapsed = false }: { collapsed?: boolean }
                 if (e.key === "Enter") void submitCreate();
               }}
             />
-            {entitlements.limits.workspaces !== null && (
-              <p className="text-xs text-faint">
-                {workspaces.length} of {entitlements.limits.workspaces} used on your plan.
-              </p>
-            )}
           </div>
           <DialogFooter>
             <Button variant="ghost" onClick={() => setCreateOpen(false)}>
@@ -224,12 +180,6 @@ export function WorkspaceSwitcher({ collapsed = false }: { collapsed?: boolean }
           </DialogFooter>
         </DialogContent>
       </Dialog>
-
-      <UpgradeDialog
-        open={upgradeOpen}
-        onOpenChange={setUpgradeOpen}
-        reason={atWorkspaceLimit ? { kind: "workspaces", limit: entitlements.limits.workspaces ?? 0 } : null}
-      />
     </>
   );
 }

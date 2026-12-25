@@ -1,7 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 
 import { requireWorkspace } from "@/lib/supabase/auth";
-import { assertAiQuota, entitlementsFor } from "@/lib/saas/entitlements";
 import { loadAiConfig } from "@/lib/ai/db-config";
 import { runWithAiConfig } from "@/lib/ai/server-config";
 import { answerTimeTravel, type AsOfDate } from "@/lib/ai/time-travel";
@@ -33,11 +32,6 @@ export async function POST(request: NextRequest) {
   const auth = await requireWorkspace();
   if (auth.error) return auth.error;
   const { supabase, workspace } = auth;
-
-  // Same gate as the normal assistant route — a time-travel answer costs the
-  // same tokens and must not be a way around the plan limit.
-  const quotaBlocked = await assertAiQuota(supabase, workspace, entitlementsFor(workspace));
-  if (quotaBlocked) return quotaBlocked;
 
   let threadId = body.thread_id ?? null;
   if (threadId) {

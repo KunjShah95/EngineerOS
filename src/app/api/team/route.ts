@@ -3,7 +3,6 @@ import { z } from "zod";
 
 import { requireWorkspaceOwner } from "@/lib/supabase/auth";
 import { isMissingSchemaError } from "@/lib/supabase/errors";
-import { assertCanInvite, entitlementsFor } from "@/lib/saas/entitlements";
 import { isEmailConfigured, renderInviteEmail, sendEmail } from "@/lib/email";
 import { appUrl } from "@/lib/app-url";
 
@@ -57,7 +56,7 @@ export async function GET() {
   if (isMissingSchemaError(membersResult.error)) {
     return NextResponse.json({
       // The UI distinguishes "no team yet" from "team unavailable" so it can
-      // offer an upgrade/migrate action rather than an empty list.
+      // ask for the migration rather than show an empty list.
       error: "schema-outdated",
       members: [],
       invites: [],
@@ -97,9 +96,6 @@ export async function POST(request: NextRequest) {
   const auth = await requireWorkspaceOwner();
   if (auth.error) return auth.error;
   const { supabase, user, workspace } = auth;
-
-  const blocked = await assertCanInvite(supabase, workspace.id, entitlementsFor(workspace));
-  if (blocked) return blocked;
 
   const { data: invite, error } = await supabase
     .from("workspace_invites")

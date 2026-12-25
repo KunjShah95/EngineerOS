@@ -16,6 +16,15 @@ type Release = { date: string; title: string; tag?: string; items: string[] };
 // Taken from the repository history. Newest first.
 const RELEASES: Release[] = [
   {
+    date: "2026-12-25",
+    title: "Life OS, and free for everyone",
+    tag: "New",
+    items: [
+      "Today, Inbox, life areas, a daily check-in and a weekly review: one place for your work and the rest of your life.",
+      "EngineerOS is free. Plans and limits are gone: unlimited workspaces, collaborators and assistant messages.",
+    ],
+  },
+  {
     date: "2026-12-16",
     title: "A site about the product",
     items: [

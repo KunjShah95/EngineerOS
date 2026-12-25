@@ -27,15 +27,11 @@ export type Supabase = NonNullable<Awaited<ReturnType<typeof createClient>>>;
 /**
  * The workspace a request is acting on.
  *
- * `plan` and `role` are null when the tenancy migration isn't applied. They are
- * optional-typed rather than defaulted to "free"/"owner" precisely so that
- * `getEntitlements()` can tell "this deployment has no billing" apart from
- * "this workspace is on the free tier" — the first enforces nothing.
+ * `role` is null when the tenancy migration isn't applied.
  */
 export interface ActiveWorkspace {
   id: string;
   name: string;
-  plan: string | null;
   role: WorkspaceRole | null;
 }
 
@@ -49,12 +45,7 @@ export type WorkspaceResult =
   | (WorkspaceSession & { error: null })
   | { error: NextResponse };
 
-type WorkspaceRow = { id: string; name?: string; plan?: unknown; owner_id?: string };
-
-/** Read + normalise the plan column, which may not exist on this deployment. */
-function planOf(row: WorkspaceRow | null): string | null {
-  return typeof row?.plan === "string" ? row.plan : null;
-}
+type WorkspaceRow = { id: string; name?: string; owner_id?: string };
 
 /**
  * Look a workspace up by id. RLS is the authorisation check: a workspace the
@@ -133,7 +124,6 @@ export async function requireWorkspace(): Promise<WorkspaceResult> {
     workspace: {
       id: row.id,
       name: row.name ?? "Workspace",
-      plan: planOf(row),
       role: await roleFor(supabase, row.id),
     },
     error: null,
@@ -161,7 +151,6 @@ export async function listWorkspaces(
     rows.map(async (row) => ({
       id: row.id,
       name: row.name ?? "Workspace",
-      plan: planOf(row),
       role: await roleFor(supabase, row.id),
       created_at: row.created_at,
     }))

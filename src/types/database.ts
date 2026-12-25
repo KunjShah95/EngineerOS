@@ -9,8 +9,6 @@ export type TaskPriority = "none" | "low" | "medium" | "high" | "urgent";
 export type NoteStatus = "draft" | "active" | "archived";
 export type CaptureType = "note" | "task";
 
-/** Billing tier. Mirrors `public.workspace_plan` and lib/saas/plans.ts. */
-export type WorkspacePlan = "free" | "pro" | "team";
 /** Membership role. Mirrors `public.workspace_role`. */
 export type WorkspaceRole = "owner" | "editor" | "viewer";
 
@@ -21,14 +19,7 @@ export interface Workspace {
   /** Where reminder + digest emails go (null = none — in-app feed only). */
   email: string | null;
   weekly_digest: boolean;
-  /**
-   * Absent on deployments that predate 20260914000001_saas_plans_tenancy.sql.
-   * Optional rather than defaulted so `getEntitlements()` can tell "free tier"
-   * apart from "billing not configured here yet" — the difference between
-   * enforcing limits and enforcing none.
-   */
-  plan?: WorkspacePlan | null;
-  trial_ends_at?: string | null;
+  /** Absent on deployments that predate 20260914000001_saas_plans_tenancy.sql. */
   onboarded_at?: string | null;
   created_at: string;
   updated_at: string;

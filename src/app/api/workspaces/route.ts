@@ -3,22 +3,14 @@ import { z } from "zod";
 
 import { requireWorkspace } from "@/lib/supabase/auth";
 import { isMissingSchemaError } from "@/lib/supabase/errors";
-import {
-  assertCanCreateWorkspace,
-  countOwnedWorkspaces,
-  entitlementsFor,
-} from "@/lib/saas/entitlements";
 import { ACTIVE_WORKSPACE_COOKIE } from "@/lib/workspace/active";
 
 /**
  * Workspaces.
  *
- * GET  — the caller's workspaces plus plan usage, for the switcher and billing.
- * POST — create one, behind the plan's workspace limit.
- *
- * Creation goes through a route rather than a direct client insert so the limit
- * is enforced somewhere the client can't talk its way out of. RLS still decides
- * who may own a workspace; this file only decides how many.
+ * GET  — the active workspace and how many people are in it.
+ * POST — create one and make it the active workspace. RLS decides who may own
+ * a workspace.
  */
 
 const createSchema = z.object({
@@ -43,8 +35,6 @@ export async function GET() {
   if (auth.error) return auth.error;
   const { supabase, workspace } = auth;
 
-  const entitlements = entitlementsFor(workspace);
-
   const { count, error } = await supabase
     .from("workspace_members")
     .select("id", { count: "exact", head: true })
@@ -54,16 +44,7 @@ export async function GET() {
 
   return NextResponse.json({
     workspace,
-    usage: {
-      ownedWorkspaces: await countOwnedWorkspaces(supabase),
-      seatsUsed,
-    },
-    limits: entitlements.limits,
-    features: entitlements.features,
-    plan: entitlements.plan,
-    // Lets the UI say "billing isn't configured" instead of showing a free-tier
-    // upgrade prompt to a self-hoster who has no plans to buy.
-    billingEnforced: entitlements.enforced,
+    usage: { seatsUsed },
   });
 }
 
@@ -80,12 +61,6 @@ export async function POST(request: NextRequest) {
   if (auth.error) return auth.error;
   const { supabase, user } = auth;
 
-  const entitlements = entitlementsFor(auth.workspace);
-  const blocked = await assertCanCreateWorkspace(supabase, entitlements);
-  if (blocked) return blocked;
-
-  // The plan comes from the database: a trigger gives a new workspace the plan
-  // its owner's account pays for, and ignores any plan a client sends.
   const { data, error } = await supabase
     .from("workspaces")
     .insert({
