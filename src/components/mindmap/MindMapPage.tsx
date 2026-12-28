@@ -18,7 +18,7 @@ import { useWorkspace } from "@/hooks/useWorkspace";
 import { forceLayout, GRAPH_H, GRAPH_W } from "@/lib/graph-layout";
 
 function kindColor(kind: MindMapNode["kind"]): string {
-  return kind === "project" ? "#4f46e5" : kind === "task" ? "#60a5fa" : "#818cf8";
+  return kind === "project" ? "var(--accent)" : kind === "task" ? "#60a5fa" : "#a1a1aa";
 }
 
 export function MindMapPage() {
@@ -126,7 +126,7 @@ export function MindMapPage() {
             className="rounded-md p-2 text-secondary transition-colors hover:bg-surface-hover hover:text-foreground"
             aria-label="Zoom in"
           >
-            <ZoomIn className="size-4" strokeWidth={1.75} />
+            <ZoomIn className="size-4" strokeWidth={1.5} />
           </button>
           <button
             type="button"
@@ -134,7 +134,7 @@ export function MindMapPage() {
             className="rounded-md p-2 text-secondary transition-colors hover:bg-surface-hover hover:text-foreground"
             aria-label="Zoom out"
           >
-            <ZoomOut className="size-4" strokeWidth={1.75} />
+            <ZoomOut className="size-4" strokeWidth={1.5} />
           </button>
               <span className="ml-2 font-mono text-xs text-faint">
                 {selected ? selected.label.slice(0, 28) : "drag to pan · scroll to zoom"}
@@ -177,7 +177,7 @@ export function MindMapPage() {
                   y1={a.y}
                   x2={b.x}
                   y2={b.y}
-                  stroke={active ? "#4f46e5" : "#35363f"}
+                  stroke={active ? "var(--accent)" : "var(--border-default)"}
                   strokeWidth={active ? 1.5 : 1}
                   opacity={active ? 0.9 : 0.55}
                 />
@@ -241,7 +241,7 @@ export function MindMapPage() {
 
         {/* Detail side panel */}
         {selected && (
-          <div className="absolute top-3 right-3 w-64 rounded-lg border border-default bg-elevated p-4 shadow-xl">
+          <div className="absolute top-3 right-3 w-64 rounded-lg bg-elevated shadow-card p-4 shadow-xl">
             <div className="mb-1 flex items-center gap-2">
               <span
                 className="size-2.5 rounded-full"
@@ -255,7 +255,7 @@ export function MindMapPage() {
               className="inline-flex items-center gap-1 text-xs font-medium text-accent transition-colors hover:text-accent-hover"
             >
               Open
-              <ExternalLink className="size-3" strokeWidth={1.75} />
+              <ExternalLink className="size-3" strokeWidth={1.5} />
             </Link>
           </div>
         )}

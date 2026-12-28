@@ -73,7 +73,7 @@ export function VersionTimeline({
 
   if (versions.length === 0) {
     return (
-      <div className="rounded-lg border border-border-subtle bg-surface p-5">
+      <div className="rounded-lg bg-elevated shadow-card p-5">
         <p className="mb-1 text-xs font-semibold text-secondary uppercase tracking-wide">
           Version history (0)
         </p>
@@ -85,7 +85,7 @@ export function VersionTimeline({
   }
 
   return (
-    <div className="rounded-lg border border-border-subtle bg-surface p-5">
+    <div className="rounded-lg bg-elevated shadow-card p-5">
       <p className="mb-4 text-xs font-semibold text-secondary uppercase tracking-wide">
         Version history ({versions.length})
       </p>
@@ -234,9 +234,9 @@ function TimelineNode({
             className="flex min-w-0 flex-1 items-center gap-1.5 rounded px-1 py-0.5 text-left transition-colors hover:bg-surface-hover"
           >
             {expanded ? (
-              <ChevronDown className="size-3.5 shrink-0 text-faint" strokeWidth={1.75} />
+              <ChevronDown className="size-3.5 shrink-0 text-faint" strokeWidth={1.5} />
             ) : (
-              <ChevronRight className="size-3.5 shrink-0 text-faint" strokeWidth={1.75} />
+              <ChevronRight className="size-3.5 shrink-0 text-faint" strokeWidth={1.5} />
             )}
             <span className="truncate text-sm font-medium text-foreground">{title}</span>
             <span className="shrink-0 text-xs text-faint">{subtitle}</span>
@@ -263,7 +263,7 @@ function TimelineNode({
               aria-label="Restore this version"
               className="inline-flex shrink-0 items-center gap-1 rounded px-2 py-1 text-xs font-medium text-accent transition-colors hover:bg-accent-muted"
             >
-              <RotateCcw className="size-3" strokeWidth={1.75} />
+              <RotateCcw className="size-3" strokeWidth={1.5} />
               Restore
             </button>
           )}

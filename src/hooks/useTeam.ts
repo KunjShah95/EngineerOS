@@ -7,10 +7,9 @@ import type { WorkspaceInvite, WorkspaceMember } from "@/types/database";
 /**
  * Members and invitations for the active workspace.
  *
- * Reads and writes go through /api/team rather than Supabase directly. Two
- * reasons: the response shape joins `users` onto membership (which the client
- * would need a second round trip for), and the plan's seat limit has to be
- * checked by someone the client can't argue with.
+ * Reads and writes go through /api/team rather than Supabase directly.  The
+ * response shape joins `users` onto membership, which the client would need a
+ * second round trip for.
  *
  * A `schema-outdated` response is surfaced as `unavailable` instead of throwing,
  * so the settings page can render "apply the tenancy migration to enable teams"
@@ -33,11 +32,6 @@ async function readTeam(response: Response): Promise<TeamState> {
     members?: WorkspaceMember[];
     invites?: Array<WorkspaceInvite & { acceptPath?: string }>;
   } | null;
-  if (response.status === 402) {
-    // An upgrade refusal on a *read* means the plan has no team feature. Treat it
-    // as empty-but-usable so the section can show the upgrade card inline.
-    return { members: [], invites: [], unavailable: false };
-  }
   if (!response.ok) {
     throw new Error(body?.message ?? "Could not load your team");
   }
@@ -66,11 +60,6 @@ export function useTeam(workspaceId: string | null) {
   });
 }
 
-/** True when a mutation failure was a plan limit rather than a real error. */
-function isUpgrade(res: Response): boolean {
-  return res.status === 402;
-}
-
 export function useInviteMember(workspaceId: string | null) {
   const queryClient = useQueryClient();
   return useMutation({
@@ -89,7 +78,6 @@ export function useInviteMember(workspaceId: string | null) {
       } | null;
       if (!res.ok) {
         const error = new Error(body?.message ?? "Could not send the invitation");
-        (error as Error & { upgrade?: boolean; acceptPath?: string | null }).upgrade = isUpgrade(res);
         (error as Error & { acceptPath?: string | null }).acceptPath = body?.acceptPath ?? null;
         throw error;
       }

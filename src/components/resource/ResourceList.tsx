@@ -113,7 +113,7 @@ export function ResourceList({
           </Select>
 
           <Button size="sm" onClick={() => void newResource()} disabled={createResource.isPending}>
-            <Plus className="size-4" strokeWidth={1.75} />
+            <Plus className="size-4" strokeWidth={1.5} />
             New
           </Button>
           </div>
@@ -177,7 +177,7 @@ function ResourceRow({
   return (
     <div
       className={cn(
-        "group flex items-start justify-between gap-4 rounded-lg border border-default bg-surface p-4 transition-colors duration-150",
+        "group flex items-start justify-between gap-4 rounded-lg bg-elevated shadow-card p-4 transition-colors duration-150",
         "hover:bg-surface-hover"
       )}
     >
@@ -187,7 +187,7 @@ function ResourceRow({
       >
         <div className="flex items-center gap-2">
           {resource.pinned ? (
-            <Pin className="size-3.5 shrink-0 text-accent" strokeWidth={1.75} />
+            <Pin className="size-3.5 shrink-0 text-accent" strokeWidth={1.5} />
           ) : null}
           <h3 className="truncate text-sm font-medium text-foreground">{resource.title}</h3>
         </div>
@@ -239,13 +239,13 @@ function ResourceRow({
               aria-label="More actions"
               onClick={(e) => e.preventDefault()}
             >
-              <MoreHorizontal className="size-4 text-secondary" strokeWidth={1.75} />
+              <MoreHorizontal className="size-4 text-secondary" strokeWidth={1.5} />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
             <DropdownMenuItem asChild>
               <Link href={`${basePath}/${resource.id}`}>
-                <Pencil className="size-4" strokeWidth={1.75} />
+                <Pencil className="size-4" strokeWidth={1.5} />
                 Edit
               </Link>
             </DropdownMenuItem>
@@ -259,9 +259,9 @@ function ResourceRow({
               }}
             >
               {deleteResource.isPending ? (
-                <Loader2 className="size-4 animate-spin" strokeWidth={1.75} />
+                <Loader2 className="size-4 animate-spin" strokeWidth={1.5} />
               ) : (
-                <Trash2 className="size-4" strokeWidth={1.75} />
+                <Trash2 className="size-4" strokeWidth={1.5} />
               )}
               Delete
             </DropdownMenuItem>

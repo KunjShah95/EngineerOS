@@ -124,7 +124,7 @@ export function GitHubSection({ workspaceId }: { workspaceId: string }) {
   if (isLoading) {
     return (
       <div className="flex items-center gap-2 py-6 text-sm text-faint">
-        <Loader2 className="size-4 animate-spin" strokeWidth={1.75} />
+        <Loader2 className="size-4 animate-spin" strokeWidth={1.5} />
         Checking connection…
       </div>
     );
@@ -140,7 +140,7 @@ export function GitHubSection({ workspaceId }: { workspaceId: string }) {
               integration ? "bg-accent-muted text-accent" : "bg-surface-hover text-faint"
             )}
           >
-            <GitFork className="size-4.5" strokeWidth={1.75} />
+            <GitFork className="size-4.5" strokeWidth={1.5} />
           </span>
           <div>
             <p className="text-sm font-medium text-foreground">GitHub</p>
@@ -159,7 +159,7 @@ export function GitHubSection({ workspaceId }: { workspaceId: string }) {
         ) : (
           <Button size="sm" asChild>
             <a href="/api/auth/github">
-              <GitFork className="size-4" strokeWidth={1.75} />
+              <GitFork className="size-4" strokeWidth={1.5} />
               Connect with GitHub
             </a>
           </Button>
@@ -195,7 +195,7 @@ export function GitHubSection({ workspaceId }: { workspaceId: string }) {
 
           {!repos && (
             <Button variant="secondary" size="sm" onClick={() => void loadRepos()} disabled={loadingRepos}>
-              {loadingRepos ? <Loader2 className="size-4 animate-spin" strokeWidth={1.75} /> : <RefreshCw className="size-4" strokeWidth={1.75} />}
+              {loadingRepos ? <Loader2 className="size-4 animate-spin" strokeWidth={1.5} /> : <RefreshCw className="size-4" strokeWidth={1.5} />}
               {loadingRepos ? "Loading repos…" : "Load repositories"}
             </Button>
           )}
@@ -236,7 +236,7 @@ export function GitHubSection({ workspaceId }: { workspaceId: string }) {
 
               {loadingIssues && (
                 <p className="flex items-center gap-2 text-sm text-faint">
-                  <Loader2 className="size-3.5 animate-spin" strokeWidth={1.75} />
+                  <Loader2 className="size-3.5 animate-spin" strokeWidth={1.5} />
                   Loading issues…
                 </p>
               )}
@@ -257,7 +257,7 @@ export function GitHubSection({ workspaceId }: { workspaceId: string }) {
                           className={cn(
                             "flex size-4 shrink-0 items-center justify-center rounded border transition-colors",
                             checked.has(issue.number)
-                              ? "border-transparent bg-accent text-white"
+                              ? "border-transparent bg-accent text-accent-foreground"
                               : "border-border-default hover:border-accent/60"
                           )}
                         >
@@ -273,7 +273,7 @@ export function GitHubSection({ workspaceId }: { workspaceId: string }) {
                           className="text-faint transition-colors hover:text-accent"
                           aria-label="Open issue on GitHub"
                         >
-                          <ExternalLink className="size-3.5" strokeWidth={1.75} />
+                          <ExternalLink className="size-3.5" strokeWidth={1.5} />
                         </Link>
                       </li>
                     ))}
@@ -283,7 +283,7 @@ export function GitHubSection({ workspaceId }: { workspaceId: string }) {
                     onClick={() => void importIssues(selectedIssues)}
                     disabled={selectedIssues.length === 0 || importing}
                   >
-                    {importing ? <Loader2 className="size-4 animate-spin" strokeWidth={1.75} /> : null}
+                    {importing ? <Loader2 className="size-4 animate-spin" strokeWidth={1.5} /> : null}
                     Import {selectedIssues.length > 0 ? `${selectedIssues.length} ` : ""}as task{selectedIssues.length === 1 ? "" : "s"}
                   </Button>
                 </>

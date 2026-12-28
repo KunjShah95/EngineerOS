@@ -8,12 +8,12 @@ import { resourceHref } from "@/lib/resource-kind";
 import type { ResourceKind, SemanticMatch } from "@/types/database";
 
 const ICONS: Record<SemanticMatch["entity_type"], ReactNode> = {
-  note: <FileText className="size-4 text-secondary" strokeWidth={1.75} />,
-  task: <CheckSquare className="size-4 text-secondary" strokeWidth={1.75} />,
-  resource: <BookOpen className="size-4 text-secondary" strokeWidth={1.75} />,
-  daily_note: <CalendarDays className="size-4 text-secondary" strokeWidth={1.75} />,
-  pdf: <Search className="size-4 text-secondary" strokeWidth={1.75} />,
-  project: <Folder className="size-4 text-secondary" strokeWidth={1.75} />,
+  note: <FileText className="size-4 text-secondary" strokeWidth={1.5} />,
+  task: <CheckSquare className="size-4 text-secondary" strokeWidth={1.5} />,
+  resource: <BookOpen className="size-4 text-secondary" strokeWidth={1.5} />,
+  daily_note: <CalendarDays className="size-4 text-secondary" strokeWidth={1.5} />,
+  pdf: <Search className="size-4 text-secondary" strokeWidth={1.5} />,
+  project: <Folder className="size-4 text-secondary" strokeWidth={1.5} />,
 };
 
 function hrefFor(match: SemanticMatch): string {
@@ -55,7 +55,7 @@ export function SemanticSearchGroup({
           value={`sem:${c.entity_type}:${i}`}
           onSelect={() => onSelect(hrefFor(c))}
         >
-          {ICONS[c.entity_type] ?? <Sparkles className="size-4 text-secondary" strokeWidth={1.75} />}
+          {ICONS[c.entity_type] ?? <Sparkles className="size-4 text-secondary" strokeWidth={1.5} />}
           <span className="line-clamp-1">{c.content}</span>
           <span className="ml-auto shrink-0 font-mono text-[10px] text-faint">
             {Math.round(c.score * 100)}%

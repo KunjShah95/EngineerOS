@@ -300,7 +300,7 @@ export function NoteDetail({ noteId }: { noteId: string }) {
           href="/notes"
           className="inline-flex items-center gap-1.5 text-sm text-secondary transition-colors hover:text-foreground"
         >
-          <ArrowLeft className="size-4" strokeWidth={1.75} />
+          <ArrowLeft className="size-4" strokeWidth={1.5} />
           Notes
         </Link>
 
@@ -309,9 +309,9 @@ export function NoteDetail({ noteId }: { noteId: string }) {
             {isSaving || justSaved ? (
               <>
                 {isSaving ? (
-                  <Loader2 className="size-3 animate-spin" strokeWidth={1.75} />
+                  <Loader2 className="size-3 animate-spin" strokeWidth={1.5} />
                 ) : (
-                  <Check className="size-3 text-success" strokeWidth={1.75} />
+                  <Check className="size-3 text-success" strokeWidth={1.5} />
                 )}
                 {isSaving ? "Saving…" : "Saved"}
               </>
@@ -325,9 +325,9 @@ export function NoteDetail({ noteId }: { noteId: string }) {
             aria-label={mode === "edit" ? "Preview rendered markdown" : "Edit markdown"}
           >
             {mode === "edit" ? (
-              <Eye className="size-4" strokeWidth={1.75} />
+              <Eye className="size-4" strokeWidth={1.5} />
             ) : (
-              <Pencil className="size-4" strokeWidth={1.75} />
+              <Pencil className="size-4" strokeWidth={1.5} />
             )}
             {mode === "edit" ? "Preview" : "Edit"}
           </Button>
@@ -343,9 +343,9 @@ export function NoteDetail({ noteId }: { noteId: string }) {
             className={cn(note.pinned && "text-accent")}
           >
             {note.pinned ? (
-              <Pin className="size-4" strokeWidth={1.75} />
+              <Pin className="size-4" strokeWidth={1.5} />
             ) : (
-              <PinOff className="size-4" strokeWidth={1.75} />
+              <PinOff className="size-4" strokeWidth={1.5} />
             )}
           </Button>
 
@@ -364,7 +364,7 @@ export function NoteDetail({ noteId }: { noteId: string }) {
             aria-label="Export as markdown"
             title="Export .md"
           >
-            <Download className="size-4" strokeWidth={1.75} />
+            <Download className="size-4" strokeWidth={1.5} />
           </Button>
 
           <Button
@@ -377,7 +377,7 @@ export function NoteDetail({ noteId }: { noteId: string }) {
             disabled={saveVersion.isPending}
             title="Save version"
           >
-            <History className="size-4" strokeWidth={1.75} />
+            <History className="size-4" strokeWidth={1.5} />
           </Button>
 
           <Button
@@ -387,7 +387,7 @@ export function NoteDetail({ noteId }: { noteId: string }) {
             title="Version history"
             className={cn(showVersions && "text-accent")}
           >
-            {showVersions ? <ChevronDown className="size-4" strokeWidth={1.75} /> : <ChevronRight className="size-4" strokeWidth={1.75} />}
+            {showVersions ? <ChevronDown className="size-4" strokeWidth={1.5} /> : <ChevronRight className="size-4" strokeWidth={1.5} />}
             History
           </Button>
 
@@ -398,7 +398,7 @@ export function NoteDetail({ noteId }: { noteId: string }) {
             aria-label="Delete note"
             className="text-danger hover:bg-danger/10 hover:text-danger"
           >
-            <Trash2 className="size-4" strokeWidth={1.75} />
+            <Trash2 className="size-4" strokeWidth={1.5} />
           </Button>
         </div>
       </div>
@@ -452,10 +452,10 @@ export function NoteDetail({ noteId }: { noteId: string }) {
       {/* AI summary + voice notes live under the editor */}
       <div className="mb-6 space-y-4">
         {decision && (
-          <div className="rounded-lg border border-border-subtle bg-surface p-4">
+          <div className="rounded-lg bg-elevated shadow-card p-4">
             <div className="mb-2 flex items-center justify-between gap-2">
               <p className="flex items-center gap-1.5 text-xs font-semibold text-accent uppercase">
-                <Scale className="size-3.5" strokeWidth={1.75} />
+                <Scale className="size-3.5" strokeWidth={1.5} />
                 Decision
               </p>
               <Link href="/decisions" className="text-xs text-faint transition-colors hover:text-accent">
@@ -473,10 +473,10 @@ export function NoteDetail({ noteId }: { noteId: string }) {
         )}
 
         {(aiSummary || summaryExpanded) && (
-          <div className="rounded-lg border border-border-subtle bg-surface p-4">
+          <div className="rounded-lg bg-elevated shadow-card p-4">
             <div className="mb-2 flex items-center justify-between gap-2">
               <p className="flex items-center gap-1.5 text-xs font-semibold text-accent uppercase">
-                <Sparkles className="size-3.5" strokeWidth={1.75} />
+                <Sparkles className="size-3.5" strokeWidth={1.5} />
                 AI summary
               </p>
               <span className="font-mono text-[10px] text-faint">
@@ -485,7 +485,7 @@ export function NoteDetail({ noteId }: { noteId: string }) {
             </div>
             {generateSummary.isPending && !aiSummary ? (
               <p className="flex items-center gap-2 text-sm text-faint">
-                <Loader2 className="size-3.5 animate-spin" strokeWidth={1.75} />
+                <Loader2 className="size-3.5 animate-spin" strokeWidth={1.5} />
                 Summarizing…
               </p>
             ) : (
@@ -499,7 +499,7 @@ export function NoteDetail({ noteId }: { noteId: string }) {
               disabled={generateSummary.isPending}
               className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-accent transition-colors hover:text-accent-hover disabled:opacity-50"
             >
-              <RefreshCw className="size-3" strokeWidth={1.75} />
+              <RefreshCw className="size-3" strokeWidth={1.5} />
               {aiSummary ? "Regenerate" : "Generate"}
             </button>
           </div>
@@ -512,14 +512,14 @@ export function NoteDetail({ noteId }: { noteId: string }) {
             onClick={() => setSummaryExpanded(true)}
             disabled={summaryExpanded || Boolean(aiSummary)}
           >
-            <Sparkles className="size-3.5" strokeWidth={1.75} />
+            <Sparkles className="size-3.5" strokeWidth={1.5} />
             Summarize with AI
           </Button>
           <Button variant="outline" size="sm" onClick={runExtractDecision} disabled={extractDecision.isPending}>
             {extractDecision.isPending ? (
-              <Loader2 className="size-3.5 animate-spin" strokeWidth={1.75} />
+              <Loader2 className="size-3.5 animate-spin" strokeWidth={1.5} />
             ) : (
-              <Scale className="size-3.5" strokeWidth={1.75} />
+              <Scale className="size-3.5" strokeWidth={1.5} />
             )}
             {decision ? "Re-extract decision" : "Extract decision"}
           </Button>
@@ -600,7 +600,7 @@ export function NoteDetail({ noteId }: { noteId: string }) {
           )}
         </div>
       ) : body.trim() ? (
-        <div className="rounded-lg border border-border-subtle bg-surface px-6 py-5">
+        <div className="rounded-lg bg-elevated shadow-card px-6 py-5">
           <MarkdownRenderer content={body} resolveWikilink={resolveWikilink} />
         </div>
       ) : (

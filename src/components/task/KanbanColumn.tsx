@@ -57,7 +57,7 @@ export function KanbanColumn({
           aria-label={`Add task to ${label}`}
           className="ml-auto rounded p-1 text-secondary transition-colors duration-150 hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
         >
-          <Plus className="size-4" strokeWidth={1.75} />
+          <Plus className="size-4" strokeWidth={1.5} />
         </button>
       </div>
 

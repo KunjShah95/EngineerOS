@@ -66,7 +66,7 @@ export function SnippetsPage() {
         <div className="flex items-center justify-between border-b border-border-subtle px-4 py-3">
           <span className="text-sm font-semibold">Snippets</span>
           <Button size="icon" variant="ghost" aria-label="Add snippet" onClick={() => void handleNew()} disabled={createSnippet.isPending}>
-            <Plus className="size-4" strokeWidth={1.75} />
+            <Plus className="size-4" strokeWidth={1.5} />
           </Button>
         </div>
         <div className="flex-1 overflow-y-auto p-2">
@@ -91,7 +91,7 @@ export function SnippetsPage() {
                   )}
                 >
                   <div className="flex items-center gap-2">
-                    <Code2 className="size-3.5 shrink-0 text-secondary" strokeWidth={1.75} />
+                    <Code2 className="size-3.5 shrink-0 text-secondary" strokeWidth={1.5} />
                     <span className="min-w-0 flex-1 truncate font-medium">{s.title}</span>
                   </div>
                   <div className="mt-0.5 flex items-center gap-1.5 pl-5">
@@ -182,7 +182,7 @@ function SnippetEditor({
         actions={
           <div className="flex items-center gap-2">
             <Button variant="outline" size="sm" onClick={() => void handleCopy()}>
-              {copied ? <Check className="size-4 text-success" strokeWidth={1.75} /> : <Copy className="size-4" strokeWidth={1.75} />}
+              {copied ? <Check className="size-4 text-success" strokeWidth={1.5} /> : <Copy className="size-4" strokeWidth={1.5} />}
               {copied ? "Copied!" : "Copy"}
             </Button>
             <Button
@@ -191,7 +191,7 @@ function SnippetEditor({
               className="text-danger hover:bg-danger/10 hover:text-danger"
               onClick={() => void handleDelete()}
             >
-              <Trash2 className="size-4" strokeWidth={1.75} />
+              <Trash2 className="size-4" strokeWidth={1.5} />
               Delete
             </Button>
           </div>

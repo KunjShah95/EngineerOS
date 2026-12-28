@@ -102,7 +102,7 @@ export function SlashCommandMenu({
   if (commands.length === 0) {
     return (
       <div
-        className="absolute z-50 w-64 rounded-lg border border-default bg-elevated p-3 shadow-popover"
+        className="absolute z-50 w-64 rounded-lg bg-elevated shadow-card p-3 shadow-popover"
         style={{ top: top + 8, left: Math.max(0, left - 4) }}
       >
         <p className="text-xs text-faint">No matches</p>
@@ -112,7 +112,7 @@ export function SlashCommandMenu({
 
   return (
     <div
-      className="absolute z-50 max-h-72 w-64 overflow-y-auto rounded-lg border border-default bg-elevated p-1 shadow-popover"
+      className="absolute z-50 max-h-72 w-64 overflow-y-auto rounded-lg bg-elevated shadow-card p-1 shadow-popover"
       style={{ top: top + 8, left: Math.max(0, left - 4) }}
       role="listbox"
       aria-label="Insert command"
@@ -149,7 +149,7 @@ export function SlashCommandMenu({
           >
             <Icon
               className={cn("size-4 shrink-0", active ? "text-accent" : "text-faint")}
-              strokeWidth={1.75}
+              strokeWidth={1.5}
             />
             <span className="min-w-0 flex-1 truncate">{cmd.label}</span>
             <kbd className="shrink-0 font-mono text-[10px] text-faint">{cmd.hint}</kbd>

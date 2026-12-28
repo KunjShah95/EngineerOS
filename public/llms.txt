@@ -18,17 +18,20 @@ EngineerOS combines notes, tasks, projects, and daily entries into one connected
 
 Engineers, researchers, and builders who want a single second-brain workspace — without locking data in a proprietary cloud.
 
-## Learn and connect (public, read-only)
+## Use it from Claude
 
-- https://engineeros-delta.vercel.app/learn — System Design, AI Engineering and a full RAG Engineering course
-- https://engineeros-delta.vercel.app/map — Interactive prerequisite map of every topic
-- https://engineeros-delta.vercel.app/connect — How to connect Grok, Claude, Cursor and other agents
-- https://engineeros-delta.vercel.app/api/mcp — MCP server (Streamable HTTP, stateless, no auth). Tools: list_tracks, list_topics, get_topic, search_topics, learning_path, next_topics, get_map
-- https://engineeros-delta.vercel.app/api/v1/topics — REST: list or search (?q=), /api/v1/topics/{id}, /api/v1/path?to={id}, /api/v1/map
+- https://engineeros-delta.vercel.app/connect — Add EngineerOS to Claude as a custom connector
+- https://engineeros-delta.vercel.app/api/mcp/workspace — Authenticated MCP server (OAuth 2.1). Tools: search_workspace, get_note, get_decision, list_workspaces, list_projects, list_tasks, list_decisions, create_note, create_task, update_task
 
 ## Key pages
 
 - https://engineeros-delta.vercel.app/ — Landing page with product overview
+- https://engineeros-delta.vercel.app/product — Product tour: capture, decision records, cited answers, workspace
+- https://engineeros-delta.vercel.app/use-cases — Use cases: onboarding, incidents, architecture reviews, solo builders
+- https://engineeros-delta.vercel.app/integrations — GitHub, Claude, Supabase and other integrations
+- https://engineeros-delta.vercel.app/security — How data is stored and protected
+- https://engineeros-delta.vercel.app/changelog — What shipped, newest first
+- https://engineeros-delta.vercel.app/about — Who builds EngineerOS and why
 - https://engineeros-delta.vercel.app/register — Create a free account (no credit card required)
 - https://engineeros-delta.vercel.app/login — Sign in to your workspace
 - https://engineeros-delta.vercel.app/pricing.md — Machine-readable pricing data

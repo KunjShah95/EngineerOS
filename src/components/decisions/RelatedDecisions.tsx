@@ -17,7 +17,7 @@ export function RelatedDecisions({ workspaceId, text }: { workspaceId: string | 
   return (
     <div className="rounded-lg border border-accent/30 bg-accent-muted/40 p-3" role="status">
       <p className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-accent">
-        <Scale className="size-3.5" strokeWidth={1.75} />
+        <Scale className="size-3.5" strokeWidth={1.5} />
         Decided before — check first
       </p>
       <ul className="space-y-1.5">

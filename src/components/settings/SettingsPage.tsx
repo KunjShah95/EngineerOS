@@ -1,14 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import {
   Bell,
   Brain,
   Building2,
-  CreditCard,
   Database,
   Download,
   Link2,
@@ -48,8 +46,8 @@ import { createClient } from "@/lib/supabase/client";
 import { useSyncedState } from "@/lib/use-synced-state";
 import { useQueryClient } from "@tanstack/react-query";
 import { GitHubSection } from "@/components/integrations/GitHubSection";
+import { ConnectedApps } from "@/components/integrations/ConnectedApps";
 import { TeamSection } from "@/components/settings/TeamSection";
-import { BillingSection } from "@/components/settings/BillingSection";
 import { useAiConfig } from "@/hooks/useAiConfig";
 import { cn } from "@/lib/utils";
 import type { LucideIcon } from "lucide-react";
@@ -58,7 +56,6 @@ type SettingsSection =
   | "profile"
   | "workspace"
   | "team"
-  | "billing"
   | "notifications"
   | "ai"
   | "voice"
@@ -71,7 +68,6 @@ const SECTIONS: { id: SettingsSection; label: string; icon: LucideIcon }[] = [
   { id: "profile", label: "Profile", icon: User },
   { id: "workspace", label: "Workspace", icon: Building2 },
   { id: "team", label: "Team", icon: Users },
-  { id: "billing", label: "Plan & usage", icon: CreditCard },
   { id: "notifications", label: "Notifications", icon: Bell },
   { id: "ai", label: "AI Provider", icon: Brain },
   { id: "voice", label: "Voice Agent", icon: Mic },
@@ -81,10 +77,16 @@ const SECTIONS: { id: SettingsSection; label: string; icon: LucideIcon }[] = [
   { id: "account", label: "Account", icon: ShieldAlert },
 ];
 
+
 export function SettingsPage() {
   const router = useRouter();
   const queryClient = useQueryClient();
-  const [activeSection, setActiveSection] = useState<SettingsSection>("profile");
+  // ?section=integrations deep-links a tab (the OAuth consent page uses it).
+  const [activeSection, setActiveSection] = useState<SettingsSection>(() => {
+    if (typeof window === "undefined") return "profile";
+    const wanted = new URLSearchParams(window.location.search).get("section");
+    return SECTIONS.find((s) => s.id === wanted)?.id ?? "profile";
+  });
 
   const { data: profile, isLoading: profileLoading } = useProfile();
   const { data: workspace, isLoading: workspaceLoading } = useWorkspace();
@@ -312,17 +314,17 @@ export function SettingsPage() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-5xl p-6">
+    <div className="mx-auto w-full max-w-5xl p-4 md:p-6">
       <PageHeader
         icon={Settings}
         title="Settings"
         description="Manage your profile, workspace, and account."
       />
 
-      <div className="mt-2 flex gap-6">
+      <div className="mt-2 flex flex-col gap-4 md:flex-row md:gap-6">
         {/* Settings sidebar */}
-        <aside className="w-44 shrink-0">
-          <nav className="sticky top-6 flex flex-col gap-0.5">
+        <aside className="-mx-4 shrink-0 md:mx-0 md:w-44">
+          <nav className="flex gap-1 overflow-x-auto px-4 pb-1 [scrollbar-width:none] md:sticky md:top-6 md:flex-col md:gap-0.5 md:overflow-visible md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden">
             {SECTIONS.map((section) => {
               const Icon = section.icon;
               const active = activeSection === section.id;
@@ -332,7 +334,7 @@ export function SettingsPage() {
                   type="button"
                   onClick={() => setActiveSection(section.id)}
                   className={cn(
-                    "flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
+                    "flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-lg px-3 py-2 text-left text-sm font-medium md:w-full transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
                     active
                       ? "bg-accent-muted/60 text-foreground"
                       : "text-secondary hover:bg-surface-hover hover:text-foreground"
@@ -343,7 +345,7 @@ export function SettingsPage() {
                       "size-4 shrink-0 transition-colors duration-150",
                       active ? "text-accent" : "text-secondary"
                     )}
-                    strokeWidth={1.75}
+                    strokeWidth={1.5}
                   />
                   {section.label}
                 </button>
@@ -356,7 +358,7 @@ export function SettingsPage() {
         <div className="min-w-0 flex-1">
           {/* Profile */}
           {activeSection === "profile" && (
-            <section className="rounded-lg border border-default bg-surface p-5">
+            <section className="rounded-lg bg-elevated shadow-card p-5">
               <h2 className="mb-4 text-sm font-semibold">Profile</h2>
 
               <div className="mb-5 flex items-center gap-4">
@@ -376,7 +378,7 @@ export function SettingsPage() {
                     htmlFor="avatar-upload"
                     className="inline-flex cursor-pointer items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-hover"
                   >
-                    <Upload className="size-4" strokeWidth={1.75} />
+                    <Upload className="size-4" strokeWidth={1.5} />
                     {uploading ? "Uploading…" : "Upload avatar"}
                   </Label>
                   <input
@@ -419,7 +421,7 @@ export function SettingsPage() {
 
           {/* Workspace */}
           {activeSection === "workspace" && (
-            <section className="rounded-lg border border-default bg-surface p-5">
+            <section className="rounded-lg bg-elevated shadow-card p-5">
               <h2 className="mb-4 text-sm font-semibold">Workspace</h2>
               <div className="space-y-1.5">
                 <Label htmlFor="workspace-name">Workspace name</Label>
@@ -443,11 +445,6 @@ export function SettingsPage() {
                   The name shown at the top of the sidebar and in invitations.
                   {workspace.role && workspace.role !== "owner" && " Only the workspace owner can rename it."}
                 </p>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  <Button variant="outline" size="sm" asChild>
-                    <Link href="/pricing">Manage plan</Link>
-                  </Button>
-                </div>
               </div>
             </section>
           )}
@@ -456,13 +453,12 @@ export function SettingsPage() {
           {activeSection === "team" && <TeamSection />}
 
           {/* Plan & usage */}
-          {activeSection === "billing" && <BillingSection />}
 
           {/* Notifications */}
           {activeSection === "notifications" && (
-            <section className="rounded-lg border border-default bg-surface p-5">
+            <section className="rounded-lg bg-elevated shadow-card p-5">
               <h2 className="mb-4 flex items-center gap-2 text-sm font-semibold">
-                <Bell className="size-4 text-accent" strokeWidth={1.75} />
+                <Bell className="size-4 text-accent" strokeWidth={1.5} />
                 Notifications
               </h2>
               <div className="space-y-1.5">
@@ -483,7 +479,7 @@ export function SettingsPage() {
                   </Button>
                 </div>
                 <p className="flex items-center gap-1.5 text-xs text-faint">
-                  <Mail className="size-3" strokeWidth={1.75} />
+                  <Mail className="size-3" strokeWidth={1.5} />
                   Task reminders from recurring rules are mirrored here when set.
                 </p>
               </div>
@@ -504,9 +500,9 @@ export function SettingsPage() {
 
           {/* AI Provider */}
           {activeSection === "ai" && (
-            <section className="rounded-lg border border-default bg-surface p-5">
+            <section className="rounded-lg bg-elevated shadow-card p-5">
               <h2 className="mb-4 flex items-center gap-2 text-sm font-semibold">
-                <Brain className="size-4 text-accent" strokeWidth={1.75} />
+                <Brain className="size-4 text-accent" strokeWidth={1.5} />
                 AI Provider
               </h2>
               <div className="space-y-3">
@@ -583,9 +579,9 @@ export function SettingsPage() {
 
           {/* Voice Agent */}
           {activeSection === "voice" && (
-            <section className="rounded-lg border border-default bg-surface p-5 space-y-5">
+            <section className="rounded-lg bg-elevated shadow-card p-5 space-y-5">
               <h2 className="flex items-center gap-2 text-sm font-semibold">
-                <Mic className="size-4 text-accent" strokeWidth={1.75} />
+                <Mic className="size-4 text-accent" strokeWidth={1.5} />
                 Voice Agent — BYOK TTS
               </h2>
               <p className="text-xs text-faint">Configure one or more voice providers. Switch between them live from the floating mic button. Keys stored securely per workspace.</p>
@@ -601,7 +597,7 @@ export function SettingsPage() {
               {voiceRows.length > 0 && (
                 <div className="space-y-2">
                   {voiceRows.map((row) => (
-                    <div key={row.provider} className="flex items-center justify-between rounded-lg border border-border-subtle bg-elevated px-4 py-3">
+                    <div key={row.provider} className="flex items-center justify-between rounded-lg bg-elevated shadow-card px-4 py-3">
                       <div>
                         <p className="text-sm font-medium text-foreground capitalize">{row.provider} {row.isDefault && <span className="ml-1 rounded-full bg-accent/15 px-2 py-0.5 text-[10px] text-accent">default</span>}</p>
                         <p className="text-xs text-faint">Speaker: {row.speaker} · {row.languageCode}</p>
@@ -692,15 +688,16 @@ export function SettingsPage() {
 
           {/* Integrations */}
           {activeSection === "integrations" && (
-            <section className="rounded-lg border border-default bg-surface p-5">
+            <section className="rounded-lg bg-elevated shadow-card p-5">
               <h2 className="mb-4 text-sm font-semibold">Integrations</h2>
               <GitHubSection workspaceId={workspace.id} />
+              <ConnectedApps />
             </section>
           )}
 
           {/* Appearance */}
           {activeSection === "appearance" && (
-            <section className="rounded-lg border border-default bg-surface p-5">
+            <section className="rounded-lg bg-elevated shadow-card p-5">
               <h2 className="mb-4 text-sm font-semibold">Appearance</h2>
               <div className="flex items-center justify-between">
                 <div>
@@ -715,12 +712,12 @@ export function SettingsPage() {
                 >
                   {theme === "dark" ? (
                     <>
-                      <Moon className="size-4" strokeWidth={1.75} />
+                      <Moon className="size-4" strokeWidth={1.5} />
                       Dark
                     </>
                   ) : (
                     <>
-                      <Sun className="size-4" strokeWidth={1.75} />
+                      <Sun className="size-4" strokeWidth={1.5} />
                       Light
                     </>
                   )}
@@ -731,7 +728,7 @@ export function SettingsPage() {
 
           {/* Data */}
           {activeSection === "data" && (
-            <section className="rounded-lg border border-default bg-surface p-5 space-y-6">
+            <section className="rounded-lg bg-elevated shadow-card p-5 space-y-6">
               <h2 className="text-sm font-semibold">Data</h2>
 
               <div className="space-y-3">
@@ -757,7 +754,7 @@ export function SettingsPage() {
                       toast.success(`Exported ${data.length} notes`);
                     }}
                   >
-                    <Download className="size-4" strokeWidth={1.75} />
+                    <Download className="size-4" strokeWidth={1.5} />
                     Export notes (.md)
                   </Button>
                   <Button
@@ -784,7 +781,7 @@ export function SettingsPage() {
                       toast.success(`Exported ${data.length} tasks`);
                     }}
                   >
-                    <Download className="size-4" strokeWidth={1.75} />
+                    <Download className="size-4" strokeWidth={1.5} />
                     Export tasks (.csv)
                   </Button>
                 </div>
@@ -866,11 +863,11 @@ export function SettingsPage() {
 
           {/* Account */}
           {activeSection === "account" && (
-            <section className="rounded-lg border border-default bg-surface p-5">
+            <section className="rounded-lg bg-elevated shadow-card p-5">
               <h2 className="mb-4 text-sm font-semibold">Account</h2>
               <div className="space-y-3">
                 <Button variant="outline" className="w-full" onClick={() => void logout()}>
-                  <LogOut className="size-4" strokeWidth={1.75} />
+                  <LogOut className="size-4" strokeWidth={1.5} />
                   Log out
                 </Button>
 
@@ -880,7 +877,7 @@ export function SettingsPage() {
                       variant="ghost"
                       className="w-full text-danger hover:bg-danger/10 hover:text-danger"
                     >
-                      <ShieldAlert className="size-4" strokeWidth={1.75} />
+                      <ShieldAlert className="size-4" strokeWidth={1.5} />
                       Delete account
                     </Button>
                   </DialogTrigger>

@@ -149,7 +149,6 @@ Everything is opt-in. At minimum you need the Supabase pair for real data.
 | `NEXT_PUBLIC_APP_URL` | Canonical origin for metadata — auto-derived from `VERCEL_URL` if not set |
 | `CRON_SECRET` | Server cron auth — Vercel sends it as `Authorization: Bearer` to `/api/cron/drain` |
 | `SUPABASE_SERVICE_ROLE_KEY` | Server cron drain and GitHub webhook only — never expose to the client |
-| `NEXT_PUBLIC_BILLING_ENFORCED` | Set to `true` to enforce Free/Pro/Team limits. Off by default: the tenancy migration makes `plan` exist, this makes it bind. Inlined at build, so it needs a redeploy |
 
 Never expose `SUPABASE_SERVICE_ROLE_KEY` to the client.
 
@@ -429,13 +428,13 @@ Built by [Kunj Shah](https://kunjshah.in), AI engineer.
 
 ---
 
-## Learn, map and agents
+## Claude connector
 
-EngineerOS also ships a public learning hub and an agent layer. All of it is generated from `src/content/learn`.
-
-- `/learn`: System Design, AI Engineering and a six-module RAG Engineering course with a capstone.
-- `/map`: the prerequisite graph. Progress stays in the browser.
-- `/api/mcp`: a stateless, read-only MCP server (Streamable HTTP, no auth). Tools: `list_tracks`, `list_topics`, `get_topic`, `search_topics`, `learning_path`, `next_topics`, `get_map`.
-- `/api/v1/*`: the same data as REST. Spec at `/openapi.json`. Plain text at `/llms.txt` and `/llms-full.txt`.
+- `/api/mcp/workspace`: an authenticated MCP server over the signed-in user's own workspace (search notes, tasks and decisions; capture notes; create and update tasks). Sign-in is OAuth 2.1 through Supabase Auth. Setup: [docs/claude-connector.md](docs/claude-connector.md).
 
 The rate limiter is in memory per server instance. Put a shared store behind it before relying on it at scale.
+
+---
+Built by [Kunj Shah](https://kunjshah.in), AI engineer in Ahmedabad.
+[See the shipped-project portfolio and 164+ merged PRs (74 public)](https://kunjshah.in/proof-of-work).
+Available for [fixed-scope AI agent projects](https://kunjshah.in/hire-ai-agent-developer).

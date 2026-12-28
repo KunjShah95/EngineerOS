@@ -1,7 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 
 import { requireWorkspace } from "@/lib/supabase/auth";
-import { assertAiQuota, entitlementsFor } from "@/lib/saas/entitlements";
 import { answerWithContext, drainIndexQueue, retrieveWorkspaceDetailed } from "@/lib/ai/rag";
 import { createTrace, finishTrace, recordModel, recordRetrieval } from "@/lib/ai/trace";
 import { saveTrace } from "@/lib/observability/trace-store";
@@ -24,13 +23,7 @@ export async function POST(request: NextRequest) {
 
   const auth = await requireWorkspace();
   if (auth.error) return auth.error;
-  const { supabase, workspace } = auth;
-
-  // Plan check before any write or provider call. Placed here — ahead of thread
-  // creation — so a blocked question doesn't leave an empty thread behind, and
-  // doesn't spend upstream tokens that were already refused.
-  const quotaBlocked = await assertAiQuota(supabase, workspace, entitlementsFor(workspace));
-  if (quotaBlocked) return quotaBlocked;
+  const { supabase, workspace, user } = auth;
 
   // Resolve or create the thread.
   let threadId = body.thread_id ?? null;
@@ -99,8 +92,8 @@ export async function POST(request: NextRequest) {
         strategy = retrieval.strategy;
       }
       recordRetrieval(trace, { strategy, k: chunks.length, docIds: chunks.map((c) => c.source.entity_id) });
-       const result = await answerWithContext(question, chunks, history, localFallback ?? undefined);
-       recordModel(trace, { provider: result.local ? "local" : "remote", model: result.model });
+      const result = await answerWithContext(question, chunks, history, localFallback ?? undefined);
+      recordModel(trace, { provider: result.local ? "local" : "remote", model: result.model });
 
       // Persist the assistant reply; a DB hiccup here shouldn't discard the
       // answer, so surface it with a warning flag instead of failing.
@@ -112,8 +105,8 @@ export async function POST(request: NextRequest) {
         model: result.model,
       });
 
-      saveTrace(trace);
       finishTrace(trace);
+      saveTrace(trace, { userId: user.id, workspaceId: workspace.id });
       return NextResponse.json({
         thread_id: threadId,
         ...result,

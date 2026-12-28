@@ -155,9 +155,9 @@ function TaskRow({
         className="shrink-0 text-secondary transition-colors hover:text-foreground"
       >
         {isDone ? (
-          <CheckCircle2 className="size-4 text-success" strokeWidth={1.75} />
+          <CheckCircle2 className="size-4 text-success" strokeWidth={1.5} />
         ) : (
-          <Circle className="size-4" strokeWidth={1.75} />
+          <Circle className="size-4" strokeWidth={1.5} />
         )}
       </button>
 
@@ -188,7 +188,7 @@ function TaskRow({
 
         {task.estimate != null && (
           <span className="hidden items-center gap-1 md:inline-flex">
-            <Timer className="size-3.5" strokeWidth={1.75} />
+            <Timer className="size-3.5" strokeWidth={1.5} />
             {task.estimate}h
           </span>
         )}
@@ -198,14 +198,14 @@ function TaskRow({
             className="inline-flex items-center gap-1 text-warning"
             title="Blocked by an open dependency"
           >
-            <GitBranch className="size-3.5" strokeWidth={1.75} />
+            <GitBranch className="size-3.5" strokeWidth={1.5} />
             Blocked
           </span>
         )}
 
         {task.due_date && (
           <span className={cn("inline-flex items-center gap-1", isOverdue && "text-danger font-medium")}>
-            <CalendarDays className="size-3.5" strokeWidth={1.75} />
+            <CalendarDays className="size-3.5" strokeWidth={1.5} />
             {task.due_date}
             {isOverdue && <Badge variant="destructive" className="ml-1 px-1 py-0 text-[10px]">Overdue</Badge>}
           </span>

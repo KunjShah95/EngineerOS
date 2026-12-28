@@ -170,7 +170,7 @@ export function ProjectPage({ projectId }: { projectId: string }) {
           href="/projects"
           className="inline-flex items-center gap-1.5 text-sm text-secondary transition-colors hover:text-foreground"
         >
-          <ArrowLeft className="size-4" strokeWidth={1.75} />
+          <ArrowLeft className="size-4" strokeWidth={1.5} />
           Projects
         </Link>
       </div>
@@ -205,7 +205,7 @@ export function ProjectPage({ projectId }: { projectId: string }) {
             project={activeProject}
             trigger={
               <Button variant="ghost" size="icon" aria-label="Edit project">
-                <Pencil className="size-4" strokeWidth={1.75} />
+                <Pencil className="size-4" strokeWidth={1.5} />
               </Button>
             }
           />
@@ -213,7 +213,7 @@ export function ProjectPage({ projectId }: { projectId: string }) {
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" size="icon" aria-label="Project actions">
-                <MoreHorizontal className="size-4" strokeWidth={1.75} />
+                <MoreHorizontal className="size-4" strokeWidth={1.5} />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
@@ -290,10 +290,10 @@ export function ProjectPage({ projectId }: { projectId: string }) {
                 <Link
                   key={note.id}
                   href={`/notes/${note.id}`}
-                  className="flex items-center justify-between rounded-md border border-default bg-surface px-4 py-3 text-sm transition-colors duration-150 hover:bg-surface-hover"
+                  className="flex items-center justify-between rounded-md bg-elevated shadow-card px-4 py-3 text-sm transition-colors duration-150 hover:bg-surface-hover"
                 >
                   <div className="flex min-w-0 items-center gap-3">
-                    <FileText className="size-4 shrink-0 text-secondary" strokeWidth={1.75} />
+                    <FileText className="size-4 shrink-0 text-secondary" strokeWidth={1.5} />
                     <span className="truncate font-medium">{note.title}</span>
                     {note.pinned ? (
                       <Badge variant="outline" className="border-transparent bg-accent-muted text-accent">
@@ -319,7 +319,7 @@ export function ProjectPage({ projectId }: { projectId: string }) {
               href={`/tasks?project=${projectId}`}
               className="inline-flex items-center gap-1.5 text-sm font-medium text-accent transition-colors hover:text-accent-hover"
             >
-              <Link2 className="size-4" strokeWidth={1.75} />
+              <Link2 className="size-4" strokeWidth={1.5} />
               Open on board
             </Link>
           </div>
@@ -335,7 +335,7 @@ export function ProjectPage({ projectId }: { projectId: string }) {
                 <Link
                   key={task.id}
                   href={`/tasks?task=${task.id}`}
-                  className="flex items-center justify-between rounded-md border border-default bg-surface px-4 py-3 text-sm transition-colors duration-150 hover:bg-surface-hover"
+                  className="flex items-center justify-between rounded-md bg-elevated shadow-card px-4 py-3 text-sm transition-colors duration-150 hover:bg-surface-hover"
                 >
                   <div className="flex min-w-0 items-center gap-3">
                     <span
@@ -372,7 +372,7 @@ export function ProjectPage({ projectId }: { projectId: string }) {
               {logsByDate.length} {logsByDate.length === 1 ? "day" : "days"} logged
             </p>
             <Button size="sm" onClick={() => void newLog()} disabled={createNote.isPending}>
-              <FilePlus2 className="size-4" strokeWidth={1.75} />
+              <FilePlus2 className="size-4" strokeWidth={1.5} />
               New log
             </Button>
           </div>
@@ -400,7 +400,7 @@ export function ProjectPage({ projectId }: { projectId: string }) {
                       <Link
                         key={note.id}
                         href={`/notes/${note.id}`}
-                        className="flex items-center justify-between rounded-md border border-default bg-surface px-4 py-3 text-sm transition-colors duration-150 hover:bg-surface-hover"
+                        className="flex items-center justify-between rounded-md bg-elevated shadow-card px-4 py-3 text-sm transition-colors duration-150 hover:bg-surface-hover"
                       >
                         <span className="truncate font-medium">{note.title}</span>
                         <span className="ml-4 shrink-0 text-xs text-faint">
@@ -420,7 +420,7 @@ export function ProjectPage({ projectId }: { projectId: string }) {
           <div className="space-y-8">
             <section>
               <h3 className="mb-3 flex items-center gap-1.5 text-sm font-medium text-secondary">
-                <Bookmark className="size-4" strokeWidth={1.75} />
+                <Bookmark className="size-4" strokeWidth={1.5} />
                 Bookmarks
                 <span className="text-xs text-faint">({bookmarks?.length ?? 0})</span>
               </h3>
@@ -437,9 +437,9 @@ export function ProjectPage({ projectId }: { projectId: string }) {
                   {(bookmarks ?? []).map((b) => (
                     <div
                       key={b.id}
-                      className="flex items-center gap-3 rounded-md border border-default bg-surface px-4 py-2.5 text-sm transition-colors hover:bg-surface-hover"
+                      className="flex items-center gap-3 rounded-md bg-elevated shadow-card px-4 py-2.5 text-sm transition-colors hover:bg-surface-hover"
                     >
-                      <Bookmark className="size-4 shrink-0 text-secondary" strokeWidth={1.75} />
+                      <Bookmark className="size-4 shrink-0 text-secondary" strokeWidth={1.5} />
                       <span className="min-w-0 flex-1 truncate">{b.title}</span>
                       {b.metadata?.url ? (
                         <a
@@ -449,7 +449,7 @@ export function ProjectPage({ projectId }: { projectId: string }) {
                           className="shrink-0 inline-flex items-center gap-1 text-xs font-medium text-accent transition-colors hover:text-accent-hover"
                         >
                           Open
-                          <ExternalLink className="size-3" strokeWidth={1.75} />
+                          <ExternalLink className="size-3" strokeWidth={1.5} />
                         </a>
                       ) : null}
                     </div>
@@ -460,7 +460,7 @@ export function ProjectPage({ projectId }: { projectId: string }) {
 
             <section>
               <h3 className="mb-3 flex items-center gap-1.5 text-sm font-medium text-secondary">
-                <FileText className="size-4" strokeWidth={1.75} />
+                <FileText className="size-4" strokeWidth={1.5} />
                 PDFs
                 <span className="text-xs text-faint">({pdfs?.length ?? 0})</span>
               </h3>
@@ -477,9 +477,9 @@ export function ProjectPage({ projectId }: { projectId: string }) {
                     <Link
                       key={pdf.id}
                       href="/pdf-chat"
-                      className="flex items-center gap-3 rounded-md border border-default bg-surface px-4 py-2.5 text-sm transition-colors hover:bg-surface-hover"
+                      className="flex items-center gap-3 rounded-md bg-elevated shadow-card px-4 py-2.5 text-sm transition-colors hover:bg-surface-hover"
                     >
-                      <FileText className="size-4 shrink-0 text-secondary" strokeWidth={1.75} />
+                      <FileText className="size-4 shrink-0 text-secondary" strokeWidth={1.5} />
                       <span className="min-w-0 flex-1 truncate">{pdf.title}</span>
                       <span className="shrink-0 text-xs text-faint">{pdf.char_count.toLocaleString()} chars</span>
                     </Link>
@@ -533,9 +533,9 @@ export function ProjectPage({ projectId }: { projectId: string }) {
                 return (
                   <div
                     key={row.id}
-                    className="flex items-center gap-3 rounded-md border border-default bg-surface px-4 py-2.5 text-sm transition-colors hover:bg-surface-hover"
+                    className="flex items-center gap-3 rounded-md bg-elevated shadow-card px-4 py-2.5 text-sm transition-colors hover:bg-surface-hover"
                   >
-                    <Icon className="size-4 shrink-0 text-secondary" strokeWidth={1.75} />
+                    <Icon className="size-4 shrink-0 text-secondary" strokeWidth={1.5} />
                     <div className="min-w-0 flex-1 truncate">
                       <Link
                         href={`/tasks?task=${row.task.id}`}
@@ -569,9 +569,9 @@ function StatCard({
   icon: typeof FileText;
 }) {
   return (
-    <div className="rounded-lg border border-default bg-surface p-4">
+    <div className="rounded-lg bg-elevated shadow-card p-4">
       <div className="flex items-center gap-2 text-xs font-medium tracking-wide text-secondary uppercase">
-        <Icon className="size-4" strokeWidth={1.75} />
+        <Icon className="size-4" strokeWidth={1.5} />
         {label}
       </div>
       <p className="mt-2 text-2xl font-semibold">{value}</p>

@@ -217,7 +217,7 @@ export function KanbanBoard({ workspaceId, filters, onOpenTask, onAddTask }: Kan
         {TASK_STATUS_META.map((s) => (
           <div
             key={s.value}
-            className="h-40 w-72 shrink-0 animate-pulse rounded-lg border border-border-subtle bg-surface"
+            className="h-40 w-72 shrink-0 animate-pulse rounded-lg bg-elevated shadow-card"
           />
         ))}
       </div>

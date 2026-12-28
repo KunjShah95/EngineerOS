@@ -1,10 +1,15 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
+import { safeNextPath } from "@/lib/next-path";
 import { isSupabaseConfigured, supabaseAnonKey, supabaseUrl } from "@/lib/supabase/config";
 
 const PROTECTED_PREFIXES = [
   "/dashboard",
+  "/today",
+  "/inbox",
+  "/areas",
+  "/review",
   "/projects",
   "/notes",
   "/tasks",
@@ -17,6 +22,9 @@ const PROTECTED_PREFIXES = [
   "/pdf-chat",
   "/voice",
   "/settings",
+  "/observability",
+  // OAuth consent for the Claude connector: sign in first, then come back.
+  "/oauth",
 ];
 
 const AUTH_ROUTES = ["/login", "/register"];
@@ -67,14 +75,17 @@ export async function updateSession(request: NextRequest) {
   if (!user && isProtected && !AUTH_ROUTES.includes(pathname)) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";
-    url.searchParams.set("next", pathname);
+    // Keep the query: the OAuth consent page needs its authorization_id back.
+    url.search = "";
+    url.searchParams.set("next", pathname + request.nextUrl.search);
     return NextResponse.redirect(url);
   }
 
   if (user && AUTH_ROUTES.includes(pathname)) {
-    const url = request.nextUrl.clone();
-    url.pathname = "/dashboard";
-    return NextResponse.redirect(url);
+    // Already signed in: go where the link was headed (a plan picked on the
+    // pricing page, an invite), or Today.
+    const next = safeNextPath(request.nextUrl.searchParams.get("next"));
+    return NextResponse.redirect(new URL(next, request.url));
   }
 
   return supabaseResponse;

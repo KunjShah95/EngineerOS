@@ -175,7 +175,7 @@ export default function BuildingASecondBrainGuide() {
             href="/"
             className="inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.08em] text-faint uppercase transition-colors hover:text-foreground"
           >
-            <ArrowLeft className="size-3" strokeWidth={1.75} />
+            <ArrowLeft className="size-3" strokeWidth={1.5} />
             Home
           </Link>
 
@@ -399,7 +399,7 @@ export default function BuildingASecondBrainGuide() {
             </div>
 
             {/* CTA */}
-            <section className="mt-16 rounded-xl border border-border-subtle bg-surface p-8 text-center">
+            <section className="mt-16 rounded-xl bg-elevated shadow-card p-8 text-center">
               <h2 className="font-serif-display text-2xl leading-snug tracking-[-0.015em] text-foreground">
                 Stop re-deriving what you already knew.
               </h2>
@@ -411,7 +411,7 @@ export default function BuildingASecondBrainGuide() {
                 <Link href="/register">
                   <Button size="lg">
                     Create a workspace
-                    <ArrowRight className="size-4" strokeWidth={1.75} />
+                    <ArrowRight className="size-4" strokeWidth={1.5} />
                   </Button>
                 </Link>
               </div>

@@ -19,11 +19,11 @@ const Toaster = ({ ...props }: ToasterProps) => {
       theme={theme}
       className="toaster group"
       icons={{
-        success: <CircleCheckIcon className="size-4" strokeWidth={1.75} />,
-        info: <InfoIcon className="size-4" strokeWidth={1.75} />,
-        warning: <TriangleAlertIcon className="size-4" strokeWidth={1.75} />,
-        error: <OctagonXIcon className="size-4" strokeWidth={1.75} />,
-        loading: <Loader2Icon className="size-4 animate-spin" strokeWidth={1.75} />,
+        success: <CircleCheckIcon className="size-4" strokeWidth={1.5} />,
+        info: <InfoIcon className="size-4" strokeWidth={1.5} />,
+        warning: <TriangleAlertIcon className="size-4" strokeWidth={1.5} />,
+        error: <OctagonXIcon className="size-4" strokeWidth={1.5} />,
+        loading: <Loader2Icon className="size-4 animate-spin" strokeWidth={1.5} />,
       }}
       style={
         {

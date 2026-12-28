@@ -2,10 +2,9 @@ Sitemap: https://engineeros-delta.vercel.app/sitemap.xml
 
 User-agent: *
 Allow: /
-Allow: /api/mcp
-Allow: /api/v1/
 Disallow: /api/
 Disallow: /_next/
+Disallow: /oauth/
 Disallow: /api/ai/
 Disallow: /api/auth/
 Disallow: /api/automation/
@@ -39,4 +38,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-# Public, read-only agent layer: /api/mcp (MCP) and /api/v1 (REST). See /connect and /openapi.json
+# The Claude connector (/api/mcp/workspace) needs sign-in. See /connect.

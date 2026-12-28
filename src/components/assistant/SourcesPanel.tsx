@@ -97,7 +97,7 @@ function SourceRow({ source }: { source: ChatSource }) {
         )}
         {source.as_of && (
           <span className="figure-mono inline-flex items-center gap-1 text-[10px] text-signal">
-            <CalendarClock className="size-3" strokeWidth={1.75} />
+            <CalendarClock className="size-3" strokeWidth={1.5} />
             {formatAsOf(source.as_of)}
           </span>
         )}
@@ -111,7 +111,7 @@ function SourceRow({ source }: { source: ChatSource }) {
 
       {changed && (
         <p className="mt-1.5 flex items-start gap-1.5 text-[11px] text-warning">
-          <History className="mt-px size-3 shrink-0" strokeWidth={1.75} />
+          <History className="mt-px size-3 shrink-0" strokeWidth={1.5} />
           <span>
             Edited since{source.as_of ? ` ${formatAsOf(source.as_of)}` : ""}
             {source.diff_summary ? ` — ${source.diff_summary}` : ""}

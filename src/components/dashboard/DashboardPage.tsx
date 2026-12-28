@@ -159,7 +159,7 @@ export function DashboardPage() {
     <motion.div
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      className="mx-auto w-full max-w-6xl space-y-8 p-6"
+      className="mx-auto w-full max-w-6xl space-y-8 p-6 md:p-8"
     >
       <PageHeader
         icon={LayoutDashboard}
@@ -172,11 +172,11 @@ export function DashboardPage() {
             type="button"
             aria-label="Quick capture"
             onClick={() => setQuickCaptureOpen(true)}
-            className="group flex w-full max-w-md items-center gap-2 rounded-lg border border-default bg-surface px-3 py-2 text-sm text-secondary transition-colors duration-150 hover:border-border-subtle hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+            className="group flex w-full max-w-md items-center gap-2 rounded-lg bg-elevated shadow-card px-3 py-2 text-sm text-secondary transition-colors duration-150 hover:border-border-subtle hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
           >
-            <Zap className="size-4 shrink-0 text-accent" strokeWidth={1.75} />
+            <Zap className="size-4 shrink-0 text-accent" strokeWidth={1.5} />
             <span className="flex-1 text-left">Quick capture something…</span>
-            <Plus className="size-4 opacity-0 transition-opacity group-hover:opacity-100" strokeWidth={1.75} />
+            <Plus className="size-4 opacity-0 transition-opacity group-hover:opacity-100" strokeWidth={1.5} />
           </motion.button>
         }
       />
@@ -203,7 +203,7 @@ export function DashboardPage() {
               disabled={seedSample.isPending}
               className="label-mono inline-flex shrink-0 items-center gap-1.5 border border-accent/40 bg-accent-muted px-2.5 py-1.5 text-accent transition-colors hover:border-accent/70 disabled:opacity-50"
             >
-              <Zap className="size-3" strokeWidth={1.75} />
+              <Zap className="size-3" strokeWidth={1.5} />
               {seedSample.isPending ? "loading…" : "explore with sample data"}
             </button>
           </div>
@@ -225,38 +225,33 @@ export function DashboardPage() {
               icon={CheckCircle2}
               label="Done today"
               value={`${doneToday}/${todayTasks?.length ?? 0}`}
-              tone="text-success"
             />
             <StatCard
               icon={ListTodo}
               label="Due today"
               value={openTasks.length}
-              tone="text-accent"
             />
             <StatCard
               icon={Bell}
               label="Reminders"
               value={unreadReminders.length}
-              tone="text-warning"
             />
             <StatCard
               icon={FolderKanban}
               label="Projects"
               value={projects?.length ?? 0}
-              tone="text-info"
             />
             <StatCard
               icon={Flame}
               label="Streak"
               value={streak === 0 ? "—" : `${streak}d`}
-              tone="text-orange-500"
             />
           </section>
 
           {/* Weekly summary */}
           <section aria-label="Weekly summary">
-            <div className="flex items-center gap-4 rounded-lg border border-default bg-surface px-5 py-3">
-              <TrendingUp className="size-5 shrink-0 text-accent" strokeWidth={1.75} />
+            <div className="flex items-center gap-4 rounded-lg bg-elevated shadow-card px-5 py-3">
+              <TrendingUp className="size-5 shrink-0 text-accent" strokeWidth={1.5} />
               <div className="flex flex-1 flex-wrap items-center gap-x-6 gap-y-1 text-sm">
                 <span>
                   <span className="font-semibold text-foreground">{thisWeekDone}</span>
@@ -306,7 +301,7 @@ export function DashboardPage() {
                     key={r.id}
                     className="flex items-center gap-3 rounded-md border border-accent/30 bg-accent-muted/40 px-3 py-2.5 text-sm"
                   >
-                    <Bell className="size-4 shrink-0 text-accent" strokeWidth={1.75} />
+                    <Bell className="size-4 shrink-0 text-accent" strokeWidth={1.5} />
                     <Link
                       href={r.task_id ? `/tasks?task=${r.task_id}` : "/tasks"}
                       className="min-w-0 flex-1 truncate text-foreground transition-colors hover:text-accent"
@@ -322,7 +317,7 @@ export function DashboardPage() {
                       aria-label="Mark reminder read"
                       className="shrink-0 rounded p-1 text-faint transition-colors hover:bg-surface-hover hover:text-accent"
                     >
-                      <Check className="size-3.5" strokeWidth={1.75} />
+                      <Check className="size-3.5" strokeWidth={1.5} />
                     </button>
                   </div>
                 ))}
@@ -345,7 +340,7 @@ export function DashboardPage() {
                   <motion.div key={task.id} whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
                     <Link
                       href={`/tasks?task=${task.id}`}
-                      className="block rounded-lg border border-default bg-surface p-4 transition-colors duration-150 hover:bg-surface-hover"
+                      className="block rounded-lg bg-elevated shadow-card p-4 transition-colors duration-150 hover:bg-surface-hover"
                     >
                       <div className="mb-2 flex items-center justify-between">
                         <PriorityBadge priority={task.priority} />
@@ -403,12 +398,12 @@ export function DashboardPage() {
                     <motion.div key={note.id} whileHover={{ scale: 1.01 }} whileTap={{ scale: 0.99 }}>
                       <Link
                         href={`/notes/${note.id}`}
-                        className="flex items-center gap-3 rounded-md border border-default bg-surface px-3 py-2.5 text-sm transition-colors duration-150 hover:bg-surface-hover"
+                        className="flex items-center gap-3 rounded-md bg-elevated shadow-card px-3 py-2.5 text-sm transition-colors duration-150 hover:bg-surface-hover"
                       >
                         {note.pinned ? (
-                          <Pin className="size-4 shrink-0 text-accent" strokeWidth={1.75} />
+                          <Pin className="size-4 shrink-0 text-accent" strokeWidth={1.5} />
                         ) : (
-                          <FileText className="size-4 shrink-0 text-secondary" strokeWidth={1.75} />
+                          <FileText className="size-4 shrink-0 text-secondary" strokeWidth={1.5} />
                         )}
                         <span className="min-w-0 flex-1 truncate">{note.title}</span>
                         <span className="shrink-0 text-xs text-faint">
@@ -442,7 +437,7 @@ export function DashboardPage() {
                     <motion.div key={project.id} whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
                       <Link
                         href={`/projects/${project.id}`}
-                        className="block rounded-lg border border-default bg-surface p-4 transition-colors duration-150 hover:bg-surface-hover"
+                        className="block rounded-lg bg-elevated shadow-card p-4 transition-colors duration-150 hover:bg-surface-hover"
                       >
                         <div className="mb-2 flex items-center gap-2">
                           <span
@@ -484,7 +479,7 @@ export function DashboardPage() {
                 action={{ label: "Write today’s journal", href: "/daily" }}
               />
             ) : (
-              <div className="overflow-hidden rounded-lg border border-default">
+              <div className="overflow-hidden rounded-xl bg-elevated shadow-card">
                 {activity.map((item, i) => (
                   <motion.div
                     key={item.id}
@@ -496,9 +491,9 @@ export function DashboardPage() {
                   >
                     <Link href={item.href} className="flex w-full items-center gap-3">
                       {item.kind === "task" ? (
-                        <CheckCircle2 className="size-4 shrink-0 text-accent" strokeWidth={1.75} />
+                        <CheckCircle2 className="size-4 shrink-0 text-accent" strokeWidth={1.5} />
                       ) : (
-                        <FileText className="size-4 shrink-0 text-secondary" strokeWidth={1.75} />
+                        <FileText className="size-4 shrink-0 text-secondary" strokeWidth={1.5} />
                       )}
                       <span className="min-w-0 flex-1 truncate">{item.title}</span>
                       <span className="shrink-0 text-xs text-faint">
@@ -520,14 +515,14 @@ export function DashboardPage() {
 function SectionHeading({ title, href }: { title: string; href?: string }) {
   return (
     <div className="mb-3 flex items-center justify-between">
-      <h2 className="text-sm font-semibold tracking-tight text-foreground">{title}</h2>
+      <h2 className="text-sm font-medium tracking-tight text-foreground">{title}</h2>
       {href ? (
         <Link
           href={href}
           className="inline-flex items-center gap-1 text-xs font-medium text-accent transition-colors hover:text-accent-hover"
         >
           View all
-          <ArrowRight className="size-3" strokeWidth={1.75} />
+          <ArrowRight className="size-3" strokeWidth={1.5} />
         </Link>
       ) : null}
     </div>
@@ -538,23 +533,21 @@ function StatCard({
   icon: Icon,
   label,
   value,
-  tone,
 }: {
   icon: typeof CheckCircle2;
   label: string;
   value: string | number;
-  tone: string;
 }) {
   return (
-    <div className="group rounded-xl border border-default bg-surface p-4 shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/30 hover:shadow-elevated">
+    <div className="group rounded-xl bg-elevated p-4 shadow-card transition-shadow duration-200 hover:shadow-elevated">
       <div className="flex items-center justify-between gap-2">
         <p className="text-xs font-medium text-secondary">{label}</p>
         <Icon
-          className={cn("size-4 shrink-0 transition-transform duration-200 group-hover:scale-110", tone)}
-          strokeWidth={1.75}
+          className="size-4 shrink-0 text-faint transition-colors duration-200 group-hover:text-accent"
+          strokeWidth={1.5}
         />
       </div>
-      <p className="mt-2 text-2xl font-semibold tracking-tight text-foreground tabular-nums">
+      <p className="mt-3 font-serif-display text-3xl leading-none tracking-tight text-foreground tabular-nums">
         {value}
       </p>
     </div>
@@ -575,7 +568,7 @@ function EmptyCard({
   return (
     <div className="flex flex-wrap items-center gap-4 rounded-lg border border-dashed border-border-subtle bg-surface/50 px-4 py-6">
       <div className="rounded-md bg-accent-muted p-2.5">
-        <Icon className="size-5 text-accent" strokeWidth={1.75} />
+        <Icon className="size-5 text-accent" strokeWidth={1.5} />
       </div>
       <div className="min-w-0 flex-1">
         <p className="text-sm font-medium">{title}</p>
@@ -610,7 +603,7 @@ function TaskRow({ task, overdue }: { task: TaskWithProject; overdue?: boolean }
   return (
     <Link
       href={`/tasks?task=${task.id}`}
-      className="flex items-center gap-3 rounded-md border border-default bg-surface px-3 py-2.5 text-sm transition-colors duration-150 hover:bg-surface-hover"
+      className="flex items-center gap-3 rounded-md bg-elevated shadow-card px-3 py-2.5 text-sm transition-colors duration-150 hover:bg-surface-hover"
     >
       <span
         className="size-2.5 shrink-0 rounded-full"

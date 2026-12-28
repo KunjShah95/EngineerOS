@@ -156,12 +156,12 @@ export function GettingStarted() {
       aria-label="Get started"
       initial={reducedMotion ? false : { opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      className="rounded-xl border border-default bg-surface p-5"
+      className="rounded-xl bg-elevated shadow-card p-5"
     >
       <div className="mb-4 flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="flex items-center gap-2 text-sm font-semibold text-foreground">
-            <Sparkles className="size-4 shrink-0 text-accent" strokeWidth={1.75} />
+            <Sparkles className="size-4 shrink-0 text-accent" strokeWidth={1.5} />
             Let&apos;s set up your workspace
           </p>
           <p className="mt-1 text-sm text-secondary">
@@ -174,7 +174,7 @@ export function GettingStarted() {
           aria-label="Dismiss the getting-started list"
           className="shrink-0 rounded-md p-1.5 text-faint transition-colors hover:bg-surface-hover hover:text-foreground"
         >
-          <X className="size-4" strokeWidth={1.75} />
+          <X className="size-4" strokeWidth={1.5} />
         </button>
       </div>
 
@@ -256,7 +256,7 @@ export function GettingStarted() {
             disabled={seedSample.isPending}
             className="label-mono inline-flex items-center gap-1.5 text-accent transition-colors hover:text-accent-hover disabled:opacity-50"
           >
-            <Sparkles className="size-3" strokeWidth={1.75} />
+            <Sparkles className="size-3" strokeWidth={1.5} />
             {seedSample.isPending ? "loading sample data…" : "explore with sample data"}
           </button>
         )}

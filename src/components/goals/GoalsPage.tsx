@@ -11,6 +11,7 @@ import { PageHeader } from "@/components/shell/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useCreateGoal, useDeleteGoal, useGoals, useUpdateGoal } from "@/hooks/useGoals";
 import { useWorkspace } from "@/hooks/useWorkspace";
+import { AreaChip } from "@/components/life/AreaChip";
 import { cn } from "@/lib/utils";
 import type { Goal, GoalStatus } from "@/types/database";
 
@@ -56,13 +57,13 @@ export function GoalsPage() {
         className="mb-6"
         actions={
           <Button size="sm" onClick={() => setAdding(true)}>
-            <Plus className="size-4" strokeWidth={1.75} /> New Goal
+            <Plus className="size-4" strokeWidth={1.5} /> New Goal
           </Button>
         }
       />
 
       {adding && (
-        <div className="mb-6 space-y-3 rounded-xl border border-default bg-surface p-4">
+        <div className="mb-6 space-y-3 rounded-xl bg-elevated shadow-card p-4">
           <div className="space-y-1.5">
             <Label>Title</Label>
             <Input autoFocus placeholder="What do you want to achieve?" value={form.title}
@@ -135,11 +136,14 @@ function GoalCard({ goal, updateGoal, deleteGoal }: {
     : null;
 
   return (
-    <div className={cn("rounded-xl border border-default bg-surface p-4", goal.status !== "active" && "opacity-60")}>
+    <div className={cn("rounded-xl bg-elevated shadow-card p-4", goal.status !== "active" && "opacity-60")}>
       <div className="mb-2 flex items-start justify-between gap-2">
         <div className="min-w-0">
           <p className={cn("font-medium", STATUS_COLORS[goal.status])}>{goal.title}</p>
-          {goal.due_date && <p className="text-xs text-faint">Due {goal.due_date}</p>}
+          <div className="mt-1 flex flex-wrap items-center gap-2">
+            <AreaChip workspaceId={goal.workspace_id} table="goals" id={goal.id} areaId={goal.area_id} />
+            {goal.due_date && <p className="text-xs text-faint">Due {goal.due_date}</p>}
+          </div>
         </div>
         <div className="flex shrink-0 items-center gap-1">
           {goal.status === "active" && (
@@ -150,7 +154,7 @@ function GoalCard({ goal, updateGoal, deleteGoal }: {
           )}
           <button type="button" onClick={async () => { await deleteGoal.mutateAsync(goal.id); toast.success("Goal removed"); }}
             className="rounded p-1 text-faint hover:text-danger" aria-label="Delete">
-            <Trash2 className="size-3.5" strokeWidth={1.75} />
+            <Trash2 className="size-3.5" strokeWidth={1.5} />
           </button>
         </div>
       </div>

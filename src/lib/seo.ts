@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { SITE_URL } from "@/content/learn";
+import { SITE_URL } from "@/lib/site";
 
 export function pageMeta(opts: { title: string; description: string; path: string }): Metadata {
   const url = `${SITE_URL}${opts.path}`;

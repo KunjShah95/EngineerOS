@@ -1,9 +1,14 @@
 import { NextResponse } from "next/server";
 
 import { listTraces } from "@/lib/observability/trace-store";
+import { requireWorkspace } from "@/lib/supabase/auth";
 
 export async function GET() {
-  const traces = listTraces(50).map((t) => ({
+  const auth = await requireWorkspace();
+  if (auth.error) return auth.error;
+  const owner = { userId: auth.user.id, workspaceId: auth.workspace.id };
+
+  const traces = listTraces(owner, 50).map((t) => ({
     id: t.id,
     question: t.question,
     startedAt: t.startedAt,

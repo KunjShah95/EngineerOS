@@ -135,7 +135,7 @@ export default async function BlogPost({
             href="/blog"
             className="inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.08em] text-faint uppercase transition-colors hover:text-foreground"
           >
-            <ArrowLeft className="size-3" strokeWidth={1.75} />
+            <ArrowLeft className="size-3" strokeWidth={1.5} />
             All writing
           </Link>
 
@@ -205,7 +205,7 @@ export default async function BlogPost({
               </h2>
               <div className="mt-8 space-y-6">
                 {post.faq.map((item, i) => (
-                  <details key={i} className="group rounded-lg border border-border-subtle bg-surface p-5">
+                  <details key={i} className="group rounded-lg bg-elevated shadow-card p-5">
                     <summary className="cursor-pointer font-serif-display text-[15px] font-medium leading-snug text-foreground transition-colors group-hover:text-[color:var(--hero-mint)]">
                       {item.question}
                     </summary>
@@ -240,7 +240,7 @@ export default async function BlogPost({
             </div>
           </section>
 
-          <section className="mt-16 rounded-xl border border-border-subtle bg-surface p-8 text-center">
+          <section className="mt-16 rounded-xl bg-elevated shadow-card p-8 text-center">
             <h2 className="font-serif-display text-2xl leading-snug tracking-[-0.015em] text-foreground">
               Stop re-deriving what you already knew.
             </h2>
@@ -252,7 +252,7 @@ export default async function BlogPost({
               <Link href="/register">
                 <Button size="lg">
                   Create a workspace
-                  <ArrowRight className="size-4" strokeWidth={1.75} />
+                  <ArrowRight className="size-4" strokeWidth={1.5} />
                 </Button>
               </Link>
             </div>

@@ -1,50 +1,34 @@
-export const LANDING_FAQS = [
+/**
+ * FAQ copy, shared by the accordion and the FAQPage JSON-LD so the two can't
+ * drift. Ordered by the objection a visitor has first.
+ */
+export const FAQS = [
   {
-    q: "What is EngineerOS?",
-    a: "An AI-native workspace that combines notes, tasks, projects, daily entries, and decisions in one connected system. Semantic search, a knowledge graph, and an assistant that cites the note behind each answer — running on your own Supabase project.",
+    q: "What does EngineerOS actually do?",
+    a: "It is a workspace for engineering work: notes, tasks, projects and daily notes that link to each other. On top of that it captures decisions. Merged PRs and pasted chat threads become decision records, related decisions show up while you write a new task, and you can ask questions about your work and get answers that cite the exact note, PR or task.",
   },
   {
-    q: "What is an AI-native workspace?",
-    a: "One built with AI as a core feature rather than an add-on. Every note, task, and daily entry is indexed for retrieval, and the assistant can answer questions about your workspace with citations back to the source. When no API key is configured, keyword search and extractive answers keep the workspace useful.",
+    q: "How is this different from Notion or Obsidian with an AI plugin?",
+    a: "Those store documents. EngineerOS stores decisions as structured records (decision, context, rejected alternatives, trade-offs, when to revisit), links them to the tasks and PRs they came from, and flags when a newer decision contradicts an older one. Every assistant answer shows its retrieved sources and scores, and you can ask what your notes said on a past date.",
   },
   {
-    q: "How does search work?",
-    a: "Every object is indexed for hybrid retrieval: keyword scoring for exact terms, embeddings for meaning when a provider is configured, and fusion with reranking. With no API key, keyword search remains the default. The ranking can be inspected, and the measured floors are checked into the repo.",
-  },
-  {
-    q: "Can I see why an answer said what it said?",
-    a: "Yes. Every answer opens into a source panel showing which passages were retrieved, whether each came from keyword or semantic ranking, its score, and the exact chunk quoted. Notes edited since a pinned date show what changed. The assistant names what it could not reconstruct instead of paraphrasing around it.",
-  },
-  {
-    q: "Can I ask what I believed on a past date?",
-    a: "Yes. Pin a question to any date and the assistant answers from your notes as they existed then, reconstructing historical bodies from stored versions. Where a note changed after that date, the citation says so. It will not answer a question about the past using today's text.",
-  },
-  {
-    q: "Is EngineerOS free?",
-    a: "Free to start with no credit card. Your data lives in your own Supabase project, and paid plans only apply when billing is configured. See the pricing page for the current details.",
-  },
-  {
-    q: "How does the knowledge graph work?",
-    a: "Wikilinks in notes resolve to backlinks, tasks attach to projects, and decisions cite the note they came from. The graph is built from those relationships, so it reflects work you already did rather than a separate diagram to maintain.",
-  },
-  {
-    q: "Can I automate repetitive tasks?",
-    a: "Yes. Recurring-task rules, quick captures that auto-triage by keyword, and daily rollover of unfinished work. Automation runs against the same schema as everything else.",
+    q: "Do I need an AI key?",
+    a: "No. Without one, search uses local keyword ranking and the assistant gives extractive answers; nothing is invented. With your own key from any of nine providers (OpenAI, Anthropic, Gemini, Mistral, Groq, Cohere, Hugging Face, NVIDIA NIM or OpenRouter) you get semantic search, decision records and the full assistant.",
   },
   {
     q: "Where does my data live?",
-    a: "In your own Supabase project. EngineerOS connects through the Supabase client and row-level security; no workspace data is stored on EngineerOS servers. AI calls go only to the provider you configure, and you can export your data at any time.",
+    a: "In a Supabase (Postgres) project, protected by row-level security, so a member sees their workspace and nothing else. You can export at any time, or self-host EngineerOS against your own Supabase project.",
   },
   {
-    q: "What makes EngineerOS different from Notion or Obsidian?",
-    a: "Notion is a document tool with databases; Obsidian is a local graph of markdown. EngineerOS is built so the note, the task, the decision, and the daily entry are the same kind of object — and so every AI answer can show the passage it came from.",
+    q: "How does GitHub capture work?",
+    a: "Link a repository to a project and turn on “Capture merged PRs as notes”. Each merged PR becomes a searchable note with links to the tasks it closes, and its decision is extracted into a record. If you are a repo admin the webhook is registered for you. Imported issues stay in sync as they are edited, closed or reopened.",
   },
   {
-    q: "Who is EngineerOS built for?",
-    a: "Engineers, researchers, and builders who work across several projects and keep losing the reason behind a decision. It assumes you are comfortable with markdown, keyboard shortcuts, and owning your own infrastructure.",
+    q: "Is it free?",
+    a: "Yes. Everything is free while EngineerOS is in early access: Today, the inbox, check-ins and the weekly review, unlimited tasks, notes and projects, workspaces and collaborators, search and the Claude connector. No card, no trial clock.",
   },
   {
-    q: "Does EngineerOS work as a second brain?",
-    a: "Yes, with a narrower meaning than most: a second brain that can be queried and audited. Every capture is indexed, every link is stored, and every answer points back to the note it came from. It is not a passive archive.",
+    q: "Can I leave and take my data?",
+    a: "Yes. Your notes are markdown you can export from Settings at any time, and you can delete your account whenever you like.",
   },
-] as const;
+];

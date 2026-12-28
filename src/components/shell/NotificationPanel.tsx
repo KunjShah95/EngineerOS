@@ -53,7 +53,7 @@ export function NotificationPanel() {
     >
       <div className="flex items-center justify-between border-b border-border-subtle px-4 py-3">
         <span className="flex items-center gap-2 text-sm font-semibold">
-          <Bell className="size-4 text-accent" strokeWidth={1.75} />
+          <Bell className="size-4 text-accent" strokeWidth={1.5} />
           Notifications
           {unread.length > 0 && (
             <span className="rounded-full bg-accent px-1.5 py-0.5 text-[10px] font-bold text-accent-foreground">
@@ -78,7 +78,7 @@ export function NotificationPanel() {
             aria-label="Close notifications"
             className="rounded p-1 text-secondary hover:bg-surface-hover hover:text-foreground"
           >
-            <X className="size-3.5" strokeWidth={1.75} />
+            <X className="size-3.5" strokeWidth={1.5} />
           </button>
         </div>
       </div>
@@ -97,7 +97,7 @@ export function NotificationPanel() {
             >
               <Bell
                 className={cn("mt-0.5 size-4 shrink-0", r.read_at ? "text-faint" : "text-accent")}
-                strokeWidth={1.75}
+                strokeWidth={1.5}
               />
               <div className="min-w-0 flex-1">
                 {r.task_id ? (
@@ -130,7 +130,7 @@ export function NotificationPanel() {
                   aria-label="Mark read"
                   className="mt-0.5 rounded p-1 text-faint hover:bg-surface-hover hover:text-accent"
                 >
-                  <Check className="size-3.5" strokeWidth={1.75} />
+                  <Check className="size-3.5" strokeWidth={1.5} />
                 </button>
               )}
             </div>

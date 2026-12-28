@@ -1,180 +1,46 @@
-"use client";
-
-import Link from "next/link";
-import { ArrowRight, Check, CornerDownRight, FileText, Search, Sparkles } from "lucide-react";
-import { motion } from "motion/react";
-
-import { Button } from "@/components/ui/button";
-
-const EASE: [number, number, number, number] = [0.21, 0.47, 0.32, 0.98];
+import { Eyebrow, Frame, PrimaryLink, SecondaryLink } from "@/components/marketing/primitives";
+import { AskDemo } from "@/components/marketing/ask-demo";
 
 /**
- * Illustrative workspace. Every name, note and answer here is sample content and
- * is labelled as such on the canvas. Nothing is pulled from a real account.
+ * The job, in one line, then the product doing it. No glow-behind-a-headline:
+ * the window below the fold line is the hero.
  */
-const NAV = [
-  { label: "Today", active: true },
-  { label: "Tasks", count: 4 },
-  { label: "Notes", count: 12 },
-  { label: "Decisions", count: 3 },
-  { label: "Projects", count: 2 },
-];
-
 export function LandingHero() {
   return (
-    <section className="relative overflow-hidden pt-16 pb-16 md:pt-24 md:pb-24">
+    <section className="relative isolate overflow-hidden">
+      {/* Light comes from one place: a warm arc rising behind the product window. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[620px] bg-[radial-gradient(60%_50%_at_50%_0%,color-mix(in_oklab,var(--accent)_14%,transparent),transparent)]"
+        className="pointer-events-none absolute top-[22rem] left-1/2 -z-10 h-[60rem] w-[120rem] max-w-none -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--brand)_16%,transparent),transparent)] opacity-80 md:top-[20rem]"
       />
-
-      <div className="mx-auto flex w-full max-w-6xl flex-col items-center px-4 text-center sm:px-6">
-        <motion.h1
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, ease: EASE }}
-          className="font-serif-display text-[clamp(2.6rem,6vw,4.75rem)] leading-[1.02] font-normal tracking-[-0.025em] text-foreground text-balance"
-        >
-          Your work is already connected.
-          <br />
-          <span className="text-secondary">Now you can see how.</span>
-        </motion.h1>
-
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 0.08, ease: EASE }}
-          className="mt-6 max-w-xl text-[15px] leading-relaxed text-secondary text-pretty"
-        >
-          EngineerOS is a todo and productivity workspace for engineers. Tasks, a daily note that rolls unfinished work
-          forward, and a focus timer, with every task linked to the notes and decisions behind it.
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 0.16, ease: EASE }}
-          className="mt-9 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center"
-        >
-          <Link href="/register">
-            <Button size="lg" className="w-full sm:w-auto">
-              Start free
-              <ArrowRight className="size-4" strokeWidth={1.75} />
-            </Button>
-          </Link>
-          <Link href="/tour">
-            <Button size="lg" variant="secondary" className="w-full sm:w-auto">
-              Try the tour, no account
-            </Button>
-          </Link>
-        </motion.div>
-
-        <p className="mt-5 text-xs text-faint">Free to start. No credit card. Your data stays in your own Supabase project.</p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 28 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.24, ease: EASE }}
-          className="mt-16 w-full"
-        >
-          <WorkspaceCanvas />
-        </motion.div>
-      </div>
-    </section>
-  );
-}
-
-function WorkspaceCanvas() {
-  return (
-    <div className="relative overflow-hidden rounded-xl border border-border-subtle bg-elevated text-left shadow-[0_40px_90px_-50px_rgba(0,0,0,0.85)]">
-      <div className="flex items-center justify-between border-b border-border-subtle px-4 py-2.5">
-        <div className="flex items-center gap-1.5" aria-hidden>
-          <span className="size-2.5 rounded-full bg-border-subtle" />
-          <span className="size-2.5 rounded-full bg-border-subtle" />
-          <span className="size-2.5 rounded-full bg-border-subtle" />
-        </div>
-        <span className="truncate font-mono text-[10px] tracking-[0.14em] text-faint uppercase">
-          Sample workspace · illustrative
-        </span>
-        <span className="w-12" aria-hidden />
-      </div>
-
-      <div className="grid md:grid-cols-[180px_1fr_340px]">
-        {/* Left: navigation */}
-        <nav aria-label="Sample navigation" className="hidden border-r border-border-subtle p-3 md:block">
-          <ul className="space-y-0.5">
-            {NAV.map((item) => (
-              <li
-                key={item.label}
-                className={
-                  "flex items-center justify-between rounded-md px-2.5 py-1.5 text-[13px] " +
-                  (item.active ? "bg-muted text-foreground" : "text-secondary")
-                }
-              >
-                {item.label}
-                {item.count ? <span className="font-mono text-[10px] text-faint">{item.count}</span> : null}
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        {/* Centre: an open decision note with its linked task */}
-        <div className="min-w-0 border-r border-border-subtle p-5 sm:p-6">
-          <p className="flex items-center gap-2 font-mono text-[10px] tracking-[0.14em] text-faint uppercase">
-            <FileText className="size-3.5" strokeWidth={1.75} /> Decision · 2026-10-14
-          </p>
-          <h2 className="mt-3 font-serif-display text-2xl leading-tight text-foreground">Queue: Postgres, not Redis</h2>
-          <div className="mt-4 space-y-3 text-[13px] leading-relaxed text-secondary">
-            <p>
-              Volume stays well under what one Postgres instance handles. Adding Redis means a second system to back up,
-              monitor and secure. <span className="text-foreground">SKIP LOCKED</span> covers the worker pattern we need.
+      <Frame className="px-4 pt-32 pb-16 sm:px-8 md:pt-40 md:pb-24">
+        <div className="grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:gap-16">
+          <div>
+            <Eyebrow>Engineering memory for people who ship</Eyebrow>
+            <h1 className="mt-6 font-serif-display text-5xl leading-[1.02] font-normal tracking-[-0.035em] text-foreground sm:text-6xl md:text-7xl">
+              Remember <em className="font-light text-brand-text italic">why</em> you built it that way.
+            </h1>
+          </div>
+          <div className="lg:pb-2">
+            <p className="max-w-md text-lg leading-relaxed text-secondary">
+              EngineerOS turns merged PRs, pasted chats and notes into decision records. Ask your workspace anything
+              and the answer cites the exact PR, note or task it came from.
             </p>
-            <p>Revisit if sustained throughput or fan-out outgrows the current instance.</p>
-          </div>
-          <div className="mt-5 flex items-center gap-3 rounded-md border border-border-subtle bg-base px-3 py-2.5">
-            <CornerDownRight className="size-3.5 text-faint" strokeWidth={1.75} aria-hidden />
-            <span className="text-[13px] text-foreground">Write ADR for queue choice</span>
-            <span className="ml-auto font-mono text-[10px] text-faint">Linked · due Fri</span>
-          </div>
-        </div>
-
-        {/* Right: assistant rail with citations */}
-        <aside aria-label="Sample assistant" className="flex flex-col gap-4 bg-base/60 p-5 sm:p-6">
-          <p className="flex items-center gap-2 text-[13px] font-medium text-foreground">
-            <Sparkles className="size-3.5 text-accent" strokeWidth={1.75} aria-hidden /> Ask your workspace
-          </p>
-
-          <div className="rounded-md border border-border-subtle bg-elevated px-3 py-2.5 text-[13px] text-foreground">
-            <Search className="mb-1.5 inline size-3 text-faint" strokeWidth={1.75} aria-hidden /> Why did we drop Redis?
-          </div>
-
-          <div className="space-y-3">
-            <p className="text-[13px] leading-relaxed text-secondary">
-              We kept the queue on Postgres. The volume fits one instance, and Redis would add a second system to run.
-            </p>
-            <div className="flex flex-wrap gap-1.5">
-              <SourceChip label="Decision · Queue" />
-              <SourceChip label="Standup · 14 Oct" />
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <PrimaryLink href="/register">Start free</PrimaryLink>
+              <SecondaryLink href="#how">See how it works</SecondaryLink>
             </div>
-            <p className="flex items-center gap-1.5 font-mono text-[10px] text-success">
-              <Check className="size-3" strokeWidth={2.5} aria-hidden /> Answer grounded in 2 notes
-            </p>
           </div>
+        </div>
 
-          <div className="mt-auto rounded-md border border-dashed border-border-subtle px-3 py-2.5">
-            <p className="font-mono text-[10px] tracking-[0.14em] text-faint uppercase">Next</p>
-            <p className="mt-1 text-[13px] text-foreground">Create task: update the ADR status to accepted</p>
-          </div>
-        </aside>
-      </div>
-    </div>
-  );
-}
+        <div id="demo" className="mt-14 scroll-mt-28 md:mt-20">
+          <AskDemo />
+        </div>
 
-function SourceChip({ label }: { label: string }) {
-  return (
-    <span className="rounded-[4px] border border-border-subtle bg-muted px-2 py-0.5 font-mono text-[11px] text-secondary">
-      {label}
-    </span>
+        <p className="mt-6 text-center font-mono text-[11px] tracking-wide text-faint">
+          Free for one person · Bring your own AI key · Your data in your own Supabase
+        </p>
+      </Frame>
+    </section>
   );
 }

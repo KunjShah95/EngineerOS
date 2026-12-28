@@ -183,7 +183,7 @@ export function VoiceRecorder({
           {saving ? "Saving…" : "Save"}
         </Button>
         <Button size="icon" variant="ghost" onClick={cancel} aria-label="Discard recording">
-          <Trash2 className="size-3.5 text-danger" strokeWidth={1.75} />
+          <Trash2 className="size-3.5 text-danger" strokeWidth={1.5} />
         </Button>
       </div>
     );
@@ -191,7 +191,7 @@ export function VoiceRecorder({
 
   return (
     <Button variant="secondary" size="sm" onClick={() => void startRecording()}>
-      <Mic className="size-3.5" strokeWidth={1.75} />
+      <Mic className="size-3.5" strokeWidth={1.5} />
       Record voice note
     </Button>
   );

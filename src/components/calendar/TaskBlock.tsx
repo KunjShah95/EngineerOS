@@ -74,7 +74,7 @@ export function TaskBlock({
       onClick={() => onOpen(task.id)}
       onPointerDown={(e) => e.stopPropagation()}
       className={cn(
-        "group absolute z-10 cursor-grab touch-none select-none overflow-hidden rounded-[5px] border border-border-subtle bg-elevated px-1.5 py-[3px] text-left text-[11px] leading-[1.25] text-foreground transition-colors duration-150 hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 active:cursor-grabbing",
+        "group absolute z-10 cursor-grab touch-none select-none overflow-hidden rounded-[5px] bg-elevated shadow-card px-1.5 py-[3px] text-left text-[11px] leading-[1.25] text-foreground transition-colors duration-150 hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 active:cursor-grabbing",
         task.status === "done" && "opacity-50",
         isDragging && "z-20 opacity-70 shadow-lg"
       )}

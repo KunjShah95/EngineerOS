@@ -213,7 +213,7 @@ export function AssistantPage() {
             disabled={backfillVersions.isPending}
             title="Seed version snapshots so time-travel answers can reach further back"
           >
-            <History className={cn("size-3.5", backfillVersions.isPending && "animate-pulse")} strokeWidth={1.75} />
+            <History className={cn("size-3.5", backfillVersions.isPending && "animate-pulse")} strokeWidth={1.5} />
             {backfillVersions.isPending ? "Seeding…" : "Seed history"}
           </Button>
           {aiConfig?.configured && (
@@ -235,12 +235,12 @@ export function AssistantPage() {
               }}
               disabled={indexWorkspace.isPending}
             >
-              <RefreshCw className={cn("size-3.5", indexWorkspace.isPending && "animate-spin")} strokeWidth={1.75} />
+              <RefreshCw className={cn("size-3.5", indexWorkspace.isPending && "animate-spin")} strokeWidth={1.5} />
               {indexWorkspace.isPending ? "Indexing…" : "Reindex"}
             </Button>
           )}
           <Button size="sm" onClick={() => void newThread()}>
-            <Plus className="size-3.5" strokeWidth={1.75} />
+            <Plus className="size-3.5" strokeWidth={1.5} />
             New chat
           </Button>
           </div>
@@ -280,7 +280,7 @@ export function AssistantPage() {
                   onClick={() => void removeThread(t.id)}
                   className="mr-1 hidden shrink-0 rounded p-1.5 text-faint transition-colors hover:bg-surface-hover hover:text-danger group-hover:block"
                 >
-                  <Trash2 className="size-3.5" strokeWidth={1.75} />
+                  <Trash2 className="size-3.5" strokeWidth={1.5} />
                 </button>
               </li>
             ))}
@@ -291,7 +291,7 @@ export function AssistantPage() {
         </aside>
 
         {/* Chat panel */}
-        <div className="flex min-h-[420px] flex-col rounded-lg border border-default bg-surface">
+        <div className="flex min-h-[420px] flex-col rounded-lg bg-elevated shadow-card">
           <div ref={scrollRef} className="flex-1 space-y-4 overflow-y-auto p-4">
             {messages.length === 0 ? (
               <div className="flex min-h-full flex-col items-center justify-center gap-6 py-2">
@@ -335,7 +335,7 @@ export function AssistantPage() {
                           /* Mint is reserved for historical state, so the pinned
                              badge is the one place it appears in a chat bubble. */
                           <span className="figure-mono inline-flex items-center gap-1 border border-signal/40 bg-signal-muted px-1.5 py-0.5 text-[10px] text-signal">
-                            <CalendarClock className="size-3" strokeWidth={1.75} />
+                            <CalendarClock className="size-3" strokeWidth={1.5} />
                             as of {m.asOf}
                           </span>
                         )}
@@ -343,7 +343,7 @@ export function AssistantPage() {
                     )}
                     {m.pending ? (
                       <span className="flex items-center gap-2 text-faint">
-                        <Loader2 className="size-3.5 animate-spin" strokeWidth={1.75} />
+                        <Loader2 className="size-3.5 animate-spin" strokeWidth={1.5} />
                         Thinking…
                       </span>
                     ) : (
@@ -386,7 +386,7 @@ export function AssistantPage() {
                     : "border-border-subtle hover:border-border-default hover:text-secondary"
                 )}
               >
-                <CalendarClock className="size-3" strokeWidth={1.75} />
+                <CalendarClock className="size-3" strokeWidth={1.5} />
                 {asOf ? "pinned" : "ask as of a date"}
               </button>
 
@@ -441,7 +441,7 @@ export function AssistantPage() {
                 className="min-w-0 flex-1 rounded-md border border-border-default bg-base px-3 py-2 text-sm text-foreground outline-none transition-colors placeholder:text-faint focus:border-accent/60 focus:ring-2 focus:ring-ring/30"
               />
               <Button size="icon" onClick={() => void send()} disabled={!question.trim() || isPending} aria-label="Send">
-                <Send className="size-4" strokeWidth={1.75} />
+                <Send className="size-4" strokeWidth={1.5} />
               </Button>
             </div>
           </div>

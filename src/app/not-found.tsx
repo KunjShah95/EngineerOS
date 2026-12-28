@@ -13,14 +13,14 @@ export default function NotFound() {
       <BrandMark size="lg" />
       <p className="label-mono mt-8">Error 404</p>
       <h1 className="mt-3 font-serif-display text-[clamp(2rem,5vw,3.2rem)] leading-[1.05] tracking-[-0.02em]">
-        That route <em className="font-light italic text-signal">isn&rsquo;t on the map.</em>
+        That page <em className="font-light italic text-signal">isn&rsquo;t here.</em>
       </h1>
       <p className="mt-4 max-w-sm text-sm leading-relaxed text-secondary">
-        The page you asked for doesn&rsquo;t exist, or it moved. Try the knowledge map, or head back to your workspace.
+        The page you asked for doesn&rsquo;t exist, or it moved. Head back home, or into your workspace.
       </p>
       <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-        <Link href="/map">
-          <Button size="lg">Open the map</Button>
+        <Link href="/">
+          <Button size="lg">Go home</Button>
         </Link>
         <Link href="/dashboard">
           <Button size="lg" variant="secondary">

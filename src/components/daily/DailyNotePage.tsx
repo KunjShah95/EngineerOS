@@ -95,14 +95,14 @@ export function DailyNotePage({ date }: { date: string }) {
             onClick={() => goTo(subDays(parsed, 1))}
             aria-label="Previous day"
           >
-            <ChevronLeft className="size-4" strokeWidth={1.75} />
+            <ChevronLeft className="size-4" strokeWidth={1.5} />
           </Button>
           <input
             type="date"
             value={date}
             onChange={(e) => e.target.value && goTo(new Date(`${e.target.value}T00:00:00`))}
             aria-label="Jump to date"
-            className="rounded-md border border-default bg-surface px-2.5 py-1.5 text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+            className="rounded-md bg-elevated shadow-card px-2.5 py-1.5 text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
           />
           <Button
             variant="ghost"
@@ -110,7 +110,7 @@ export function DailyNotePage({ date }: { date: string }) {
             onClick={() => goTo(addDays(parsed, 1))}
             aria-label="Next day"
           >
-            <ChevronRight className="size-4" strokeWidth={1.75} />
+            <ChevronRight className="size-4" strokeWidth={1.5} />
           </Button>
           {!isToday(parsed) ? (
             <Button variant="outline" size="sm" onClick={() => goTo(new Date())}>
@@ -127,11 +127,11 @@ export function DailyNotePage({ date }: { date: string }) {
             return (
               <section
                 key={section.key}
-                className="rounded-lg border border-default bg-surface p-4"
+                className="rounded-lg bg-elevated shadow-card p-4"
                 aria-label={section.label}
               >
                 <div className="mb-3 flex items-center gap-2">
-                  <CheckSquare className="size-4 text-accent" strokeWidth={1.75} />
+                  <CheckSquare className="size-4 text-accent" strokeWidth={1.5} />
                   <h2 className="text-sm font-semibold">{section.label}</h2>
                   <span className="text-xs text-faint">{section.hint}</span>
                 </div>
@@ -195,7 +195,7 @@ export function DailyNotePage({ date }: { date: string }) {
           href={`/daily/${format(subDays(parsed, 1), "yyyy-MM-dd")}`}
           className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"
         >
-          <ArrowLeft className="size-4" strokeWidth={1.75} />
+          <ArrowLeft className="size-4" strokeWidth={1.5} />
           Yesterday
         </Link>
         <Link
@@ -203,7 +203,7 @@ export function DailyNotePage({ date }: { date: string }) {
           className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"
         >
           Tomorrow
-          <ArrowRight className="size-4" strokeWidth={1.75} />
+          <ArrowRight className="size-4" strokeWidth={1.5} />
         </Link>
       </div>
     </div>
@@ -239,7 +239,7 @@ function SectionEditor({
   const empty = !local.trim();
 
   return (
-    <section className="rounded-lg border border-default bg-surface p-4">
+    <section className="rounded-lg bg-elevated shadow-card p-4">
       <div className="mb-2 flex items-center justify-between">
         <h2 className="text-sm font-semibold">{label}</h2>
         <span className={cn("text-xs", saving ? "text-secondary" : "text-transparent")}>

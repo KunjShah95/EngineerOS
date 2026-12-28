@@ -177,7 +177,7 @@ export function KnowledgeGraphPage() {
               className="rounded-md p-2 text-secondary transition-colors hover:bg-surface-hover hover:text-foreground"
               aria-label="Zoom in"
             >
-              <ZoomIn className="size-4" strokeWidth={1.75} />
+              <ZoomIn className="size-4" strokeWidth={1.5} />
             </button>
             <button
               type="button"
@@ -185,7 +185,7 @@ export function KnowledgeGraphPage() {
               className="rounded-md p-2 text-secondary transition-colors hover:bg-surface-hover hover:text-foreground"
               aria-label="Zoom out"
             >
-              <ZoomOut className="size-4" strokeWidth={1.75} />
+              <ZoomOut className="size-4" strokeWidth={1.5} />
             </button>
               <span className="ml-2 font-mono text-xs text-faint">
                 {selected ? "click node to clear" : "drag to pan · scroll to zoom"}
@@ -326,7 +326,7 @@ export function KnowledgeGraphPage() {
 
         {/* Detail / backlinks panel */}
         {selected && (
-          <div className="absolute top-3 right-3 flex max-h-[calc(100%-1.5rem)] w-72 flex-col rounded-lg border border-default bg-elevated p-4 shadow-xl">
+          <div className="absolute top-3 right-3 flex max-h-[calc(100%-1.5rem)] w-72 flex-col rounded-lg bg-elevated shadow-card p-4 shadow-xl">
             <div className="mb-1 flex items-center gap-2">
               <span
                 className="size-2.5 rounded-full"
@@ -371,7 +371,7 @@ export function KnowledgeGraphPage() {
               className="mt-3 inline-flex items-center gap-1 border-t border-border-subtle pt-3 text-xs font-medium text-accent transition-colors hover:text-accent-hover"
             >
               Open {selected.kind}
-              <ExternalLink className="size-3" strokeWidth={1.75} />
+              <ExternalLink className="size-3" strokeWidth={1.5} />
             </Link>
           </div>
         )}

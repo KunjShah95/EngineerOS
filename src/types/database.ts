@@ -9,8 +9,6 @@ export type TaskPriority = "none" | "low" | "medium" | "high" | "urgent";
 export type NoteStatus = "draft" | "active" | "archived";
 export type CaptureType = "note" | "task";
 
-/** Billing tier. Mirrors `public.workspace_plan` and lib/saas/plans.ts. */
-export type WorkspacePlan = "free" | "pro" | "team";
 /** Membership role. Mirrors `public.workspace_role`. */
 export type WorkspaceRole = "owner" | "editor" | "viewer";
 
@@ -21,14 +19,7 @@ export interface Workspace {
   /** Where reminder + digest emails go (null = none — in-app feed only). */
   email: string | null;
   weekly_digest: boolean;
-  /**
-   * Absent on deployments that predate 20260914000001_saas_plans_tenancy.sql.
-   * Optional rather than defaulted so `getEntitlements()` can tell "free tier"
-   * apart from "billing not configured here yet" — the difference between
-   * enforcing limits and enforcing none.
-   */
-  plan?: WorkspacePlan | null;
-  trial_ends_at?: string | null;
+  /** Absent on deployments that predate 20260914000001_saas_plans_tenancy.sql. */
   onboarded_at?: string | null;
   created_at: string;
   updated_at: string;
@@ -116,6 +107,29 @@ export interface Task {
   /** URL of the GitHub issue this task was imported from, if any. */
   source_url: string | null;
   time_spent: number | null;
+  /** What kind of work this is. Absent on deployments without the 20261216 migration. */
+  type?: TaskType;
+  /** Workspace member the task is assigned to. */
+  assignee_id?: string | null;
+  /** Who created the task (null for tasks older than the column). */
+  created_by?: string | null;
+  /** Life area (Life OS migration). */
+  area_id?: string | null;
+}
+
+export type TaskType = 'task' | 'bug' | 'feature' | 'improvement' | 'chore';
+
+/** A reference file on a task — visible only to admins, the assignee and the creator. */
+export interface TaskAttachment {
+  id: string;
+  task_id: string;
+  workspace_id: string;
+  uploaded_by: string | null;
+  name: string;
+  storage_path: string;
+  mime_type: string | null;
+  size_bytes: number | null;
+  created_at: string;
 }
 
 export interface TaskComment {
@@ -215,6 +229,7 @@ export interface Habit {
   color: string | null;
   frequency: HabitFrequency;
   target_days: number[] | null;
+  area_id?: string | null;
   created_at: string;
   updated_at: string;
   deleted_at: string | null;
@@ -245,6 +260,7 @@ export interface Goal {
   unit: string | null;
   due_date: string | null;
   status: GoalStatus;
+  area_id?: string | null;
   created_at: string;
   updated_at: string;
   deleted_at: string | null;
@@ -336,6 +352,8 @@ export interface ProjectWithCounts extends Project {
 /** Task with its project resolved for card rendering. */
 export interface TaskWithProject extends Task {
   project: { id: string; name: string; color: string | null } | null;
+  /** Labels, embedded through task_tags. */
+  task_tags?: { tag: Pick<Tag, 'id' | 'name' | 'color'> | null }[];
 }
 
 /** Note with its project and tags resolved. */
@@ -641,3 +659,59 @@ export interface ReminderRow {
 }
 
 
+
+// ---------------------------------------------------------------------------
+// Life OS: areas, check-in metrics, reviews
+// ---------------------------------------------------------------------------
+export interface LifeArea {
+  id: string;
+  workspace_id: string;
+  name: string;
+  icon: string;
+  color: string | null;
+  description: string | null;
+  position: number;
+  archived_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export type MetricKind = 'scale' | 'number' | 'duration' | 'boolean';
+
+export interface Metric {
+  id: string;
+  workspace_id: string;
+  key: string;
+  label: string;
+  kind: MetricKind;
+  unit: string | null;
+  min_value: number | null;
+  max_value: number | null;
+  area_id: string | null;
+  position: number;
+  archived_at: string | null;
+}
+
+export interface MetricEntry {
+  id: string;
+  workspace_id: string;
+  metric_id: string;
+  date: string;
+  value: number;
+  note: string | null;
+  created_at: string;
+}
+
+export type ReviewPeriod = 'week' | 'month' | 'quarter';
+
+export interface Review {
+  id: string;
+  workspace_id: string;
+  period: ReviewPeriod;
+  period_start: string;
+  area_scores: Record<string, { score: number; note?: string }>;
+  answers: { went_well?: string; didnt?: string; change?: string };
+  completed_at: string | null;
+  created_at: string;
+  updated_at: string;
+}

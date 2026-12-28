@@ -9,7 +9,7 @@
  * So: require a leading slash, reject a second slash or backslash (both can be
  * read as protocol-relative), and reject anything with a scheme already baked in.
  */
-export function safeNextPath(raw: string | null | undefined, fallback = "/dashboard"): string {
+export function safeNextPath(raw: string | null | undefined, fallback = "/today"): string {
   if (!raw || typeof raw !== "string") return fallback;
   // Only ever an absolute path on this origin.
   if (!raw.startsWith("/")) return fallback;
@@ -19,7 +19,7 @@ export function safeNextPath(raw: string | null | undefined, fallback = "/dashbo
 }
 
 /** Read + validate the `next` parameter from the current browser URL. */
-export function nextPathFromLocation(fallback = "/dashboard"): string {
+export function nextPathFromLocation(fallback = "/today"): string {
   if (typeof window === "undefined") return fallback;
   return safeNextPath(new URLSearchParams(window.location.search).get("next"), fallback);
 }

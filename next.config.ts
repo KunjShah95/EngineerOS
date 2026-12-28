@@ -40,6 +40,10 @@ const nextConfig: NextConfig = {
   ...(appUrl ? { env: { NEXT_PUBLIC_APP_URL: appUrl } } : {}),
   poweredByHeader: false,
   compress: true,
+  // Pricing was retired while EngineerOS is free; keep old links working.
+  async redirects() {
+    return [{ source: "/pricing", destination: "/", permanent: false }];
+  },
   async headers() {
     return [
       {
