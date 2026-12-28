@@ -71,7 +71,7 @@ jobs:
 
       # Fail on lint ERRORS (not perf/suggestion noise).
       - name: Lint migrations
-        run: supabase db lint --fail-on error
+        run: supabase db lint --schema public --fail-on error
 
       - name: Regenerate types
         run: supabase gen types typescript --local > /tmp/database.types.ts
