@@ -15,9 +15,9 @@ extra_search_path = ["public", "extensions"]
 max_rows = 1000
 
 [db]
-enabled = true
 port = 54322
-major_version = 15
+# Keep in step with the hosted project (`show server_version`).
+major_version = 17
 
 [studio]
 enabled = true

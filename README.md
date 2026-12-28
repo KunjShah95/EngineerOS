@@ -175,7 +175,7 @@ npm run eval:retrieval  # retrieval quality — recall@k and MRR, no DB or API k
 
 ## Database
 
-27 migrations in `supabase/migrations/`, applied in filename order. `supabase/config.toml` is committed so the CLI behaves identically locally and in CI:
+Migrations live in `supabase/migrations/`, applied in filename order. `supabase/config.toml` is committed so the CLI behaves identically locally and in CI:
 
 ```bash
 supabase start           # boots the local stack and applies migrations
@@ -186,8 +186,9 @@ supabase stop
 For a remote project:
 
 ```bash
-supabase link --project-ref <your-ref>
-supabase db push
+npx supabase@3 link --project-ref <your-ref>
+npx supabase@3 db push --remote --dry-run   # preview
+npx supabase@3 db push --remote
 ```
 
 ### Types
